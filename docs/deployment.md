@@ -1,6 +1,6 @@
 # 网站部署与后续更新
 
-部署目标：GitHub 私有仓库保存源代码，Vercel Hobby 托管 Next.js，Cloudflare Free 管理 DNS。网站目标地址为 `https://blog.yangplanet.top`。只把 `blog` 子域名绑定到本网站；主域名保留原有用途。DNS 接入与实际网站托管是两件事。
+网站已上线：`https://blog.yangplanet.top`。GitHub 私有仓库保存源代码，Vercel Hobby 托管 Next.js，NameSilo 保留域名与 DNS 管理。只把 `blog` 子域名绑定到本网站；主域名保留原有用途。DNS 接入与实际网站托管是两件事。
 
 ## 代码与内容如何更新
 
@@ -25,15 +25,26 @@ NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
 
 环境变量更改后需要重新构建，因为 `NEXT_PUBLIC_` 变量在构建时写入客户端代码。预览部署若要测试登录，也必须使用已登记的明确回调地址。
 
-## 子域名与 Cloudflare
+## 子域名与 NameSilo DNS
 
-1. 先在 Vercel 项目 Domains 中添加自己的 `blog.yangplanet.top`，按该项目实际给出的 DNS 记录配置，不照抄别人的 IP 或 CNAME。
-2. Cloudflare 免费 DNS 使用整个根域名作为区域。添加后选择 Free，核对导入的 A、AAAA、CNAME、MX、TXT 等记录，保留原有服务。
-3. 在 NameSilo 切换为 Cloudflare 实际分配的两条名称服务器。此操作会把整个域名的权威 DNS 交给 Cloudflare，应在确认现有记录齐全后进行。
-4. 只为网站配置 `blog` 的 CNAME。先使用 DNS only 完成 Vercel 验证与 HTTPS；如以后启用 Cloudflare 代理，应另行核对平台兼容性、缓存与证书配置。
-5. 不把 `@` 或 `www` 自动指向网站，不添加主域名到子域名的跳转。
+当前选择保留 NameSilo 的 `ns1.dnsowl.com`、`ns2.dnsowl.com`、`ns3.dnsowl.com`，不切换到 Cloudflare。只新增以下记录，主域名和 `www` 原有记录不变：
 
-DNS 生效需要等待，最终以权威 DNS 查询、Vercel 域名状态、HTTPS 页面和登录回调的实际结果验收。
+| 类型 | 名称 | 目标 | TTL |
+| --- | --- | --- | --- |
+| CNAME | blog | 8f62d931046f05cd.vercel-dns-017.com | 3600 |
+
+这是本 Vercel 项目实际分配的目标；换项目或平台提示更新时，重新核对 Vercel Domains 中的值。不要将目标改成浏览器页面链接。Vercel 中只关联 `blog.yangplanet.top` 到 Production，没有添加主域名跳转。
+
+Cloudflare Free 区域虽然已准备，但没有更改 NameSilo 名称服务器，因此当前不负责这个域名的解析。暂时无需操作 Cloudflare，也无需购买 NameSilo 的付费 DNS、SSL 或托管套餐。迁移前的七条记录保存在 `dns-before-cloudflare.json`。
+
+DNS 更新需要传播，最终以 NameSilo 权威 DNS 查询、Vercel 域名状态、HTTPS 页面和登录回调的实际结果验收。
+
+## 在 VS Code 中修改与发布
+
+1. 用 VS Code 打开当前项目，执行 `npm run dev` 在本机预览。
+2. 修改完成后，在“源代码管理”检查更改并提交。
+3. 点击“同步更改 / 推送”，将 `main` 更新到自己的私有仓库。
+4. Vercel 自动构建部署；在项目的 Deployments 页面查看结果。无需在 Cloudflare 或 NameSilo 重新上传代码。
 
 ## 正式域名登录
 
@@ -49,7 +60,7 @@ GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.
 
 ## 免费套餐
 
-使用 Vercel Hobby 和 Cloudflare Free，不开通 Pro 试用，不登记付款方式。免费服务有额度和使用条件；当前网站按个人非商业用途部署，后续若改变用途或遇到额度限制，应先核对平台规则再决定，不能默认升级付费。
+使用 Vercel Hobby，未开通 Pro 试用或登记付款方式。域名续费仍按原有 NameSilo 购买安排，Cloudflare Free 区域未启用解析。免费服务有额度和使用条件；当前网站按个人非商业用途部署，后续若改变用途或遇到额度限制，应先核对平台规则再决定，不能默认升级付费。
 
 ## 官方参考
 
@@ -58,12 +69,14 @@ GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.
 - [Cloudflare 名称服务器接入](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
 - [Cloudflare 子域名记录](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-subdomain/)
 
-## 本次接入准备状态（2026-10-23）
+## 本次接入状态（2026-10-23）
 
 - GitHub 私有仓库：`qiuyang1415926-hash/polar-night`。
-- 目标地址：`https://blog.yangplanet.top`。
+- 正式地址：`https://blog.yangplanet.top`，HTTPS 已生效，Vercel 显示 Valid Configuration。
 - Cloudflare 区域已选 Free，已保留主域名及 www 的六条 A 记录（DNS only），补回 `_domainconnect` TXT，并添加 `blog` CNAME → `8f62d931046f05cd.vercel-dns-017.com`（DNS only）。原始记录见 `dns-before-cloudflare.json`。
-- Cloudflare 分配的名称服务器：`julio.ns.cloudflare.com` 与 `pat.ns.cloudflare.com`。尚未在 NameSilo 切换；原名称服务器仍然有效。
+- Cloudflare 分配的名称服务器：`julio.ns.cloudflare.com` 与 `pat.ns.cloudflare.com`。用户选择暂不切换，已关闭未提交的编辑；原名称服务器继续有效。
 - Vercel Hobby 项目已部署成功，地址为 `https://polar-night.vercel.app`；首页、GitHub 登录入口和匿名权限检查已通过。已配置四项公开环境变量，Google 继续关闭。
 - GitHub App 仅连接 `polar-night` 一个仓库，`main` 推送自动部署。
-- 已在 Vercel 添加 `blog.yangplanet.top` 并在 Supabase 保留两个本地回调、添加正式回调 `https://blog.yangplanet.top/auth/callback`。名称服务器切换、正式域名 HTTPS 与实际登录仍待完成。
+- 已在 Vercel 添加 `blog.yangplanet.top` 并在 Supabase 保留两个本地回调、添加正式回调 `https://blog.yangplanet.top/auth/callback`。已将 Supabase Site URL 设为正式子域名。
+- 正式站首页与登录页返回 200；匿名访问写作栏目跳转登录，匿名访问后台接口返回 401。浏览器已确认正式域名账号页的管理员入口与 `/admin` 各栏目正常加载；没有为验收发布测试内容。邮箱验证码收件仍需用实际邮箱验证。
+- NameSilo 已保存 `blog` 的上述 CNAME；原来的七条记录与三个名称服务器均保留。

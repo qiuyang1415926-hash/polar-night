@@ -82,4 +82,4 @@ Aesthetics 支持相册集、混合照片 / 视频与按添加时间浏览。后
 
 ## 部署与持续更新
 
-[GitHub、Vercel 与 Cloudflare 部署说明](docs/deployment.md)。日常内容从网站后台发布；功能和样式修改通过私有 GitHub 仓库推送，由 Vercel 自动部署。
+[GitHub、Vercel 与域名部署说明](docs/deployment.md)。日常内容从网站后台发布；功能和样式修改通过私有 GitHub 仓库推送，由 Vercel 自动部署。

@@ -1,6 +1,6 @@
 # 邮箱与 GitHub 登录配置
 
-当前本地项目已连接 Supabase，并已启用 GitHub 登录；Google 保持关闭。配置位于项目根目录 `.env.local`，不是 `docs/.env.local`。下方说明用于复查配置或迁移部署，不要把配置值发到聊天或提交到 Git。未配置的部署会显示“登录暂未开放”。
+当前本地项目与正式网站 `https://blog.yangplanet.top` 已连接 Supabase，并已启用 GitHub 登录；Google 保持关闭。配置位于项目根目录 `.env.local`，不是 `docs/.env.local`；正式部署的环境变量已在 Vercel 单独配置。下方说明用于复查配置或迁移部署，不要把配置值发到聊天或提交到 Git。未配置的部署会显示“登录暂未开放”。
 
 ## 当前实现
 
@@ -33,7 +33,8 @@ NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
 
 在 Supabase 的 Authentication → URL Configuration：
 
-- 本地 Site URL：`http://localhost:3000`
+- 当前正式 Site URL：`https://blog.yangplanet.top`
+- 正式 Redirect URL：`https://blog.yangplanet.top/auth/callback`
 - 本地 Redirect URL：`http://localhost:3000/auth/callback`
 - 如果使用 `127.0.0.1` 预览，另外登记 `http://127.0.0.1:3000/auth/callback`。
 - 线上部署后，把 Site URL 改为自己的正式域名，添加该域名的 `/auth/callback`。
@@ -83,7 +84,7 @@ NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
 - 退出后，直接访问 `/account` 会返回登录页。
 - 用手机检查登录表单、回调与退出流程。
 
-GitHub 登录和管理员内容流程已在本地项目验证；邮箱收件与验证码仍取决于项目邮件模板及发送配置，需用实际邮箱完成验证。
+GitHub 登录和管理员内容流程已在本地项目验证；正式域名的已登录账号页与管理员后台也已正常加载。邮箱收件与验证码仍取决于项目邮件模板及发送配置，需用实际邮箱完成验证。
 
 ## 官方参考
 
