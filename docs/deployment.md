@@ -57,3 +57,11 @@ GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.
 - [Vercel Hobby](https://vercel.com/docs/plans/hobby)
 - [Cloudflare 名称服务器接入](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
 - [Cloudflare 子域名记录](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-subdomain/)
+
+## 本次接入准备状态（2026-10-23）
+
+- GitHub 私有仓库：`qiuyang1415926-hash/polar-night`。
+- 目标地址：`https://blog.yangplanet.top`。
+- Cloudflare 区域已选 Free，已保留主域名及 www 的六条 A 记录（DNS only），并补回 `_domainconnect` TXT。原始记录见 `dns-before-cloudflare.json`。
+- Cloudflare 分配的名称服务器：`julio.ns.cloudflare.com` 与 `pat.ns.cloudflare.com`。尚未在 NameSilo 切换；原名称服务器仍然有效。
+- Vercel 尚未创建网站项目，正式域名与线上登录尚未验收。不能把准备完成当成已上线。

@@ -1,0 +1,57 @@
+{
+  "domain": "yangplanet.top",
+  "recorded_on": "2026-10-23",
+  "source": "NameSilo DNS management UI and public DNS lookup",
+  "nameservers": [
+    "ns1.dnsowl.com",
+    "ns2.dnsowl.com",
+    "ns3.dnsowl.com"
+  ],
+  "dnssec": "off; no DS record returned",
+  "records": [
+    {
+      "name": "@",
+      "type": "A",
+      "value": "172.232.24.235",
+      "ttl": 3603
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "value": "172.232.24.161",
+      "ttl": 3603
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "value": "172.234.25.42",
+      "ttl": 3603
+    },
+    {
+      "name": "www",
+      "type": "A",
+      "value": "172.232.24.235",
+      "ttl": 3603
+    },
+    {
+      "name": "www",
+      "type": "A",
+      "value": "172.232.24.161",
+      "ttl": 3603
+    },
+    {
+      "name": "www",
+      "type": "A",
+      "value": "172.234.25.42",
+      "ttl": 3603
+    },
+    {
+      "name": "_domainconnect",
+      "type": "TXT",
+      "value": "www.namesilo.com/domainconnect",
+      "ttl": 3600
+    }
+  ],
+  "mx_records": [],
+  "note": "Original records before Cloudflare migration. Do not replace main-domain records with the blog website."
+}
