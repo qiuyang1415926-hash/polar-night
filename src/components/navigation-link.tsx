@@ -8,10 +8,10 @@ function NavigationHint() {
   return <span aria-hidden="true" className={`navigation-hint${pending ? " is-pending" : ""}`} />;
 }
 
-/** Warm only the destination the visitor points to, rather than every page. */
+/** Prefetch the loading shell on intent; dynamic CMS content stays fresh. */
 export function NavigationLink({ children, onMouseEnter, onFocus, ...props }: ComponentProps<typeof Link>) {
   const [intent, setIntent] = useState(false);
-  return <Link {...props} prefetch={intent ? true : null}
+  return <Link {...props} prefetch={intent ? null : false}
     onMouseEnter={event => { setIntent(true); onMouseEnter?.(event); }}
     onFocus={event => { setIntent(true); onFocus?.(event); }}>
     {children}<NavigationHint />

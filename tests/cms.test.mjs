@@ -6,7 +6,10 @@ const {validatePost,validatePicture,imageExtension,validId}=await import("../src
 const post={slug:"a-quiet-moment",title:"一刻",excerpt:"一段摘要",category:"随笔",body:"正文",published_on:"2026-10-22",status:"draft"};
 test("content input refuses invalid dates, unsafe slugs, empty bodies and unexpected states",()=>{
  assert.equal(validatePost(post).slug,post.slug);
- for(const change of [{slug:"../admin"},{slug:"Hello World"},{body:" "},{published_on:"2026-02-30"},{published_on:"invalid"},{status:"admin"},{title:"a".repeat(181)}]) assert.throws(()=>validatePost({...post,...change}));
+ for(const change of [{slug:"../admin"},{body:" "},{published_on:"2026-02-30"},{published_on:"invalid"},{status:"admin"},{title:"a".repeat(181)}]) assert.throws(()=>validatePost({...post,...change}));
+ assert.equal(validatePost({...post,slug:"Memory of High School",excerpt:""}).slug,"memory-of-high-school");
+ assert.equal(validatePost({...post,excerpt:""}).excerpt,"正文");
+ assert.throws(()=>validatePost({...post,body:""}),/正文/);
  assert.equal(validId("da451530-5576-4af0-a167-fa8620954ccf"),true);
  assert.equal(validId("all"),false);
 });

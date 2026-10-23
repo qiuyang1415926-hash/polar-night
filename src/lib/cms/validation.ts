@@ -1,13 +1,17 @@
 import {validCoordinates} from "../locations";
 import type { PostInput, PictureInput, Status } from "./types";
 export class InputError extends Error {}
+export function normalizeArticleSlug(value:string){return value.trim().toLowerCase().replace(/[\s_]+/g,"-");}
+export function articleExcerpt(body:string,title:string){return body.replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/(^|\n)\s*[#>\-*]+\s*/g," ").replace(/\s+/g," ").trim().slice(0,160)||title;}
 function record(input: unknown): Record<string, unknown> {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new InputError("提交内容格式不正确。");
   return input as Record<string, unknown>;
 }
 function text(data: Record<string, unknown>, key: string, max: number, required = true): string {
   const value = data[key];
-  if (typeof value !== "string" || value.length > max || (required && !value.trim())) throw new InputError(`${key} 未填写或超过长度限制。`);
+  const label:Record<string,string>={slug:"网址标识",title:"标题",excerpt:"摘要",category:"分类",body:"正文",published_on:"展示日期",alt:"画面描述",note:"照片附注",english:"英文副标题",place_label:"地点名称"};
+  if(typeof value!=="string"||(required&&!value.trim()))throw new InputError(`请填写${label[key]??key}。`);
+  if(value.length>max)throw new InputError(`${label[key]??key}不能超过 ${max} 个字符。`);
   return value.trim();
 }
 function status(data: Record<string, unknown>): Status {
@@ -16,11 +20,12 @@ function status(data: Record<string, unknown>): Status {
 }
 export function validatePost(input: unknown): PostInput {
   const data = record(input);
-  const slug = text(data,"slug",120);
+  const title=text(data,"title",180),body=text(data,"body",100000);
+  const slug = normalizeArticleSlug(text(data,"slug",120));
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new InputError("文章网址请使用英文小写、数字和短横线。");
   const published_on = text(data,"published_on",10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(published_on) || !Number.isFinite(Date.parse(published_on)) || new Date(published_on).toISOString().slice(0,10) !== published_on) throw new InputError("日期格式不正确。");
-  return {slug,title:text(data,"title",180),excerpt:text(data,"excerpt",500),category:text(data,"category",60),body:text(data,"body",100000),published_on,status:status(data)};
+  return {slug,title,excerpt:text(data,"excerpt",500,false)||articleExcerpt(body,title),category:text(data,"category",60),body,published_on,status:status(data)};
 }
 export function validatePicture(input: unknown): PictureInput {
   const data=record(input);
