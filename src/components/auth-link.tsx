@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/navigation-link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -9,7 +9,8 @@ export function AuthLink() {
     const client = createClient();
     if (!client) return;
     let active = true;
-    void client.auth.getUser().then(({ data }) => { if (active) setSignedIn(Boolean(data.user)); }).catch(() => {});
+    // INITIAL_SESSION supplies the initial UI state; protected pages still
+    // independently verify the user on the server.
     const { data } = client.auth.onAuthStateChange((_event, session) => { if (active) setSignedIn(Boolean(session?.user)); });
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);

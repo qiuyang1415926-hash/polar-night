@@ -5,6 +5,13 @@ const {orbitPositions}=await import('../src/lib/orbit.ts');
 const {validDate,shanghaiDate,topicKey,topicLabel}=await import('../src/lib/site-content.ts');
 const {audioExtension}=await import('../src/lib/cms/audio.ts');
 const {validateDocument}=await import('../src/lib/cms/document-validation.ts');
+const {memberAvatarUrl}=await import('../src/lib/community/types.ts');
+test('avatars reuse their URL until a different file is uploaded',()=>{
+ const profile={user_id:'owner',display_name:'旅人',avatar_path:'owner/avatars/first.png'};
+ assert.equal(memberAvatarUrl(profile),memberAvatarUrl({...profile,display_name:'新的昵称'}));
+ assert.notEqual(memberAvatarUrl(profile),memberAvatarUrl({...profile,avatar_path:'owner/avatars/second.png'}));
+ assert.equal(new URL(memberAvatarUrl(profile),'https://example.com').searchParams.get('v'),'first.png');
+});
 test('shared links are navigable without permitting executable URLs',()=>{
  const parts=inlineLinks('资料：[课程](https://example.com/course)；访问 www.example.com 或写信 hello@example.com。');assert.ok(parts.some(part=>part.url==='https://example.com/course'));assert.ok(parts.some(part=>part.url==='https://www.example.com/'));assert.ok(parts.some(part=>part.url==='mailto:hello@example.com'));
  for(const value of ['javascript:alert(1)','data:text/html,hi','//untrusted.invalid','https://user:secret@example.com'])assert.equal(safeLink(value),null);
