@@ -62,6 +62,8 @@ GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.
 
 - GitHub 私有仓库：`qiuyang1415926-hash/polar-night`。
 - 目标地址：`https://blog.yangplanet.top`。
-- Cloudflare 区域已选 Free，已保留主域名及 www 的六条 A 记录（DNS only），并补回 `_domainconnect` TXT。原始记录见 `dns-before-cloudflare.json`。
+- Cloudflare 区域已选 Free，已保留主域名及 www 的六条 A 记录（DNS only），补回 `_domainconnect` TXT，并添加 `blog` CNAME → `8f62d931046f05cd.vercel-dns-017.com`（DNS only）。原始记录见 `dns-before-cloudflare.json`。
 - Cloudflare 分配的名称服务器：`julio.ns.cloudflare.com` 与 `pat.ns.cloudflare.com`。尚未在 NameSilo 切换；原名称服务器仍然有效。
-- Vercel 尚未创建网站项目，正式域名与线上登录尚未验收。不能把准备完成当成已上线。
+- Vercel Hobby 项目已部署成功，地址为 `https://polar-night.vercel.app`；首页、GitHub 登录入口和匿名权限检查已通过。已配置四项公开环境变量，Google 继续关闭。
+- GitHub App 仅连接 `polar-night` 一个仓库，`main` 推送自动部署。
+- 已在 Vercel 添加 `blog.yangplanet.top` 并在 Supabase 保留两个本地回调、添加正式回调 `https://blog.yangplanet.top/auth/callback`。名称服务器切换、正式域名 HTTPS 与实际登录仍待完成。
