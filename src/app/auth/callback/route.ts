@@ -18,7 +18,12 @@ export async function GET(request: NextRequest) {
   if (client && code && !request.nextUrl.searchParams.has("error")) {
     try {
       const { error } = await client.auth.exchangeCodeForSession(code);
-      if (!error) return localRedirect(safeReturnTo(request.nextUrl.searchParams.get("next")));
+      if (!error) {
+        const admin=await client.rpc("is_site_admin");
+        if(!admin.error&&admin.data===true)return localRedirect(safeReturnTo(request.nextUrl.searchParams.get("next")));
+        await client.auth.signOut({scope:"local"});
+        return localRedirect("/sign-in?error=owner");
+      }
     } catch { /* Convert authentication failures to a safe, readable status. */ }
   }
   return localRedirect("/sign-in?error=callback");

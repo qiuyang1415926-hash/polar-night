@@ -11,8 +11,14 @@ export function AuthLink() {
     let active = true;
     // INITIAL_SESSION supplies the initial UI state; protected pages still
     // independently verify the user on the server.
-    const { data } = client.auth.onAuthStateChange((_event, session) => { if (active) setSignedIn(Boolean(session?.user)); });
+    let revision=0;
+    const { data } = client.auth.onAuthStateChange((_event, session) => {
+      const current=++revision;
+      if(!session){if(active)setSignedIn(false);return;}
+      // Run outside the auth callback to avoid the SDK's auth lock.
+      setTimeout(()=>{if(active)void client.rpc("is_site_admin").then(result=>{if(active&&current===revision)setSignedIn(!result.error&&result.data===true);});},0);
+    });
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
-  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>{signedIn ? "我的空间" : "Sign in"}</Link>;
+  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>{signedIn ? "博主管理" : "博主登录"}</Link>;
 }

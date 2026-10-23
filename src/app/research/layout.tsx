@@ -1,2 +1,1 @@
-import {requireMemberPage} from "@/lib/auth/member";
-export default async function MemberLayout({children}:{children:React.ReactNode}){await requireMemberPage("/research");return <>{children}</>;}
+export default function PublicLayout({children}:{children:React.ReactNode}){return <>{children}</>;}

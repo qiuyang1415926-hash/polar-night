@@ -52,10 +52,10 @@ test('letters support text-only, image-only and combined publishing through one 
  for(const name of ['', ' '.repeat(5), '字'.repeat(51), 'a\u0000b'])assert.throws(()=>profileName(name));
 });
 
-test('member routes and sign-in return paths cannot redirect visitors off site',async()=>{
- const {memberPath,safeReturnTo}=await import('../src/lib/auth/paths.ts');
- for(const route of ['/writing','/writing/a-note','/french','/research/work','/resources','/about'])assert.equal(memberPath(route),true);
- for(const route of ['/','/mailbox','/sign-in','/writing-other'])assert.equal(memberPath(route),false);
+test('only owner routes require sign-in and return paths cannot leave the site',async()=>{
+ const {ownerPath,safeReturnTo}=await import('../src/lib/auth/paths.ts');
+ for(const route of ['/admin','/admin/preview/a-note','/account'])assert.equal(ownerPath(route),true);
+ for(const route of ['/','/writing','/writing/a-note','/aesthetics','/french','/research/work','/resources','/about','/journal','/mailbox','/sign-in','/admin-other'])assert.equal(ownerPath(route),false);
  assert.equal(safeReturnTo('/aesthetics?view=all&item=photo%3A1'),'/aesthetics?view=all&item=photo%3A1');
  for(const target of ['https://example.com','//example.com','/\\example.com','/auth/callback','/sign-in?next=/','/\nelse',null])assert.equal(safeReturnTo(target),'/account');
 });

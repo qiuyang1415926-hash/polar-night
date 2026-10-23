@@ -56,7 +56,7 @@ DNS 更新需要传播，最终以 NameSilo 权威 DNS 查询、Vercel 域名状
 
 GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.supabase.co/auth/v1/callback`，不是网站自己的 `/auth/callback`。不要因为绑定域名而随意改错这个地址。Google 继续关闭。
 
-上线后检查：首页公开访问、未登录访问会员栏目跳转登录、GitHub 登录返回同一正式域名、管理员后台上传与发布、普通用户不能管理网站。
+上线后检查：所有栏目无需登录可浏览；GitHub 博主登录返回正式域名，后台和所有写入操作仅限博主。
 
 ## 免费套餐
 
@@ -78,5 +78,5 @@ GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.
 - Vercel Hobby 项目已部署成功，地址为 `https://polar-night.vercel.app`；首页、GitHub 登录入口和匿名权限检查已通过。已配置四项公开环境变量，Google 继续关闭。
 - GitHub App 仅连接 `polar-night` 一个仓库，`main` 推送自动部署。
 - 已在 Vercel 添加 `blog.yangplanet.top` 并在 Supabase 保留两个本地回调、添加正式回调 `https://blog.yangplanet.top/auth/callback`。已将 Supabase Site URL 设为正式子域名。
-- 正式站首页与登录页返回 200；匿名访问写作栏目跳转登录，匿名访问后台接口返回 401。浏览器已确认正式域名账号页的管理员入口与 `/admin` 各栏目正常加载；没有为验收发布测试内容。邮箱验证码收件仍需用实际邮箱验证。
+- 正式站内容改为公开读取；匿名访问后台接口仍返回 401。浏览器已确认正式域名账号页的管理员入口与 `/admin` 各栏目正常加载；没有为验收发布测试内容。邮箱登录及公众注册已关闭，仅保留 GitHub 博主登录。
 - NameSilo 已保存 `blog` 的上述 CNAME；原来的七条记录与三个名称服务器均保留。
