@@ -4,6 +4,7 @@ import { requireAdmin, AccessError } from "@/lib/cms/admin";
 import { checkOrigin, json, fail, databaseError } from "@/lib/cms/http";
 import { imageExtension } from "@/lib/cms/validation";
 import {readPhotos,photoPreviews} from "@/lib/cms/photo-library";
+import {imageKitConfig,uploadImageKit,rollbackImageKit} from "@/lib/cms/imagekit";
 export const runtime="nodejs";
 export async function GET() {
   try {
@@ -19,11 +20,12 @@ export async function POST(request: NextRequest) {
     if(!(file instanceof File) || file.size===0 || file.size>10*1024*1024) throw new AccessError(400,"请选择 10 MB 以内的照片。");
     const bytes=new Uint8Array(await file.arrayBuffer());const extension=imageExtension(bytes);
     if(!extension) throw new AccessError(400,"只支持 JPEG、PNG 或 WebP 图片，不支持 SVG、GIF 和其他格式。");
-    const object_path=`${user.id}/${randomUUID()}.${extension}`;
-    const upload=await client.storage.from("site-media").upload(object_path,bytes,{contentType:`image/${extension==='jpg'?'jpeg':extension}`,upsert:false});
+    const cloud=imageKitConfig();
+    const object_path=cloud?await uploadImageKit(file,user.id,extension):`${user.id}/${randomUUID()}.${extension}`;
+    const upload=cloud?{error:null}:await client.storage.from("site-media").upload(object_path,bytes,{contentType:`image/${extension==='jpg'?'jpeg':extension}`,upsert:false});
     if(upload.error) throw new AccessError(503,"图片上传失败，请重试。");
     const {data,error}=await client.from("site_photos").insert({object_path,title:file.name.slice(0,160),alt:file.name.slice(0,160),status:"draft"}).select().single();
-    if(error) {await client.storage.from("site-media").remove([object_path]);databaseError(error.code);}
+    if(error) {try{if(cloud)await rollbackImageKit(object_path);else await client.storage.from("site-media").remove([object_path]);}catch{/* Keep the database error visible; unattached cloud files can be reviewed in ImageKit. */}databaseError(error.code);}
     return json({photo:data},201);
   } catch(error) {return fail(error);}
 }
