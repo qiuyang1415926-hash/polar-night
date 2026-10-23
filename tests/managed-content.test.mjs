@@ -6,6 +6,17 @@ registerHooks({resolve(specifier,context,next){try{return next(specifier,context
 const {validateDocument,parseDocument,safeMediaUrl}=await import('../src/lib/cms/document-validation.ts');
 const {defaultDocuments,isManagedCategory,isManagedSlug,defaultProfile}=await import('../src/lib/cms/documents.ts');
 const {defaultResources}=await import('../src/lib/resources.ts');
+const {applyExampleArticleStates,exampleArticleSlug,exampleArticleCategory}=await import('../src/lib/cms/example-articles.ts');
+test('bundled article recycling is reversible, scoped to one article and excluded from regular posts',()=>{
+ const items=[{slug:'first-note',title:'第一篇'},{slug:'second-note',title:'第二篇'}];
+ const row=hidden=>({slug:exampleArticleSlug('first-note'),body:JSON.stringify({version:1,articleSlug:'first-note',hidden})});
+ const archived=applyExampleArticleStates(items,[row(true)]);
+ assert.deepEqual(archived.map(item=>item.status),['archived','published']);
+ assert.equal(archived[0].title,'第一篇');assert.deepEqual(items[0],{slug:'first-note',title:'第一篇'});
+ assert.deepEqual(applyExampleArticleStates(items,[row(false)]).map(item=>item.status),['published','published']);
+ for(const body of ['{broken',JSON.stringify({version:1,articleSlug:'second-note',hidden:true}),JSON.stringify({version:2,articleSlug:'first-note',hidden:true})])assert.equal(applyExampleArticleStates(items,[{slug:exampleArticleSlug('first-note'),body}])[0].status,'published');
+ assert.equal(isManagedCategory(exampleArticleCategory),true);
+});
 test('managed resources validate links, arbitrary categories and ordering',()=>{
  const document=validateDocument('resource',{data:defaultResources[0],order:2});assert.equal(document.data.url,'https://ocw.mit.edu/');
  for(const url of ['javascript:alert(1)','http://unsafe.test','https://user:password@example.com/'])assert.throws(()=>validateDocument('resource',{data:{...defaultResources[0],url},order:0}));

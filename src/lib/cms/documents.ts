@@ -1,5 +1,6 @@
 import {defaultResearch} from "../research";
 import {examplePhotoCategory} from './example-photos';
+import {exampleArticleCategory} from './example-articles';
 import {defaultHome,type HomeContent} from "../home";
 import type { MusicTrack,DailyNote,Topic } from "../site-content";
 import type { Album } from "../media-library";
@@ -16,7 +17,7 @@ export type ContentEntry = { id:string; title:string; status:"draft"|"published"
 export const defaultProfile: Profile = {personalName:"",displayName:"星球的极夜",englishName:"A PERSONAL SPACE",identity:"在文字、影像与好奇心之间。",bio:"你好，欢迎来到我的数字空间。\n\n在这里，写下思考，收藏光影，学习语言，也探索科学与日常之间那些有趣的联系。",interests:"文学、摄影、语言与科学",quote:"保持好奇，缓慢生长。",avatar:"",website:""};
 export function isContentKind(value:string):value is ContentKind {return contentKinds.some(kind=>kind===value);}
 export function contentCategory(kind:ContentKind){return `cms:${kind}`;}
-export function isManagedCategory(category:string){return category===examplePhotoCategory||contentKinds.some(kind=>contentCategory(kind)===category);}
+export function isManagedCategory(category:string){return category===exampleArticleCategory||category===examplePhotoCategory||contentKinds.some(kind=>contentCategory(kind)===category);}
 export function manifestSlug(kind:ContentKind){return `cms-${kind}-index`;}
 export function isManagedSlug(slug:string){return slug.startsWith("cms-");}
 export function defaultDocuments(kind:ContentKind, videos:Video[]):{slug:string;document:DocumentBody}[] {
@@ -25,4 +26,4 @@ export function defaultDocuments(kind:ContentKind, videos:Video[]):{slug:string;
 }
 export function documentTitle(data:ContentData){return "displayName" in data?data.displayName:data.title;}
 
-export function managedCategoryFilter(){return `(${[...contentKinds.map(contentCategory),examplePhotoCategory].map(category=>`"${category}"`).join(",")})`;}
+export function managedCategoryFilter(){return `(${[...contentKinds.map(contentCategory),examplePhotoCategory,exampleArticleCategory].map(category=>`"${category}"`).join(",")})`;}

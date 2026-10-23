@@ -3,6 +3,7 @@ import { ELAINA_CATEGORY } from "@/lib/elaina";
 import { getPublicTopics } from "./public-documents";
 import { topicLabel } from "@/lib/site-content";
 import {readExamplePhotos} from './example-photo-store';
+import {readExampleArticles} from './example-article-store';
 import { managedCategoryFilter, isManagedCategory } from "./documents";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
@@ -22,11 +23,11 @@ export const getPublishedArticles = cache(async (): Promise<Article[]> => {
   const client=await createSessionClient();
   if(!client) return localArticles;
   try {
-    const [{data,error},topics]=await Promise.all([client.from("site_posts").select("id,slug,title,excerpt,category,body,published_on,status,updated_at,created_at").eq("status","published").not("category","in",managedCategoryFilter()).order("published_on",{ascending:false}),getPublicTopics()]);
-    if(error) return localArticles;
+    const [{data,error},topics,examples]=await Promise.all([client.from("site_posts").select("id,slug,title,excerpt,category,body,published_on,status,updated_at,created_at").eq("status","published").not("category","in",managedCategoryFilter()).order("published_on",{ascending:false}),getPublicTopics(),readExampleArticles(client)]);
+    if(error) return [];
     const cloud=(data as Post[]).filter(post=>!isManagedCategory(post.category)).map(post=>({...toArticle(post),category:topicLabel(post.category,topics)}));
-    return [...cloud,...localArticles.filter(article=>!cloud.some(post=>post.slug===article.slug))].sort((a,b)=>b.date.localeCompare(a.date));
-  } catch { return localArticles; }
+    return [...cloud,...examples.filter(article=>article.status==='published'&&!cloud.some(post=>post.slug===article.slug))].sort((a,b)=>b.date.localeCompare(a.date));
+  } catch { return []; }
 });
 export const getPublishedPhotos = cache(async (): Promise<Photo[]> => {
   const client=await createSessionClient();
