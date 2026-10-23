@@ -1,8 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getSupabaseConfig } from "./config";
+import { cache } from "react";
 
-export async function createClient() {
+// React cache is scoped to this render, never shared between visitors.
+export const createClient = cache(async () => {
   const config = getSupabaseConfig();
   if (!config) return null;
   const store = await cookies();
@@ -15,4 +17,4 @@ export async function createClient() {
       },
     },
   });
-}
+});

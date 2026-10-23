@@ -22,9 +22,8 @@ export const getPublishedArticles = cache(async (): Promise<Article[]> => {
   const client=await createSessionClient();
   if(!client) return localArticles;
   try {
-    const {data,error}=await client.from("site_posts").select("id,slug,title,excerpt,category,body,published_on,status,updated_at,created_at").eq("status","published").not("category","in",managedCategoryFilter()).order("published_on",{ascending:false});
+    const [{data,error},topics]=await Promise.all([client.from("site_posts").select("id,slug,title,excerpt,category,body,published_on,status,updated_at,created_at").eq("status","published").not("category","in",managedCategoryFilter()).order("published_on",{ascending:false}),getPublicTopics()]);
     if(error) return localArticles;
-    const topics=await getPublicTopics();
     const cloud=(data as Post[]).filter(post=>!isManagedCategory(post.category)).map(post=>({...toArticle(post),category:topicLabel(post.category,topics)}));
     return [...cloud,...localArticles.filter(article=>!cloud.some(post=>post.slug===article.slug))].sort((a,b)=>b.date.localeCompare(a.date));
   } catch { return localArticles; }

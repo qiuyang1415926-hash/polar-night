@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/navigation-link";
 import { AuthLink } from "@/components/auth-link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";

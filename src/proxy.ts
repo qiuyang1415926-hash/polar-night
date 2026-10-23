@@ -17,7 +17,9 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  try { const {data}=await client.auth.getUser();if(memberPath(request.nextUrl.pathname)&&!data.user){const target=new URL('/sign-in',request.url);target.searchParams.set('next',request.nextUrl.pathname+request.nextUrl.search);const redirected=NextResponse.redirect(target);for(const cookie of response.cookies.getAll())redirected.cookies.set(cookie);return redirected;} }
+  // Verify signed claims here; pages and write APIs still perform their own
+  // getUser / RLS checks. Avoid a second remote user lookup on every navigation.
+  try { const {data,error}=await client.auth.getClaims();if(memberPath(request.nextUrl.pathname)&&(error||!data?.claims?.sub)){const target=new URL('/sign-in',request.url);target.searchParams.set('next',request.nextUrl.pathname+request.nextUrl.search);const redirected=NextResponse.redirect(target);for(const cookie of response.cookies.getAll())redirected.cookies.set(cookie);return redirected;} }
   catch { /* Account page independently verifies identity and handles network failures. */ }
   response.headers.set("Cache-Control", "private, no-store");
   return response;

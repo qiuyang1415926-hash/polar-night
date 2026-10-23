@@ -207,3 +207,16 @@ html[data-theme="aurora"] .hero-image {opacity:.9}
 @keyframes section-aurora-flow{0%,100%{transform:translateY(2px) scaleY(.78)}50%{transform:translateY(-2px) scaleY(1.12)}}
 @keyframes section-star-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.section-symbol-aurora path,.section-orbit-point{animation:none}}
+
+.site-header a:has(>.navigation-hint){position:relative}
+.navigation-hint{position:absolute;left:22%;right:22%;bottom:3px;height:2px;border-radius:999px;background:currentColor;opacity:0;pointer-events:none}
+.navigation-hint.is-pending{animation:navigation-wait 1s ease-in-out .12s infinite}
+.route-loading{padding:90px 0 70px;min-height:65vh;overflow:hidden}
+.route-loading>div{background:color-mix(in srgb,var(--foreground) 6%,transparent);border-radius:24px;animation:content-wait 1.5s ease-in-out infinite alternate}
+.route-loading-title{width:min(420px,70%);height:58px;margin-bottom:28px}
+.route-loading-line{width:min(580px,90%);height:18px;margin-bottom:65px}
+.route-loading-panel{height:230px;width:100%}
+@keyframes navigation-wait{0%,100%{opacity:.2;transform:scaleX(.4)}50%{opacity:.7;transform:scaleX(1)}}
+@keyframes content-wait{from{opacity:.45}to{opacity:1}}
+@media(max-width:700px){.route-loading{padding-top:55px}.route-loading-title{height:42px}.route-loading-panel{height:180px}}
+@media(prefers-reduced-motion:reduce){.navigation-hint.is-pending{animation:none;opacity:.6}.route-loading>div{animation:none}}
