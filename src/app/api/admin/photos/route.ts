@@ -3,14 +3,12 @@ import { randomUUID } from "node:crypto";
 import { requireAdmin, AccessError } from "@/lib/cms/admin";
 import { checkOrigin, json, fail, databaseError } from "@/lib/cms/http";
 import { imageExtension } from "@/lib/cms/validation";
+import {readPhotos,photoPreviews} from "@/lib/cms/photo-library";
 export const runtime="nodejs";
 export async function GET() {
   try {
-    const {client}=await requireAdmin();const {data,error}=await client.from("site_photos").select("*").order("sort_order").order("created_at",{ascending:false});if(error) databaseError(error.code);
-    if(!data.length) return json({photos:[]});
-    const signed=await client.storage.from("site-media").createSignedUrls(data.map(photo=>photo.object_path),3600);
-    if(signed.error) throw new AccessError(503,"暂时无法加载图片预览。");
-    return json({photos:data.map((photo,i)=>({...photo,preview_url:signed.data[i]?.signedUrl??""}))});
+    const {client}=await requireAdmin();
+    return json({photos:await photoPreviews(client,await readPhotos(client))});
   } catch(error) {return fail(error);}
 }
 export async function POST(request: NextRequest) {

@@ -10,7 +10,8 @@ import { cache } from "react";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { articles as localArticles, type Article } from "@/lib/articles";
 import { photos as localPhotos, type Photo } from "@/lib/media";
-import type { Post, Picture } from "./types";
+import {readPhotos} from "./photo-library";
+import type { Post } from "./types";
 export function publicClient() {
   const config = getSupabaseConfig();
   return config ? createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}}) : null;
@@ -33,9 +34,8 @@ export const getPublishedPhotos = cache(async (): Promise<Photo[]> => {
   const client=await createSessionClient();
   if(!client) return localPhotos;
   try {
-    const [result,examples]=await Promise.all([client.from("site_photos").select("*").eq("status","published").order("sort_order").order("created_at",{ascending:false}),readExamplePhotos(client)]);
-    if(result.error)return [];
-    const pictures=result.data as Picture[];
+    const [result,examples]=await Promise.all([readPhotos(client,true),readExamplePhotos(client)]);
+    const pictures=result;
     const cloud: Photo[]=pictures.map(photo=>({src:`/api/media/${photo.id}`,title:photo.title,english:photo.english,alt:photo.alt,note:photo.note,example:false}));
     return [...cloud,...examples.filter(item=>item.status==='published').map(item=>({src:item.src,title:item.title,english:item.english??'',alt:item.alt,note:item.note,source:item.source,example:item.example}))];
   } catch { return []; }

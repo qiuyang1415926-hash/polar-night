@@ -1,15 +1,17 @@
-import { LinkedText } from "./linked-text";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import Image from "next/image";
-import { parseArticleImage } from "@/lib/elaina";
-// Deliberately small Markdown subset. Text is escaped by React; no raw HTML is accepted.
-export function ArticleBody({ body }: { body: string }) {
-  return <div className="prose">{body.split(/\n\s*\n/).map((block,index)=> {
-    const image = parseArticleImage(block);
-    if(image) return <figure className="article-inline-image" key={index}><Image src={image.src} alt={image.alt} width={1200} height={800} unoptimized sizes="(max-width:700px) 100vw, 760px"/><figcaption>{image.alt}</figcaption></figure>;
-    if (block.startsWith("## ")) return <h2 key={index}>{<LinkedText text={block.slice(3)}/>}</h2>;
-    if (block.startsWith("### ")) return <h3 key={index}>{<LinkedText text={block.slice(4)}/>}</h3>;
-    if (block.split("\n").every(line=>line.startsWith("> "))) return <blockquote key={index}><LinkedText text={block.split("\n").map(line=>line.slice(2)).join(" ")}/></blockquote>;
-    if (block.split("\n").every(line=>line.startsWith("- "))) return <ul key={index}>{block.split("\n").map((line,i)=><li key={i}><LinkedText text={line.slice(2)}/></li>)}</ul>;
-    return <p key={index}><LinkedText text={block}/></p>;
-  })}</div>;
+import Link from "next/link";
+import {safeLink} from "@/lib/inline-links";
+import {safeMediaUrl} from "@/lib/cms/document-validation";
+
+// No raw HTML or trusted TeX commands. Uploaded images remain publication-gated.
+export function ArticleBody({body}:{body:string}){
+ return <div className="prose"><Markdown skipHtml remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[[rehypeKatex,{trust:false,strict:"warn",maxExpand:1000,maxSize:20}]]} components={{
+  a({href,children}){const url=href?safeLink(href):null;if(!url)return <span>{children}</span>;return url.startsWith("/")||url.startsWith("#")?<Link href={url}>{children}</Link>:<a href={url} target="_blank" rel="noopener noreferrer">{children}</a>;},
+  img({src,alt}){if(typeof src!=="string"||!safeMediaUrl(src,"image"))return <span>{alt||"图片地址不可用"}</span>;return <Image className="markdown-image" unoptimized src={src} alt={alt||"文章配图"} width={1200} height={800} sizes="(max-width:700px) 100vw,760px" style={{width:"100%",height:"auto"}} referrerPolicy="no-referrer"/>;},
+  table({children}){return <div className="markdown-table"><table>{children}</table></div>;}
+ }}>{body}</Markdown></div>;
 }

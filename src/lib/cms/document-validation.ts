@@ -2,7 +2,7 @@ import {experimentSection,ideasSection} from "../research";
 import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
 import { type ContentKind, type DocumentBody, type ContentData } from "./documents";
-import { InputError } from "./validation";
+import { InputError,articleExcerpt } from "./validation";
 export function safeExternalUrl(value:string){
  try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password;}catch{return false;}
 }
@@ -56,10 +56,13 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   if(cover&&!data.items.includes(cover))throw new InputError("封面必须是本相册中的影像。");
   result={title:field("title","相册名称",180),description:field("description","相册说明",5000,false),cover,items:data.items as string[]};
  }else if(kind==="resource"){
-  const url=field("url","资源网址",2000);if(!safeExternalUrl(url))throw new InputError("资源网址请填写完整的 HTTPS 地址。");
-  result={title:field("title","资源名称",180),description:field("description","资源介绍",1000),category:field("category","资源分类",60),label:field("label","语言或标签",100),url};
+  const url=field("url","资源网址",2000,false);if(url&&!safeExternalUrl(url))throw new InputError("资源网址请填写完整的 HTTPS 地址。");
+  const body=data.body===undefined?"":field("body","资料正文",100000,false),title=field("title","资源名称",180);
+  if(!url&&!body)throw new InputError("请填写资源网址或资料正文，至少选择一种。");
+  const description=data.description===undefined?"":field("description","资源介绍",1000,false);
+  result={title,description:description||articleExcerpt(body,title),category:field("category","资源分类",60),label:data.label===undefined?"":field("label","语言或标签",100,false),url,...(body?{body}:{})};
  }else if(kind==="video"){
-  const src=field("src","视频地址",2000);if(!safeMediaUrl(src,"video"))throw new InputError("请使用 HTTPS 的 MP4 / WebM 直链，或 /images/ 下的视频路径；普通视频网站页面不能直接播放。");
+  const src=field("src","视频地址",2000);if(!safeMediaUrl(src,"video")&&!safeExternalUrl(src))throw new InputError("请填写 HTTPS 视频网址，或 /images/ 下的 MP4 / WebM 路径。");
   const poster=field("poster","封面地址",2000,false);if(poster&&!safeMediaUrl(poster,"image"))throw new InputError("封面请使用已发布照片地址或 HTTPS 图片直链。");
   const source=field("source","来源网址",2000,false);if(source&&!safeExternalUrl(source))throw new InputError("来源网址须为 HTTPS。");
   result={title:field("title","视频标题",180),description:field("description","视频介绍",2000),src,poster,source,sourceLabel:field("sourceLabel","来源名称",180,false),example:data.example===true};

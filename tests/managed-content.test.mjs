@@ -23,10 +23,11 @@ test('managed resources validate links, arbitrary categories and ordering',()=>{
  assert.throws(()=>validateDocument('resource',{data:defaultResources[0],order:-1}));
  assert.throws(()=>validateDocument('resource',{data:{...defaultResources[0],title:''},order:0}));
 });
-test('video entries accept playable links and reject page, script and traversal URLs',()=>{
+test('video entries accept direct files and external pages but reject unsafe URLs',()=>{
  const video={title:'短片',description:'片段',src:'https://example.com/film.mp4?token=123',poster:'',source:'',sourceLabel:''};
  assert.equal(validateDocument('video',{data:video,order:0}).data.src,video.src);
- for(const src of ['https://youtube.com/watch?v=123','javascript:alert(1)','/images/../../private.mp4'])assert.throws(()=>validateDocument('video',{data:{...video,src},order:0}));
+ assert.equal(validateDocument('video',{data:{...video,src:'https://youtube.com/watch?v=123'},order:0}).data.src,'https://youtube.com/watch?v=123');
+ for(const src of ['javascript:alert(1)','http://example.com/video','https://user:pass@example.com/movie.mp4','/images/../../private.mp4'])assert.throws(()=>validateDocument('video',{data:{...video,src},order:0}));
  assert.equal(safeMediaUrl('/images/flower.mp4','video'),true);
  assert.equal(safeMediaUrl('/api/media/de80d2db-26c4-4899-a860-7dc211e0ffe2','image'),true);
  assert.equal(safeMediaUrl('https://example.com/image.svg','image'),false);
@@ -103,4 +104,14 @@ test('example photo removal persists by stable ID, is reversible and does not be
  assert.equal(applyExamplePhotoStates(items,[{...removed,body:JSON.stringify({version:1,mediaId:items[1].id,hidden:true})}])[0].status,'published');
  assert.equal(isManagedCategory(examplePhotoCategory),true);
  assert.ok(managedCategoryFilter().includes(`"${examplePhotoCategory}"`));
+});
+
+
+test('resources publish rich Markdown without a URL and retain older link entries',()=>{
+ const body='# 资料\n\n![图片](/api/media/de80d2db-26c4-4899-a860-7dc211e0ffe2)\n\n$x^2$';
+ const rich=validateDocument('resource',{data:{title:'图文笔记',category:'数学',url:'',body},order:0});
+ assert.equal(rich.data.body,body);assert.equal(rich.data.url,'');assert.ok(rich.data.description);
+ assert.deepEqual(parseDocument('resource',JSON.stringify(rich)),rich);
+ assert.throws(()=>validateDocument('resource',{data:{title:'空白',category:'数学',url:'',body:''},order:0}));
+ const old=validateDocument('resource',{data:defaultResources[0],order:0});assert.equal('body' in old.data,false);
 });

@@ -216,7 +216,22 @@ html[data-theme="aurora"] .hero-image {opacity:.9}
 .route-loading-title{width:min(420px,70%);height:58px;margin-bottom:28px}
 .route-loading-line{width:min(580px,90%);height:18px;margin-bottom:65px}
 .route-loading-panel{height:230px;width:100%}
+.prose strong{font-weight:700}.prose em{font-style:italic}.prose del{text-decoration:line-through}
+.prose pre{overflow:auto;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;font:14px/1.8 ui-monospace,monospace;white-space:pre}
+.prose :not(pre)>code{font: .88em ui-monospace,monospace;background:var(--surface);padding:3px 6px;border-radius:6px}
+.markdown-table{overflow:auto;margin:30px 0}.markdown-table table{width:100%;border-collapse:collapse;font-size:.9em}.markdown-table th,.markdown-table td{padding:12px 16px;border:1px solid var(--line);text-align:left}.markdown-table th{background:var(--surface);font-weight:600}
+.prose .markdown-image{display:block;border-radius:20px;margin:30px 0}.prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:15px 2px}.prose .katex{font-size:1.1em}
+.prose ol{list-style:decimal;padding-left:1.6em}.prose ul{list-style:disc;padding-left:1.6em}.prose li{margin:8px 0}.prose hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 @keyframes navigation-wait{0%,100%{opacity:.2;transform:scaleX(.4)}50%{opacity:.7;transform:scaleX(1)}}
 @keyframes content-wait{from{opacity:.45}to{opacity:1}}
 @media(max-width:700px){.route-loading{padding-top:55px}.route-loading-title{height:42px}.route-loading-panel{height:180px}}
 @media(prefers-reduced-motion:reduce){.navigation-hint.is-pending{animation:none;opacity:.6}.route-loading>div{animation:none}}
+
+/* Large photo libraries render a small window of thumbnails at a time. */
+.collection-load-more { display:flex; justify-content:center; padding:2rem 0; }
+.storage-meter { padding:1rem 1.25rem; margin:1rem 0 1.5rem; border:1px solid var(--line); border-radius:20px; }
+.storage-meter meter { width:100%; height:.7rem; accent-color:var(--foreground); }
+.storage-meter p { margin:.35rem 0; }
+
+.external-video-placeholder {position:absolute;inset:0;background:var(--surface);}
+.media-viewer-stage .external-video {position:absolute;inset:0;margin:auto;width:max-content;height:max-content;}
