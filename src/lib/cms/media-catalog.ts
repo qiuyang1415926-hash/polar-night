@@ -1,0 +1,8 @@
+import { photos as localPhotos, videos as localVideos, type Video } from "@/lib/media";
+import type { LibraryItem } from "@/lib/media-library";
+import type { Picture } from "./types";
+import type { ContentEntry } from "./documents";
+export function localPhotoItems():LibraryItem[]{return localPhotos.map(photo=>({id:`photo:local-${photo.src.split('/').at(-1)!.split('.')[0]}`,kind:"photo",src:photo.src,title:photo.title,alt:photo.alt,note:photo.note,english:photo.english,addedAt:null,source:photo.source,example:photo.example,status:"published"}));}
+export function photoItem(photo:Picture & {created_at?:string;preview_url?:string}):LibraryItem{return {location:typeof photo.latitude==="number"&&typeof photo.longitude==="number"?{label:photo.place_label||"",latitude:photo.latitude,longitude:photo.longitude}:undefined,id:`photo:${photo.id}`,kind:"photo",src:`/api/media/${photo.id}`,previewSrc:photo.preview_url,title:photo.title,alt:photo.alt,note:photo.note,english:photo.english,addedAt:photo.created_at??null,status:photo.status};}
+export function videoItem(video:Video,slug:string,addedAt:string|null,status:LibraryItem['status']="published"):LibraryItem{return {id:`video:${slug}`,kind:"video",src:video.src,poster:video.poster,title:video.title,alt:video.title,note:video.description,addedAt,source:video.source,sourceLabel:video.sourceLabel,example:video.example,status};}
+export function adminVideoItems(entries:ContentEntry[],initialized:boolean):LibraryItem[]{return initialized?entries.map(entry=>videoItem(entry.document.data as Video,entry.slug!,entry.slug?.includes("-default-")?null:entry.created_at??null,entry.status)):localVideos.map((video,i)=>videoItem(video,`cms-video-default-${i+1}`,null));}

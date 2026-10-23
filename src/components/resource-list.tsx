@@ -1,0 +1,19 @@
+"use client";
+import {useState} from "react";
+import type {Resource} from "@/lib/resources";
+import type {PublicTopic} from "@/lib/site-content";
+import {ContentCollection} from "./collection/content-collection";
+import {LayoutSwitch} from "./collection/layout-switch";
+import {usePreference} from "./site/preferences";
+import {Modal} from "./site/modal";
+export function ResourceList({resources,topics=[]}:{resources:Resource[];topics?:PublicTopic[]}){
+ const [category,setCategory]=useState("全部"),[query,setQuery]=useState(""),[directory,setDirectory]=useState(false);
+ const [layout,setLayout]=usePreference("polar-night.resources.layout",["list","grid","orbit"] as const,"list");
+ const categories=[...new Set([...topics.filter(topic=>topic.scope==='resource').map(topic=>topic.title),...resources.map(resource=>resource.category)])];
+ const filtered=resources.filter(resource=>(category==="全部"||resource.category===category)&&`${resource.title} ${resource.description}`.toLowerCase().includes(query.trim().toLowerCase()));
+ const shown=category==='全部'?categories:[category];
+ const items=(entries:Resource[])=>entries.map((resource,index)=>({id:`${resource.url}-${index}`,title:resource.title,description:resource.description,subtitle:resource.category,url:resource.url,external:true}));
+ function go(name:string){setDirectory(false);if(layout==='orbit'){setCategory(name);return;}setCategory('全部');requestAnimationFrame(()=>document.getElementById(`resource-module-${categories.indexOf(name)}`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));}
+ const links=<nav aria-label="资料模块目录"><button aria-current={category==='全部'?'true':undefined} onClick={()=>{setCategory('全部');setDirectory(false);document.getElementById('resource-top')?.scrollIntoView({block:'start'});}}>全部资料<span>{resources.length}</span></button>{categories.map(name=><button key={name} onClick={()=>go(name)}>{name}<span>{resources.filter(resource=>resource.category===name).length}</span></button>)}</nav>;
+ return <div id="resource-top"><div className="resource-controls"><div className="filter-tabs" role="group" aria-label="资料模块">{['全部',...categories].map(item=><button key={item} aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div><label className="search-field"><span className="sr-only">搜索资源</span><input type="search" placeholder="搜索资料…" value={query} onChange={event=>setQuery(event.target.value)}/></label></div><div className="collection-toolbar"><p className="result-count" role="status">{filtered.length} 项资料</p><button className="resource-directory-trigger outline-button" onClick={()=>setDirectory(true)}>目录</button><LayoutSwitch value={layout} onChange={setLayout}/></div><div className="resource-library"><div className="resource-modules">{layout==='orbit'?<ContentCollection layout={layout} items={items(filtered)}/>:shown.map(name=>{const entries=filtered.filter(resource=>resource.category===name);return <section id={`resource-module-${categories.indexOf(name)}`} className="resource-module" key={name}><h2>{name}<span>{entries.length}</span></h2>{topics.find(topic=>topic.title===name&&topic.scope==='resource')?.description&&<p className="resource-module-description">{topics.find(topic=>topic.title===name&&topic.scope==='resource')?.description}</p>}{entries.length?<ContentCollection layout={layout} items={items(entries)}/>:<p className="module-empty">这里为下一份收藏留着位置。</p>}</section>;})}{!filtered.length&&query&&<div className="empty-results"><h2>暂时没有找到。</h2><button className="text-link" onClick={()=>{setQuery("");setCategory("全部");}}>查看全部</button></div>}</div><aside className="resource-directory"><h2>目录</h2>{links}</aside></div><Modal open={directory} onClose={()=>setDirectory(false)} title="目录" className="directory-modal">{links}</Modal></div>;
+}

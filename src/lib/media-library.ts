@@ -1,0 +1,25 @@
+export type LibraryItem = {
+  location?:import("./locations").MemoryLocation; id:string; kind:"photo"|"video"; src:string; previewSrc?:string; poster?:string;
+  title:string; alt:string; note:string; english?:string; addedAt:string|null;
+  source?:string; sourceLabel?:string; example?:boolean; status?:"draft"|"published"|"archived";
+};
+export type Album = { title:string; description:string; cover:string; items:string[] };
+export type PublicAlbum = Album & {slug:string;order:number};
+export function isMediaReference(value:string){return /^(?:photo:(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|local-[a-z0-9-]+)|video:cms-video-(?:default-\d+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}))$/i.test(value);}
+export function resolveAlbumItems(album:Album,items:LibraryItem[]){
+  const byId=new Map(items.map(item=>[item.id,item]));
+  return album.items.map(id=>byId.get(id)).filter((item):item is LibraryItem=>Boolean(item));
+}
+export function albumCover(album:Album,items:LibraryItem[]){
+  const selected=resolveAlbumItems(album,items);
+  return selected.find(item=>item.id===album.cover)??selected[0]??null;
+}
+export function sortByAdded(items:LibraryItem[],direction:"newest"|"oldest"){
+  return [...items].sort((a,b)=>{
+    // Local examples have no real upload date. Keep them last without inventing one.
+    if(!a.addedAt&&!b.addedAt)return a.id.localeCompare(b.id);
+    if(!a.addedAt)return 1;if(!b.addedAt)return -1;
+    return (direction==="newest"?-1:1)*(Date.parse(a.addedAt)-Date.parse(b.addedAt))||a.id.localeCompare(b.id);
+  });
+}
+export function formatAdded(value:string|null){return value?new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Shanghai"}).format(new Date(value)):"示例素材";}

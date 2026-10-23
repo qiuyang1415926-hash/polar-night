@@ -1,0 +1,4456 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "level": 0,
+      "levelTitle": "LEVEL 0 — BEFORE LEARNING FRENCH",
+      "title": "Lesson 1: What is French? & Your First Words",
+      "subtitle": "Discover how much French you already know through English cognates & greetings",
+      "xpReward": 50,
+      "objectives": [
+        "Understand why English speakers already know 30%+ of French vocabulary (Cognates 同源词)",
+        "Master your first 5 essential French words with accurate IPA",
+        "Learn the #1 French rhythm rule: gentle stress on the final syllable"
+      ],
+      "culturalHookEn": "Did you know? After 1066, French became the language of England’s royal court for 300 years. As a result, nearly 30% of English words come directly from French! Words like \"table\", \"restaurant\", \"menu\", \"art\", and \"culture\" are spelled identically in both languages.",
+      "culturalHookZh": "你知道吗？由于历史上诺曼征服的影响，英语中有将近30%的词汇直接源自法语（语言学称为 Cognates 同源词）！比如 table, restaurant, menu, art, culture,université，拼写几乎一模一样，你只需要学会法语的发音规则就能瞬间解锁上千词汇！",
+      "grammarNote": {
+        "title": "Stress & Rhythm (Syllable Stress 音节重音)",
+        "termExplainZh": "术语解析：Syllable Stress（音节重音）指单词中读得稍重、稍长的那个音节。",
+        "contentEn": "In English, stress jumps around (pho-TO-gra-phy vs PHO-to-graph). In French, all syllables are pronounced evenly, and the voice lands gently on the VERY LAST pronounced syllable of a word or phrase!",
+        "contentZh": "英语的重音位置变化多端，而法语极其规律：每个音节均匀清晰，重音永远轻轻落在词组或句子的【最后一个发音音节】上！"
+      },
+      "vocab": [
+        {
+          "id": "v1-1",
+          "topic": "Greetings",
+          "fr": "Bonjour",
+          "ipa": "/bɔ̃.ʒuʁ/",
+          "en": "Hello / Good morning",
+          "zh": "你好 / 早上好",
+          "memory": "Bon (/bɔ̃/ = good) + jour (/ʒuʁ/ = day) → Good day!",
+          "example": "Bonjour ! Comment allez-vous ?",
+          "exampleEn": "Hello! How are you?",
+          "exampleZh": "您好！您近来好吗？"
+        },
+        {
+          "id": "v1-2",
+          "topic": "Greetings",
+          "fr": "Merci",
+          "ipa": "/mɛʁ.si/",
+          "en": "Thank you",
+          "zh": "谢谢",
+          "memory": "Related to English \"mercy\". Keep your tongue tip behind bottom teeth for /ʁ/!",
+          "example": "Merci beaucoup !",
+          "exampleEn": "Thank you very much!",
+          "exampleZh": "非常感谢！"
+        },
+        {
+          "id": "v1-3",
+          "topic": "Greetings",
+          "fr": "Oui",
+          "ipa": "/wi/",
+          "en": "Yes",
+          "zh": "是的",
+          "memory": "Spelled O-U-I, where \"ou\" (/u/) + \"i\" (/i/) glides fast into /wi/ (sounds like English \"we\"!).",
+          "example": "Oui, je comprends.",
+          "exampleEn": "Yes, I understand.",
+          "exampleZh": "是的，我明白。"
+        },
+        {
+          "id": "v1-4",
+          "topic": "Greetings",
+          "fr": "Non",
+          "ipa": "/nɔ̃/",
+          "en": "No",
+          "zh": "不 / 不是",
+          "memory": "Spelled N-O-N. The \"on\" makes the rounded nasal vowel /ɔ̃/ — do NOT pronounce the final n!",
+          "example": "Non, merci.",
+          "exampleEn": "No, thank you.",
+          "exampleZh": "不用了，谢谢。"
+        },
+        {
+          "id": "v1-5",
+          "topic": "Core",
+          "fr": "Le français",
+          "ipa": "/lə fʁɑ̃.sɛ/",
+          "en": "French (the language)",
+          "zh": "法语",
+          "memory": "Cedilla \"ç\" makes a soft /s/ sound; \"ai\" makes /ɛ/; final \"-s\" is completely silent!",
+          "example": "J’aime le français.",
+          "exampleEn": "I love French.",
+          "exampleZh": "我喜欢法语。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Léa (Parisian Student)",
+          "fr": "Bonjour !",
+          "ipa": "/bɔ̃.ʒuʁ/",
+          "en": "Hello!",
+          "zh": "你好！"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonjour ! Merci !",
+          "ipa": "/bɔ̃.ʒuʁ | mɛʁ.si/",
+          "en": "Hello! Thank you!",
+          "zh": "你好！谢谢！"
+        },
+        {
+          "speaker": "Léa",
+          "fr": "Tu aimes le français ?",
+          "ipa": "/ty ɛm lə fʁɑ̃.sɛ/",
+          "en": "Do you like French?",
+          "zh": "你喜欢法语吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui, beaucoup !",
+          "ipa": "/wi | bo.ku/",
+          "en": "Yes, very much!",
+          "zh": "是的，非常喜欢！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What does \"Bonjour\" (/bɔ̃.ʒuʁ/) literally mean based on its two roots \"Bon\" + \"Jour\"?",
+          "options": [
+            "Good night",
+            "Good day / Hello",
+            "Thank you very much",
+            "See you tomorrow"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Bon\" means good and \"jour\" means day — so \"Bonjour\" literally means \"Good day\" and is used all daytime!",
+          "explanationZh": "Bon 是“好”，jour 是“白天/日子”，合起来就是“日安/你好”！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Merci",
+          "ipa": "/mɛʁ.si/",
+          "question": "Listen carefully to the audio. Which French word did you hear?",
+          "options": [
+            "Bonjour (/bɔ̃.ʒuʁ/)",
+            "Merci (/mɛʁ.si/)",
+            "Oui (/wi/)",
+            "Non (/nɔ̃/)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "You heard \"Merci\" (/mɛʁ.si/), meaning \"Thank you\". Notice the open /ɛ/ and soft uvular /ʁ/.",
+          "explanationZh": "你听到的是 Merci (/mɛʁ.si/，谢谢)。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete the polite response: \"_____, merci.\" (No, thank you.)",
+          "sentenceParts": [
+            "",
+            ", merci."
+          ],
+          "options": [
+            "Non",
+            "Bonjour",
+            "Français",
+            "Jour"
+          ],
+          "correctAnswer": "Non",
+          "explanationEn": "\"Non, merci\" (/nɔ̃ mɛʁ.si/) means \"No, thank you.\" Remember not to pronounce the final -n!",
+          "explanationZh": "Non, merci 表示“不用了，谢谢”，其中 on 发鼻化元音 /ɔ̃/。"
+        },
+        {
+          "type": "sentence-order",
+          "question": "Arrange the tiles to say: \"Yes, thank you!\" in French:",
+          "words": [
+            "merci",
+            "Oui,",
+            "!"
+          ],
+          "correctOrder": [
+            "Oui,",
+            "merci",
+            "!"
+          ],
+          "explanationEn": "\"Oui, merci !\" (/wi mɛʁ.si/) is \"Yes, thank you!\"",
+          "explanationZh": "Oui, merci ! 即“好的，谢谢！”"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonjour, merci !",
+          "targetIpa": "/bɔ̃.ʒuʁ | mɛʁ.si/",
+          "targetEn": "Hello, thank you!",
+          "tipEn": "Round your lips for /ɔ̃/ in Bon, vibrate /ʒ/ in jour, and keep your tongue tip down on bottom teeth for /ʁ/!",
+          "tipZh": "发 Bon 时注意鼻腔共鸣，发 jour 和 merci 的 r 时舌尖抵住下齿背。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "level": 0,
+      "levelTitle": "LEVEL 0 — BEFORE LEARNING FRENCH",
+      "title": "Lesson 2: The French Alphabet & Accent Marks",
+      "subtitle": "26 familiar letters + 5 magical French accent marks that unlock pronunciation",
+      "xpReward": 50,
+      "objectives": [
+        "Learn how French uses the exact same 26-letter Latin alphabet as English",
+        "Master the 5 French accent marks: é, è, ê, ë, and ç",
+        "Understand why French \"H\" is ALWAYS 100% silent"
+      ],
+      "culturalHookEn": "French uses the exact same 26 letters you already know from English! Even better, French adds little visual road signs on top of vowels (called diacritics/accents) so you never have to guess how a vowel is pronounced.",
+      "culturalHookZh": "法语使用的是你早已烂熟于心的26个拉丁字母！而且法语非常贴心地在元音上方加了“路标”（重音符号），让你一眼就能看出这个字母该怎么张嘴发音。",
+      "grammarNote": {
+        "title": "Diacritics / Accent Marks (重音与变音符号)",
+        "termExplainZh": "术语解析：Diacritics（变音符号）是加在字母上方或下方用来指示准确发音或区分词义的符号。",
+        "contentEn": "1) L’accent aigu (é) → always /e/ (café). 2) L’accent grave (è, à, ù) → opens e to /ɛ/ (mère) or distinguishes words (ou = or vs où = where). 3) L’accent circonflexe (ê, â, î, ô, û) → often shows an old Latin \"s\" dropped out (forêt = forest, hôpital = hospital). 4) La cédille (ç) → makes c sound like /s/ before a, o, u (français).",
+        "contentZh": "记住四大高频符号：1) 闭音符 é 永远读微笑音 /e/；2) 开音符 è 读大口 /ɛ/；3) 长音符（小帽子）ê 常对应英语同源词里的字母 s（如 fête = feast，île = isle）；4) 软音符 ç 让 c 在 a/o/u 前保持发 /s/ 音！"
+      },
+      "vocab": [
+        {
+          "id": "v2-1",
+          "topic": "Alphabet & Spelling",
+          "fr": "Un café",
+          "ipa": "/œ̃ ka.fe/",
+          "en": "A coffee / A café",
+          "zh": "一杯咖啡 / 一家咖啡馆",
+          "memory": "Acute accent \"é\" at the end tells you to pronounce it /e/ instead of silent e!",
+          "example": "Je prends un café.",
+          "exampleEn": "I am having a coffee.",
+          "exampleZh": "我喝一杯咖啡。"
+        },
+        {
+          "id": "v2-2",
+          "topic": "Alphabet & Spelling",
+          "fr": "Un hôtel",
+          "ipa": "/œ̃.no.tɛl/",
+          "en": "A hotel",
+          "zh": "一家酒店",
+          "memory": "Circumflex \"ô\" = English \"hostel\"! And remember: letter H is 100% silent in French!",
+          "example": "Voici un hôtel à Paris.",
+          "exampleEn": "Here is a hotel in Paris.",
+          "exampleZh": "这是巴黎的一家酒店。"
+        },
+        {
+          "id": "v2-3",
+          "topic": "Alphabet & Spelling",
+          "fr": "Une forêt",
+          "ipa": "/yn fɔ.ʁɛ/",
+          "en": "A forest",
+          "zh": "一片森林",
+          "memory": "Circumflex \"ê\" stands for the \"s\" in English \"forest\"! Final -t is silent.",
+          "example": "La forêt est calme.",
+          "exampleEn": "The forest is calm.",
+          "exampleZh": "森林很宁静。"
+        },
+        {
+          "id": "v2-4",
+          "topic": "Alphabet & Spelling",
+          "fr": "Ça va",
+          "ipa": "/sa va/",
+          "en": "How’s it going? / I’m fine",
+          "zh": "你好吗？ / 我很好",
+          "memory": "Without the tail on \"Ç\", \"Ca\" would sound like /ka/. The cedilla \"Ç\" makes it /sa/!",
+          "example": "Bonjour ! Ça va ?",
+          "exampleEn": "Hello! How is it going?",
+          "exampleZh": "你好！最近怎么样？"
+        },
+        {
+          "id": "v2-5",
+          "topic": "Alphabet & Spelling",
+          "fr": "Une école",
+          "ipa": "/yn e.kɔl/",
+          "en": "A school",
+          "zh": "一所学校",
+          "memory": "Starts with é (/e/), related to English \"scholar\".",
+          "example": "C’est une bonne école.",
+          "exampleEn": "It is a good school.",
+          "exampleZh": "这是一所好学校。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marc",
+          "fr": "Bonjour ! Ça va ?",
+          "ipa": "/bɔ̃.ʒuʁ | sa va/",
+          "en": "Hello! How’s it going?",
+          "zh": "你好！一切都好吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Ça va bien, merci !",
+          "ipa": "/sa va bjɛ̃ | mɛʁ.si/",
+          "en": "It’s going well, thank you!",
+          "zh": "挺好的，谢谢！"
+        },
+        {
+          "speaker": "Marc",
+          "fr": "Un café à l’hôtel ?",
+          "ipa": "/œ̃ ka.fe a lo.tɛl/",
+          "en": "A coffee at the hotel?",
+          "zh": "去酒店喝杯咖啡吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui, avec plaisir !",
+          "ipa": "/wi | a.vɛk plɛ.ziʁ/",
+          "en": "Yes, with pleasure!",
+          "zh": "好的，非常乐意！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How is the letter \"H\" pronounced in French words like \"hôtel\" (/o.tɛl/) or \"homme\" (/ɔm/)?",
+          "options": [
+            "Like a strong English H",
+            "Like a French R (/ʁ/)",
+            "It is ALWAYS 100% silent",
+            "Like /ʃ/"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "In French, the letter H is ALWAYS silent! \"Hôtel\" starts directly with the vowel sound /o/.",
+          "explanationZh": "法语中的字母 H 永远不发音！因此 hôtel 直接从元音 /o/ 开始读。"
+        },
+        {
+          "type": "multiple-choice",
+          "question": "Why does \"Ça va\" (/sa va/) have a little tail (cedilla ç) under the C?",
+          "options": [
+            "Just for decoration",
+            "To make C sound like /s/ instead of /k/ before \"a\"",
+            "To make the vowel nasal",
+            "To make the word plural"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Normally C before A, O, U sounds like /k/ (as in café). Adding the cedilla (ç) keeps it soft as /s/!",
+          "explanationZh": "字母 c 在 a, o, u 前本来发 /k/（如 café），加上软音符 ç 后就变成清脆的 /s/ 音！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Un café",
+          "ipa": "/œ̃ ka.fe/",
+          "question": "Listen to the audio. What does \"Un café\" mean?",
+          "options": [
+            "A forest",
+            "A coffee / café",
+            "A school",
+            "A hotel"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Un café\" (/œ̃ ka.fe/) means a coffee or a café.",
+          "explanationZh": "Un café 意为“一杯咖啡”或“一家咖啡馆”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Using the Circumflex (ˆ = English \"s\") memory trick, \"Une forêt\" means a _____:",
+          "sentenceParts": [
+            "Une forêt = A ",
+            ""
+          ],
+          "options": [
+            "forest",
+            "feast",
+            "hospital",
+            "island"
+          ],
+          "correctAnswer": "forest",
+          "explanationEn": "Forêt → Forest! Hôpital → Hospital! Fête → Feast! Île → Isle!",
+          "explanationZh": "小帽子 ˆ 往往代表古法语脱落的 s：forêt 就是英语的 forest（森林）！"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Ça va bien, merci !",
+          "targetIpa": "/sa va bjɛ̃ | mɛʁ.si/",
+          "targetEn": "I am doing well, thank you!",
+          "tipEn": "Make a crisp /s/ on \"Ça\", vibrate your lower lip for /v/ in \"va\", and smile on nasal /bjɛ̃/!",
+          "tipZh": "注意 Ça 发 /sa/，va 咬下唇发浊辅音 /v/，bien 发微笑鼻音 /bjɛ̃/。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "level": 0,
+      "levelTitle": "LEVEL 0 — BEFORE LEARNING FRENCH",
+      "title": "Lesson 3: French Pronunciation Basics & Silent Letters",
+      "subtitle": "Master the \"CaReFuL\" silent consonant rule and smooth syllable linking",
+      "xpReward": 50,
+      "objectives": [
+        "Master the Golden Rule of silent final consonants (-s, -t, -d, -x, -z)",
+        "Learn the \"CaReFuL\" (C, R, F, L) exception rule for pronounced final consonants",
+        "Understand Liaison (联诵) and Elision (省音)"
+      ],
+      "culturalHookEn": "Beginners often look at a French word like \"Beaucoup\" (many/much) and wonder why half the letters aren’t pronounced (/bo.ku/). That’s because modern French spelling preserves the history of how words sounded 800 years ago, while spoken French smoothed them into flowing melodies!",
+      "culturalHookZh": "很多零基础同学好奇：为什么 Beaucoup（很多）拼写那么长，读音却只有短短的 /bo.ku/？因为法语拼写保留了八百年前的词源历史，而现代法语口语把词尾辅音省去，从而造就了法语举世闻名的丝滑连贯感！",
+      "grammarNote": {
+        "title": "Final Consonants & The \"CaReFuL\" Rule (词尾辅音法则)",
+        "termExplainZh": "术语解析：Silent Letter（不发音字母）指拼写中存在但口语中不读出的字母；Liaison（联诵）指前词尾辅音与后词首元音连读。",
+        "contentEn": "Rule 1: Silent final -e, -s, -t, -d, -x, -p (Petit → /pə.ti/, Trois → /tʁwa/, Beaucoup → /bo.ku/). Rule 2: Consonants in \"CaReFuL\" (C, R, F, L) ARE usually pronounced at the end (Avec → /a.vɛk/, Bonjour → /bɔ̃.ʒuʁ/, Chef → /ʃɛf/, Hôtel → /o.tɛl/).",
+        "contentZh": "记住两个口诀：1) 词尾的 e, s, t, d, x, p 默认全部静音（所以 petit 读 /pə.ti/）；2) 包含在英文单词 CaReFuL（C, R, F, L）里的四个辅音在词尾通常要发音（如 avec /a.vɛk/, chef /ʃɛf/）！"
+      },
+      "vocab": [
+        {
+          "id": "v3-1",
+          "topic": "Core",
+          "fr": "Beaucoup",
+          "ipa": "/bo.ku/",
+          "en": "A lot / Very much",
+          "zh": "很多 / 非常",
+          "memory": "eau = /o/, ou = /u/, final -p is SILENT! Literally \"beautiful stroke/amount\".",
+          "example": "Merci beaucoup !",
+          "exampleEn": "Thank you very much!",
+          "exampleZh": "非常感谢！"
+        },
+        {
+          "id": "v3-2",
+          "topic": "Core",
+          "fr": "Petit",
+          "ipa": "/pə.ti/",
+          "en": "Small / Little (masc.)",
+          "zh": "小的（阳性）",
+          "memory": "Final -t is silent (/pə.ti/)! Related to English \"petite\".",
+          "example": "Un petit café.",
+          "exampleEn": "A small coffee.",
+          "exampleZh": "一杯小咖啡。"
+        },
+        {
+          "id": "v3-3",
+          "topic": "Core",
+          "fr": "Grand",
+          "ipa": "/ɡʁɑ̃/",
+          "en": "Big / Tall / Great (masc.)",
+          "zh": "大的 / 高大的",
+          "memory": "an = nasal /ɑ̃/, and final -d is completely silent!",
+          "example": "Un grand hôtel.",
+          "exampleEn": "A big hotel.",
+          "exampleZh": "一家大酒店。"
+        },
+        {
+          "id": "v3-4",
+          "topic": "Core",
+          "fr": "Avec",
+          "ipa": "/a.vɛk/",
+          "en": "With",
+          "zh": "和 / 带有",
+          "memory": "Ends in -C (part of CaReFuL!), so the final /k/ IS pronounced!",
+          "example": "Un café avec du lait.",
+          "exampleEn": "A coffee with milk.",
+          "exampleZh": "一杯加奶的咖啡。"
+        },
+        {
+          "id": "v3-5",
+          "topic": "Core",
+          "fr": "Très bien",
+          "ipa": "/tʁɛ bjɛ̃/",
+          "en": "Very well / Very good",
+          "zh": "非常好",
+          "memory": "In \"Très\", è = /ɛ/ and final -s is silent!",
+          "example": "Tout va très bien.",
+          "exampleEn": "Everything is going very well.",
+          "exampleZh": "一切都非常顺利。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Serveur (Waiter)",
+          "fr": "Bonjour ! Un grand café ?",
+          "ipa": "/bɔ̃.ʒuʁ | œ̃ ɡʁɑ̃ ka.fe/",
+          "en": "Hello! A large coffee?",
+          "zh": "您好！来一杯大杯咖啡吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Non, un petit café, s’il vous plaît.",
+          "ipa": "/nɔ̃ | œ̃ pə.ti ka.fe | sil vu plɛ/",
+          "en": "No, a small coffee, please.",
+          "zh": "不，请给我一杯小咖啡。"
+        },
+        {
+          "speaker": "Serveur",
+          "fr": "Très bien !",
+          "ipa": "/tʁɛ bjɛ̃/",
+          "en": "Very good!",
+          "zh": "好的！"
+        },
+        {
+          "speaker": "You",
+          "fr": "Merci beaucoup !",
+          "ipa": "/mɛʁ.si bo.ku/",
+          "en": "Thank you very much!",
+          "zh": "非常感谢！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "According to the French silent final consonant rule, how is \"Beaucoup\" pronounced?",
+          "options": [
+            "/bo.kup/",
+            "/bɛ.a.u.kup/",
+            "/bo.ku/",
+            "/bo.kɔp/"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "eau = /o/, ou = /u/, and final -p is silent! So \"Beaucoup\" is simply /bo.ku/.",
+          "explanationZh": "eau 发 /o/，ou 发 /u/，词尾 p 不发音，因此读作 /bo.ku/。"
+        },
+        {
+          "type": "multiple-choice",
+          "question": "In which of these words IS the final consonant pronounced (thanks to the CaReFuL rule)?",
+          "options": [
+            "Petit (ends in -t)",
+            "Grand (ends in -d)",
+            "Avec (ends in -c)",
+            "Très (ends in -s)"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "\"Avec\" (/a.vɛk/) ends in C, which is one of the CaReFuL (C, R, F, L) consonants that are pronounced!",
+          "explanationZh": "Avec 以 c 结尾，属于 CaReFuL 规则中的发音辅音，读作 /a.vɛk/。"
+        },
+        {
+          "type": "listening",
+          "audioText": "Très bien",
+          "ipa": "/tʁɛ bjɛ̃/",
+          "question": "Listen to the phrase. What does it mean?",
+          "options": [
+            "Thank you very much",
+            "Very well / Very good",
+            "Small coffee",
+            "With pleasure"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Très bien\" (/tʁɛ bjɛ̃/) means \"Very well\" or \"Very good\".",
+          "explanationZh": "Très bien (/tʁɛ bjɛ̃/) 意为“非常好”。"
+        },
+        {
+          "type": "sentence-order",
+          "question": "Build the sentence: \"Thank you very much!\"",
+          "words": [
+            "beaucoup",
+            "Merci",
+            "!"
+          ],
+          "correctOrder": [
+            "Merci",
+            "beaucoup",
+            "!"
+          ],
+          "explanationEn": "\"Merci beaucoup !\" (/mɛʁ.si bo.ku/) is the standard way to say \"Thank you very much!\"",
+          "explanationZh": "Merci beaucoup ! 是最常用的“非常感谢！”"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Un petit café, merci beaucoup !",
+          "targetIpa": "/œ̃ pə.ti ka.fe | mɛʁ.si bo.ku/",
+          "targetEn": "A small coffee, thank you very much!",
+          "tipEn": "Remember to keep the final -t in \"petit\" and the final -p in \"beaucoup\" completely silent!",
+          "tipZh": "注意 petit 的词尾 t 和 beaucoup 的词尾 p 千万不要读出来！"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "level": 0,
+      "levelTitle": "LEVEL 0 — BEFORE LEARNING FRENCH",
+      "title": "Lesson 4: French IPA Introduction (How to Read Phonetics)",
+      "subtitle": "Decode every symbol inside /.../ so you can pronounce any French word on sight",
+      "xpReward": 60,
+      "objectives": [
+        "Understand how International Phonetic Alphabet (IPA 国际音标) works: 1 symbol = 1 exact sound",
+        "Decode the 3 special symbols beginners must know: tilde /~/ (nasal), /ʒ/, and /ʁ/",
+        "Read multi-syllable words using the syllable dot (.)"
+      ],
+      "culturalHookEn": "Why do we put /bɔ̃.ʒuʁ/ under \"Bonjour\"? Because French spelling uses combinations of letters (like \"on\", \"ou\", \"eau\", \"ch\"), whereas IPA is a 1-to-1 sound map! Once you can read French IPA, you can pronounce ANY word in a French dictionary with 100% accuracy.",
+      "culturalHookZh": "为什么要学看 /bɔ̃.ʒuʁ/ 这样的音标？因为法语拼写经常用两三个字母组合代表一个音（如 eau 只发一个 /o/ 音），而国际音标（IPA）是严格的“一符一音”！看懂音标里的波浪线 ~（鼻化）、圆点 .（分音节）和几个特殊符号，你就能自己拼读字典里的任何法语单词！",
+      "grammarNote": {
+        "title": "How to Read French IPA Symbols (三分钟看懂法语音标)",
+        "termExplainZh": "术语解析：IPA (International Phonetic Alphabet 国际音标) 是全球通用的语音标音系统，斜杠 /.../ 内每一个符号严格对应一个发音动作。",
+        "contentEn": "1) The Dot (.) splits syllables: /bɔ̃.ʒuʁ/ has 2 syllables (bɔ̃ + ʒuʁ). 2) The Tilde (~) on top of a vowel (/ɔ̃/, /ɑ̃/, /ɛ̃/) means NASAL: let air hum through your nose AND mouth without closing your tongue! 3) /ʃ/ = \"sh\" (chat), /ʒ/ = voiced \"zh\" (jour), /ɲ/ = \"ny\" (montagne), /j/ = \"y\" glide (bien /bjɛ̃/).",
+        "contentZh": "看音标只需掌握4个关键符号：1) 圆点【.】代表音节分界（法语重音落在最后一个音节）；2) 头顶波浪线【~】（/ɔ̃/, /ɑ̃/, /ɛ̃/）代表鼻化元音，气流从鼻腔和口腔同时出，绝不收舌尖尾音；3) 【/ʃ/】对应字母 ch（轻柔的 sh），【/ʒ/】对应字母 j（声带振动的日/zh）；4) 【/j/】是半元音（类似英语 yes 的 y，不是 j 音！）。"
+      },
+      "vocab": [
+        {
+          "id": "v4-1",
+          "topic": "IPA Mastery",
+          "fr": "Enchanté",
+          "ipa": "/ɑ̃.ʃɑ̃.te/",
+          "en": "Nice to meet you (lit. Delighted)",
+          "zh": "很高兴认识你",
+          "memory": "3 syllables: en (/ɑ̃/) + chan (/ʃɑ̃/) + té (/te/). Two nasal vowels + acute é!",
+          "example": "Bonjour, enchanté !",
+          "exampleEn": "Hello, nice to meet you!",
+          "exampleZh": "你好，很高兴认识你！"
+        },
+        {
+          "id": "v4-2",
+          "topic": "IPA Mastery",
+          "fr": "Bonsoir",
+          "ipa": "/bɔ̃.swaʁ/",
+          "en": "Good evening",
+          "zh": "晚上好",
+          "memory": "Bon (/bɔ̃/) + soir (/swaʁ/, evening — \"oi\" always makes /wa/!).",
+          "example": "Bonsoir, monsieur !",
+          "exampleEn": "Good evening, sir!",
+          "exampleZh": "晚上好，先生！"
+        },
+        {
+          "id": "v4-3",
+          "topic": "IPA Mastery",
+          "fr": "Au revoir",
+          "ipa": "/o ʁə.vwaʁ/",
+          "en": "Goodbye (lit. Until re-seeing)",
+          "zh": "再见",
+          "memory": "Au (/o/) + re (/ʁə/) + voir (/vwaʁ/ = to see, oi = /wa/).",
+          "example": "Au revoir et bonne journée !",
+          "exampleEn": "Goodbye and have a good day!",
+          "exampleZh": "再见，祝你有美好的一天！"
+        },
+        {
+          "id": "v4-4",
+          "topic": "IPA Mastery",
+          "fr": "Excusez-moi",
+          "ipa": "/ɛk.sky.ze mwa/",
+          "en": "Excuse me",
+          "zh": "打扰一下 / 对不起",
+          "memory": "Notice \"u\" is /y/, \"-ez\" is /e/, and \"moi\" is /mwa/!",
+          "example": "Excusez-moi, où est le métro ?",
+          "exampleEn": "Excuse me, where is the subway?",
+          "exampleZh": "打扰一下，请问地铁站在哪？"
+        },
+        {
+          "id": "v4-5",
+          "topic": "IPA Mastery",
+          "fr": "S’il vous plaît",
+          "ipa": "/sil vu plɛ/",
+          "en": "Please (formal / polite)",
+          "zh": "请（礼貌/通用）",
+          "memory": "Literally \"If it pleases you\". \"ou\" = /u/, \"aî\" = /ɛ/, final -t is silent!",
+          "example": "Un café, s’il vous plaît.",
+          "exampleEn": "A coffee, please.",
+          "exampleZh": "请给我一杯咖啡。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Chloé",
+          "fr": "Bonsoir ! Je m’appelle Chloé.",
+          "ipa": "/bɔ̃.swaʁ | ʒə ma.pɛl klɔ.e/",
+          "en": "Good evening! My name is Chloé.",
+          "zh": "晚上好！我叫克洛伊。"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonsoir Chloé ! Enchanté !",
+          "ipa": "/bɔ̃.swaʁ klɔ.e | ɑ̃.ʃɑ̃.te/",
+          "en": "Good evening Chloé! Nice to meet you!",
+          "zh": "晚上好，克洛伊！很高兴认识你！"
+        },
+        {
+          "speaker": "Chloé",
+          "fr": "Au revoir !",
+          "ipa": "/o ʁə.vwaʁ/",
+          "en": "Goodbye!",
+          "zh": "再见！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "In French IPA, what does the wavy tilde (~) above a vowel like /ɑ̃/ or /ɔ̃/ tell you to do?",
+          "options": [
+            "Raise your pitch like Chinese 1st tone",
+            "Resonate air through both your nose and mouth (Nasal Vowel) without touching your tongue tip",
+            "Pronounce a hard \"ng\" sound at the back of the throat",
+            "Whisper the vowel silently"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The tilde (~) marks a Nasal Vowel (鼻化元音): air flows through nose and mouth simultaneously without closing the tongue tip!",
+          "explanationZh": "波浪线 ~ 代表鼻化元音：气流同时从口腔和鼻腔共鸣冲出，舌尖绝不顶上齿龈收尾！"
+        },
+        {
+          "type": "multiple-choice",
+          "question": "Look at the IPA /ɑ̃.ʃɑ̃.te/. Which French word does it represent?",
+          "options": [
+            "Bonsoir (/bɔ̃.swaʁ/)",
+            "Enchanté (/ɑ̃.ʃɑ̃.te/)",
+            "Au revoir (/o ʁə.vwaʁ/)",
+            "Merci (/mɛʁ.si/)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "/ɑ̃/ (En) + /ʃɑ̃/ (chan) + /te/ (té) = Enchanté (Nice to meet you)!",
+          "explanationZh": "/ɑ̃.ʃɑ̃.te/ 对应的正是 Enchanté（很高兴认识你）！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Au revoir",
+          "ipa": "/o ʁə.vwaʁ/",
+          "question": "Listen to the audio. Which expression did you hear?",
+          "options": [
+            "Bonjour",
+            "Bonsoir",
+            "Au revoir",
+            "S’il vous plaît"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "\"Au revoir\" (/o ʁə.vwaʁ/) means \"Goodbye\" (until we see each other again).",
+          "explanationZh": "Au revoir (/o ʁə.vwaʁ/) 意为“再见”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "The French vowel combination \"oi\" (as in Bonsoir and Au revoir) is ALWAYS pronounced:",
+          "sentenceParts": [
+            "\"oi\" in French IPA is always ",
+            ""
+          ],
+          "options": [
+            "/wa/",
+            "/ɔɪ/",
+            "/wi/",
+            "/o/"
+          ],
+          "correctAnswer": "/wa/",
+          "explanationEn": "Whenever you see \"oi\" in French (moi, toi, soir, voir, trois), it is pronounced /wa/!",
+          "explanationZh": "法语中看到字母组合 oi（如 moi, soir, voir），永远读作 /wa/！"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonsoir, enchanté !",
+          "targetIpa": "/bɔ̃.swaʁ | ɑ̃.ʃɑ̃.te/",
+          "targetEn": "Good evening, nice to meet you!",
+          "tipEn": "Practice the /wa/ in Bonsoir and the two nasal /ɑ̃/ sounds in Enchanté!",
+          "tipZh": "注意 Bonsoir 中的 /wa/ 以及 Enchanté 中的两个鼻化元音 /ɑ̃/。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "level": 0,
+      "levelTitle": "LEVEL 0 — BEFORE LEARNING FRENCH",
+      "title": "Lesson 5: French Vowels & Consonants (/y/ vs /u/ & /ʁ/)",
+      "subtitle": "Conquer the 3 signature sounds that make you sound authentically French",
+      "xpReward": 60,
+      "objectives": [
+        "Master the difference between French \"u\" (/y/) and \"ou\" (/u/)",
+        "Produce the smooth French uvular R (/ʁ/) by anchoring your tongue tip",
+        "Distinguish oral vowels from nasal vowels in real words"
+      ],
+      "culturalHookEn": "Why does French sound so musical and distinct from English? Three signature sounds do 80% of the work: the front rounded vowel /y/ (as in \"tu\"), the pure rounded nasal vowels (/ɔ̃, ɑ̃, ɛ̃/), and the gentle throat /ʁ/ (as in \"Paris\"). Master these three today and your accent will shine!",
+      "culturalHookZh": "为什么法语听起来如此优雅迷人？其实80%的法语韵味来自三个标志性发音：撮口元音 /y/（字母 u）、三大鼻化元音（/ɔ̃, ɑ̃, ɛ̃/）以及柔和的小舌音 /ʁ/。今天攻克它们，你的发音立刻地道十足！",
+      "grammarNote": {
+        "title": "Articulatory Phonetics: /y/ vs /u/ & Uvular /ʁ/",
+        "termExplainZh": "术语解析：Articulatory Phonetics（发音语音学）通过舌位的高低前后和嘴唇的圆展来精准定位每一个语音。",
+        "contentEn": "1) For /y/ (spelled \"u\" in tu, rue, lune): Say \"ee\" (/i/) with your tongue high in front, then round your lips tightly without moving your tongue! 2) For /u/ (spelled \"ou\" in tout, vous): Pull your tongue back and round your lips. 3) For /ʁ/: Glue the tip of your tongue behind your lower front teeth and gently raise the back of your tongue.",
+        "contentZh": "三大发音动作口诀：1) 发 /y/（单字母 u）：舌头保持在前面发“衣”(/i/)的位置不动，嘴唇收圆成吹口哨状；2) 发 /u/（字母组合 ou）：舌头后缩发“乌”；3) 发 /ʁ/（字母 r）：舌尖死死抵住下门牙内侧，用舌根和小舌轻轻摩擦出气！"
+      },
+      "vocab": [
+        {
+          "id": "v5-1",
+          "topic": "Pronunciation Core",
+          "fr": "Tu",
+          "ipa": "/ty/",
+          "en": "You (informal singular)",
+          "zh": "你（亲近/同辈）",
+          "memory": "Single letter \"u\" = /y/ (tongue forward like /i/, lips rounded).",
+          "example": "Tu vas bien ?",
+          "exampleEn": "Are you doing well?",
+          "exampleZh": "你还好吗？"
+        },
+        {
+          "id": "v5-2",
+          "topic": "Pronunciation Core",
+          "fr": "Vous",
+          "ipa": "/vu/",
+          "en": "You (polite or plural)",
+          "zh": "您 / 你们",
+          "memory": "Spelled \"ou\" = /u/ (tongue pulled back), final -s is silent!",
+          "example": "Vous parlez français ?",
+          "exampleEn": "Do you speak French?",
+          "exampleZh": "您说法语吗？"
+        },
+        {
+          "id": "v5-3",
+          "topic": "Pronunciation Core",
+          "fr": "Une rue",
+          "ipa": "/yn ʁy/",
+          "en": "A street",
+          "zh": "一条街",
+          "memory": "Both \"une\" and \"rue\" feature the /y/ vowel + silent final -e!",
+          "example": "La rue de Rivoli à Paris.",
+          "exampleEn": "Rivoli Street in Paris.",
+          "exampleZh": "巴黎的里沃利街。"
+        },
+        {
+          "id": "v5-4",
+          "topic": "Pronunciation Core",
+          "fr": "Le cœur",
+          "ipa": "/lə kœʁ/",
+          "en": "The heart",
+          "zh": "心 / 心脏",
+          "memory": "œu = front rounded mid vowel /œ/, followed by French /ʁ/.",
+          "example": "Avec tout mon cœur.",
+          "exampleEn": "With all my heart.",
+          "exampleZh": "全心全意。"
+        },
+        {
+          "id": "v5-5",
+          "topic": "Pronunciation Core",
+          "fr": "Paris",
+          "ipa": "/pa.ʁi/",
+          "en": "Paris",
+          "zh": "巴黎",
+          "memory": "Final -s is silent (/pa.ʁi/)! Practice the smooth uvular /ʁ/ between a and i.",
+          "example": "J’habite à Paris.",
+          "exampleEn": "I live in Paris.",
+          "exampleZh": "我住在巴黎。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Professeur",
+          "fr": "Écoutez bien : Tu (/ty/) et Tout (/tu/).",
+          "ipa": "/e.ku.te bjɛ̃ | ty e tu/",
+          "en": "Listen carefully: Tu (/ty/) and Tout (/tu/).",
+          "zh": "仔细听：Tu (/ty/) 和 Tout (/tu/)。"
+        },
+        {
+          "speaker": "You",
+          "fr": "Tu habites dans cette rue à Paris ?",
+          "ipa": "/ty a.bit dɑ̃ sɛt ʁy a pa.ʁi/",
+          "en": "Do you live on this street in Paris?",
+          "zh": "你住在巴黎的这条街上吗？"
+        },
+        {
+          "speaker": "Professeur",
+          "fr": "Oui ! Très bonne prononciation !",
+          "ipa": "/wi | tʁɛ bɔn pʁɔ.nɔ̃.sja.sjɔ̃/",
+          "en": "Yes! Very good pronunciation!",
+          "zh": "是的！发音非常棒！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How do you position your tongue and lips to pronounce the French vowel /y/ in \"Tu\" (/ty/)?",
+          "options": [
+            "Pull your tongue back and spread your lips wide",
+            "Round your lips while keeping your tongue forward in the position used for /i/",
+            "Curl your tongue tip backward like an American R",
+            "Open your mouth as wide as possible"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Keep your tongue forward in the /i/ position while rounding your lips tightly — that produces a crystal-clear /y/!",
+          "explanationZh": "保持发 /i/ 时的前舌位，同时把嘴唇收圆，就能发出纯正的 /y/！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Une rue à Paris",
+          "ipa": "/yn ʁy a pa.ʁi/",
+          "question": "Listen to the phrase. What does \"Une rue à Paris\" mean?",
+          "options": [
+            "A hotel in Paris",
+            "A street in Paris",
+            "A coffee in Paris",
+            "A school in Paris"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Une rue à Paris\" (/yn ʁy a pa.ʁi/) means \"A street in Paris\".",
+          "explanationZh": "Une rue à Paris 意为“巴黎的一条街道”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Choose the polite/plural pronoun \"You\" (pronounced /vu/):",
+          "sentenceParts": [
+            "",
+            " parlez français ? (Do you speak French?)"
+          ],
+          "options": [
+            "Vous",
+            "Tu",
+            "Je",
+            "Paris"
+          ],
+          "correctAnswer": "Vous",
+          "explanationEn": "\"Vous\" (/vu/) is used for polite singular (\"您\") or plural (\"你们\"), and goes with the \"-ez\" verb ending.",
+          "explanationZh": "Vous (/vu/) 表示礼貌的“您”或复数“你们”。"
+        },
+        {
+          "type": "sentence-order",
+          "question": "Arrange the words to say: \"Do you speak French?\" (Polite)",
+          "words": [
+            "français",
+            "Vous",
+            "?",
+            "parlez"
+          ],
+          "correctOrder": [
+            "Vous",
+            "parlez",
+            "français",
+            "?"
+          ],
+          "explanationEn": "\"Vous parlez français ?\" (/vu paʁ.le fʁɑ̃.sɛ/) is \"Do you speak French?\"",
+          "explanationZh": "Vous parlez français ? 是最常用的礼貌询问“您说法语吗？”"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Tu habites à Paris ?",
+          "targetIpa": "/ty a.bit a pa.ʁi/",
+          "targetEn": "Do you live in Paris?",
+          "tipEn": "Contrast the tight front /y/ in \"Tu\" with the open /a/ in \"habites\" (silent h and silent -es!) and smooth /ʁ/ in \"Paris\".",
+          "tipZh": "注意 Tu 的撮口音 /y/，habites 的 h 和词尾 -es 均不发音（读 /a.bit/），Paris 读 /pa.ʁi/。"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "level": 1,
+      "levelTitle": "LEVEL 1 — FIRST FRENCH WORDS",
+      "title": "Lesson 6: Greetings Across the Day",
+      "subtitle": "Greet friends, professors, and shopkeepers with effortless French etiquette",
+      "xpReward": 60,
+      "objectives": [
+        "Choose correctly between Bonjour, Salut, Bonsoir, and Bonne nuit",
+        "Learn France’s #1 cultural rule: Always say Bonjour when entering any shop or café",
+        "Ask and answer how someone is doing (Comment allez-vous ? / Ça va ?)"
+      ],
+      "culturalHookEn": "Cultural Golden Rule in France: Whenever you walk into a bakery, shop, elevator, or café, ALWAYS start with a warm \"Bonjour, Monsieur / Madame !\" before asking a question. Skipping \"Bonjour\" is considered rude in France, while saying it immediately brings a smile!",
+      "culturalHookZh": "法国文化第一黄金法则：无论你走进面包店、服装店、咖啡馆，还是向路人问路，第一句话永远要先说一声“Bonjour, Monsieur / Madame !”（您好，先生/女士！）。在法国，如果不说 Bonjour 直接开口问价格或点单会被视为非常失礼，而一句微笑的 Bonjour 会让你收获最热情的服务！",
+      "grammarNote": {
+        "title": "Formal vs. Informal Greetings (Tu vs. Vous 社交礼仪)",
+        "termExplainZh": "术语解析：Register（语域/礼貌等级）区分正式敬语（Formal，用 Vous）与日常亲昵语（Informal，用 Tu）。",
+        "contentEn": "Use \"Salut !\" (/sa.ly/, Hi/Bye) and \"Tu vas bien ?\" with classmates, close friends, and family. Use \"Bonjour, Madame / Monsieur\" and \"Comment allez-vous ?\" (/kɔ.mɑ̃.ta.le vu/) with professors, strangers, and service staff.",
+        "contentZh": "同龄同学、朋友之间可以用轻松的 \"Salut !\" (/sa.ly/，既可当 Hi 也可当 Bye) 和 \"Ça va ?\"；对老师、长辈、店员或初识的人，请使用 \"Bonjour\" 和 \"Comment allez-vous ?\"（注意 Comment 的词尾 t 与 allez 连读成 /kɔ.mɑ̃.ta.le vu/）。"
+      },
+      "vocab": [
+        {
+          "id": "v6-1",
+          "topic": "Greetings",
+          "fr": "Salut",
+          "ipa": "/sa.ly/",
+          "en": "Hi / Bye (informal)",
+          "zh": "嗨 / 拜拜（朋友间）",
+          "memory": "Final -t is silent; single \"u\" = /y/. Related to English \"salute\"!",
+          "example": "Salut Alex, ça va ?",
+          "exampleEn": "Hi Alex, how’s it going?",
+          "exampleZh": "嗨，Alex，最近好吗？"
+        },
+        {
+          "id": "v6-2",
+          "topic": "Greetings",
+          "fr": "Comment allez-vous ?",
+          "ipa": "/kɔ.mɑ̃.ta.le vu/",
+          "en": "How are you? (polite/formal)",
+          "zh": "您身体好吗？ / 您近来好吗？",
+          "memory": "Literally \"How go you?\". Notice the liaison: Comment_allez → /kɔ.mɑ̃.ta.le/!",
+          "example": "Bonjour Madame, comment allez-vous ?",
+          "exampleEn": "Hello Ma’am, how are you?",
+          "exampleZh": "您好女士，您近来好吗？"
+        },
+        {
+          "id": "v6-3",
+          "topic": "Greetings",
+          "fr": "Bonne journée",
+          "ipa": "/bɔn ʒuʁ.ne/",
+          "en": "Have a good day (when leaving)",
+          "zh": "祝您今天愉快（道别时用）",
+          "memory": "\"Bonjour\" is for saying HELLO; \"Bonne journée\" is for wishing a good day when saying GOODBYE!",
+          "example": "Au revoir, bonne journée !",
+          "exampleEn": "Goodbye, have a nice day!",
+          "exampleZh": "再见，祝您今天愉快！"
+        },
+        {
+          "id": "v6-4",
+          "topic": "Greetings",
+          "fr": "À bientôt",
+          "ipa": "/a bjɛ̃.to/",
+          "en": "See you soon",
+          "zh": "回头见 / 不久见",
+          "memory": "À (/a/, to/until) + bientôt (/bjɛ̃.to/, soon — final -t silent).",
+          "example": "Salut, à bientôt !",
+          "exampleEn": "Bye, see you soon!",
+          "exampleZh": "拜拜，回头见！"
+        },
+        {
+          "id": "v6-5",
+          "topic": "Greetings",
+          "fr": "Monsieur / Madame",
+          "ipa": "/mə.sjø / ma.dam/",
+          "en": "Sir / Ma’am",
+          "zh": "先生 / 女士",
+          "memory": "Monsieur literally means \"My lord\" (Mon + sieur), pronounced irregularly as /mə.sjø/!",
+          "example": "Bonjour Monsieur, bonjour Madame.",
+          "exampleEn": "Hello Sir, hello Ma’am.",
+          "exampleZh": "先生您好，女士您好。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Boulangère (Baker)",
+          "fr": "Bonjour Monsieur ! Comment allez-vous aujourd’hui ?",
+          "ipa": "/bɔ̃.ʒuʁ mə.sjø | kɔ.mɑ̃.ta.le vu o.ʒuʁ.dɥi/",
+          "en": "Hello Sir! How are you today?",
+          "zh": "先生您好！您今天好吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonjour Madame ! Je vais très bien, merci. Et vous ?",
+          "ipa": "/bɔ̃.ʒuʁ ma.dam | ʒə vɛ tʁɛ bjɛ̃ | mɛʁ.si | e vu/",
+          "en": "Hello Ma’am! I am doing very well, thank you. And you?",
+          "zh": "女士您好！我很好，谢谢。您呢？"
+        },
+        {
+          "speaker": "Boulangère",
+          "fr": "Très bien, merci ! Au revoir et bonne journée !",
+          "ipa": "/tʁɛ bjɛ̃ mɛʁ.si | o ʁə.vwaʁ e bɔn ʒuʁ.ne/",
+          "en": "Very well, thank you! Goodbye and have a nice day!",
+          "zh": "非常好，谢谢！再见，祝您今天愉快！"
+        },
+        {
+          "speaker": "You",
+          "fr": "Merci, à bientôt !",
+          "ipa": "/mɛʁ.si | a bjɛ̃.to/",
+          "en": "Thank you, see you soon!",
+          "zh": "谢谢，回头见！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What is the difference between \"Bonjour\" and \"Bonne journée\" in French?",
+          "options": [
+            "They are used at night",
+            "\"Bonjour\" is said when greeting (Hello), while \"Bonne journée\" is said when leaving (Have a nice day!)",
+            "\"Bonne journée\" is only for children",
+            "There is no difference at all"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Say \"Bonjour\" when you arrive/meet someone, and \"Bonne journée\" when you leave to wish them a good rest of the day!",
+          "explanationZh": "见面打招呼说 Bonjour（你好），离开道别时祝福对方说 Bonne journée（祝您今天愉快）！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Comment allez-vous ?",
+          "ipa": "/kɔ.mɑ̃.ta.le vu/",
+          "question": "Listen to the polite question. What is the speaker asking?",
+          "options": [
+            "What is your name?",
+            "Where is the hotel?",
+            "How are you? (formal/polite)",
+            "Do you speak English?"
+          ],
+          "correctIndex": 2,
+          "explanationEn": "\"Comment allez-vous ?\" (/kɔ.mɑ̃.ta.le vu/) is the polite way to ask \"How are you?\"",
+          "explanationZh": "Comment allez-vous ? 是礼貌询问“您身体好吗/您近来好吗？”"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete the casual greeting to a university friend: \"_____ Léa, ça va ?\" (Hi Léa, how’s it going?)",
+          "sentenceParts": [
+            "",
+            " Léa, ça va ?"
+          ],
+          "options": [
+            "Salut",
+            "Au revoir",
+            "Monsieur",
+            "Beaucoup"
+          ],
+          "correctAnswer": "Salut",
+          "explanationEn": "\"Salut\" (/sa.ly/) is the friendly, informal \"Hi!\" among students and friends.",
+          "explanationZh": "Salut (/sa.ly/) 是同学和朋友之间最常用的“嗨！”"
+        },
+        {
+          "type": "sentence-order",
+          "question": "Order the words to say: \"Goodbye and have a good day!\"",
+          "words": [
+            "bonne",
+            "Au revoir",
+            "journée !",
+            "et"
+          ],
+          "correctOrder": [
+            "Au revoir",
+            "et",
+            "bonne",
+            "journée !"
+          ],
+          "explanationEn": "\"Au revoir et bonne journée !\" (/o ʁə.vwaʁ e bɔn ʒuʁ.ne/)",
+          "explanationZh": "Au revoir et bonne journée !（再见，祝您今天愉快！）"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonjour Madame, comment allez-vous ?",
+          "targetIpa": "/bɔ̃.ʒuʁ ma.dam | kɔ.mɑ̃.ta.le vu/",
+          "targetEn": "Hello Ma’am, how are you?",
+          "tipEn": "Link the -t of \"comment\" smoothly into \"allez\": /kɔ.mɑ̃.ta.le vu/!",
+          "tipZh": "注意把 comment 的词尾 t 和 allez 连读成 /kɔ.mɑ̃.ta.le vu/。"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "level": 1,
+      "levelTitle": "LEVEL 1 — FIRST FRENCH WORDS",
+      "title": "Lesson 7: Introducing Yourself (Nationality & Status)",
+      "subtitle": "Say who you are, where you are from, and what you study using \"Je suis\"",
+      "xpReward": 70,
+      "objectives": [
+        "Use \"Je suis...\" (/ʒə sɥi/, I am...) to introduce your nationality and student status",
+        "Understand how adjectives change slightly for male vs. female speakers (chinois vs. chinoise)",
+        "Ask someone \"Et toi ?\" (And you? informal) or \"Et vous ?\" (And you? polite)"
+      ],
+      "culturalHookEn": "As a Chinese university student meeting international friends or French exchange students, one of the very first things you will say is \"Je suis étudiant(e)\" (I am a university student) and \"Je suis chinois(e)\" (I am Chinese)!",
+      "culturalHookZh": "作为中国大学生，在法语角、留学交换或与法国朋友交流时，最先用到的两句话一定是：“我是大学生 (Je suis étudiant / étudiante)”和“我是中国人 (Je suis chinois / chinoise)”！今天我们彻底掌握它的发音变化。",
+      "grammarNote": {
+        "title": "Adjective Agreement for Male vs. Female Speakers (形容词与身份名词的阴阳性变化)",
+        "termExplainZh": "术语解析：Adjective Agreement（形容词性数配合）指形容词或身份名词根据说话人是男生还是女生而改变词尾。",
+        "contentEn": "When a male speaker says \"I am Chinese / a student\", the final consonant is SILENT: \"Je suis chinois\" (/ʒə sɥi ʃi.nwa/), \"Je suis étudiant\" (/ʒə sɥi.ze.ty.djɑ̃/). When a female speaker adds \"-e\" at the end, that final consonant WAKES UP and is pronounced: \"Je suis chinoise\" (/ʒə sɥi ʃi.nwaz/), \"Je suis étudiante\" (/ʒə sɥi.ze.ty.djɑ̃t/)!",
+        "contentZh": "超级实用的发音规律：男生说“我是中国人/大学生”时，词尾的 s 和 t 不发音（chinois /ʃi.nwa/，étudiant /e.ty.djɑ̃/）；女生在词尾加上字母 -e 后，原本沉默的辅音立刻“复活”发音（chinoise 读 /ʃi.nwaz/，étudiante 读 /e.ty.djɑ̃t/）！"
+      },
+      "vocab": [
+        {
+          "id": "v7-1",
+          "topic": "Identity",
+          "fr": "Je suis",
+          "ipa": "/ʒə sɥi/",
+          "en": "I am",
+          "zh": "我是",
+          "memory": "Je (/ʒə/ = I) + suis (/sɥi/ = am, final -s silent).",
+          "example": "Je suis très heureux.",
+          "exampleEn": "I am very happy.",
+          "exampleZh": "我非常开心。"
+        },
+        {
+          "id": "v7-2",
+          "topic": "Identity",
+          "fr": "Chinois / Chinoise",
+          "ipa": "/ʃi.nwa / ʃi.nwaz/",
+          "en": "Chinese (male / female)",
+          "zh": "中国的 / 中国人（男/女）",
+          "memory": "ch = /ʃ/, oi = /wa/. Male: silent -s (/ʃi.nwa/); Female: -se sounds like /z/ (/ʃi.nwaz/)!",
+          "example": "Je suis chinois. / Je suis chinoise.",
+          "exampleEn": "I am Chinese.",
+          "exampleZh": "我是中国人。"
+        },
+        {
+          "id": "v7-3",
+          "topic": "University",
+          "fr": "Étudiant / Étudiante",
+          "ipa": "/e.ty.djɑ̃ / e.ty.djɑ̃t/",
+          "en": "University student (male / female)",
+          "zh": "大学生（男/女）",
+          "memory": "Related to English \"student\" (remember é often matches English s-!).",
+          "example": "Je suis étudiant à l’université.",
+          "exampleEn": "I am a university student.",
+          "exampleZh": "我是一名大学生。"
+        },
+        {
+          "id": "v7-4",
+          "topic": "Identity",
+          "fr": "Français / Française",
+          "ipa": "/fʁɑ̃.sɛ / fʁɑ̃.sɛz/",
+          "en": "French (male / female)",
+          "zh": "法国的 / 法国人（男/女）",
+          "memory": "Male: /fʁɑ̃.sɛ/ (silent -s); Female: /fʁɑ̃.sɛz/ (-se wakes up as /z/).",
+          "example": "Elle est française.",
+          "exampleEn": "She is French.",
+          "exampleZh": "她是法国人。"
+        },
+        {
+          "id": "v7-5",
+          "topic": "Conversation",
+          "fr": "Et toi ? / Et vous ?",
+          "ipa": "/e twa / e vu/",
+          "en": "And you? (informal / polite)",
+          "zh": "你呢？ / 您呢？",
+          "memory": "\"Et\" (and) is ALWAYS pronounced /e/ (the -t never links in liaison!). \"Toi\" (/twa/) is the stress form of Tu.",
+          "example": "Je suis étudiant. Et toi ?",
+          "exampleEn": "I am a student. And you?",
+          "exampleZh": "我是大学生。你呢？"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucas",
+          "fr": "Salut ! Je suis français et je suis étudiant à Paris. Et toi ?",
+          "ipa": "/sa.ly | ʒə sɥi fʁɑ̃.sɛ e ʒə sɥi.ze.ty.djɑ̃ a pa.ʁi | e twa/",
+          "en": "Hi! I am French and I am a student in Paris. And you?",
+          "zh": "嗨！我是法国人，在巴黎读大学。你呢？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Salut Lucas ! Moi, je suis chinois et je suis étudiant aussi !",
+          "ipa": "/sa.ly ly.ka | mwa | ʒə sɥi ʃi.nwa e ʒə sɥi.ze.ty.djɑ̃ o.si/",
+          "en": "Hi Lucas! Me, I am Chinese and I am a student too!",
+          "zh": "嗨 Lucas！我是中国人，我也是大学生！"
+        },
+        {
+          "speaker": "Lucas",
+          "fr": "Super ! Bienvenue !",
+          "ipa": "/sy.pɛʁ | bjɛ̃.və.ny/",
+          "en": "Awesome! Welcome!",
+          "zh": "太棒了！欢迎你！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How does the pronunciation change from masculine \"chinois\" to feminine \"chinoise\"?",
+          "options": [
+            "They sound 100% identical",
+            "Adding \"-e\" wakes up the silent \"-s\" so it sounds like /z/: /ʃi.nwa/ → /ʃi.nwaz/",
+            "The vowel \"oi\" changes to /u/",
+            "The \"ch\" changes to /k/"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "In masculine \"chinois\" (/ʃi.nwa/), the -s is silent. Adding -e in feminine \"chinoise\" (/ʃi.nwaz/) makes the s sound like /z/!",
+          "explanationZh": "阳性 chinois 的词尾 s 不发音 (/ʃi.nwa/)；阴性加上 e 后变成 chinoise，s 复活发浊音 /z/ (/ʃi.nwaz/)！"
+        },
+        {
+          "type": "listening",
+          "audioText": "Je suis étudiant",
+          "ipa": "/ʒə sɥi.ze.ty.djɑ̃/",
+          "question": "Listen to the sentence. What is the speaker saying?",
+          "options": [
+            "I am a teacher",
+            "I am a university student",
+            "I live in Paris",
+            "I speak French"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Je suis étudiant\" means \"I am a university student\".",
+          "explanationZh": "Je suis étudiant 意为“我是一名大学生”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete the sentence: \"_____ suis chinois.\" (I am Chinese.)",
+          "sentenceParts": [
+            "",
+            " suis chinois."
+          ],
+          "options": [
+            "Je",
+            "Tu",
+            "Vous",
+            "Oui"
+          ],
+          "correctAnswer": "Je",
+          "explanationEn": "\"Je suis\" (/ʒə sɥi/) means \"I am\".",
+          "explanationZh": "Je suis 表示“我是”。"
+        },
+        {
+          "type": "sentence-order",
+          "question": "Put the tiles in order to say: \"I am a student. And you?\"",
+          "words": [
+            "étudiant.",
+            "Je",
+            "Et toi ?",
+            "suis"
+          ],
+          "correctOrder": [
+            "Je",
+            "suis",
+            "étudiant.",
+            "Et toi ?"
+          ],
+          "explanationEn": "\"Je suis étudiant. Et toi ?\" (/ʒə sɥi.ze.ty.djɑ̃ | e twa/)",
+          "explanationZh": "Je suis étudiant. Et toi ?（我是大学生。你呢？）"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonjour ! Je suis étudiant. Et toi ?",
+          "targetIpa": "/bɔ̃.ʒuʁ | ʒə sɥi.ze.ty.djɑ̃ | e twa/",
+          "targetEn": "Hello! I am a student. And you?",
+          "tipEn": "Say /ʒə sɥi/ smoothly, keep the /y/ rounded in étudiant, and end with rising intonation on \"Et toi ?\" (/e twa/).",
+          "tipZh": "注意 Je suis (/ʒə sɥi/) 的连贯度，以及结尾 Et toi ? (/e twa/) 的自然上扬语调。"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "level": 1,
+      "levelTitle": "LEVEL 1 — FIRST FRENCH WORDS",
+      "title": "Lesson 8: Saying Your Name (\"Je m’appelle...\")",
+      "subtitle": "Introduce your name and ask others their name formally and informally",
+      "xpReward": 60,
+      "objectives": [
+        "Master \"Je m’appelle...\" (/ʒə ma.pɛl/, My name is / I call myself)",
+        "Ask \"Comment tu t’appelles ?\" (informal) and \"Comment vous appelez-vous ?\" (formal)",
+        "Understand Reflexive Verbs (自反动词) in everyday greetings"
+      ],
+      "culturalHookEn": "In French, instead of saying \"My name is...\", people most commonly say \"Je m’appelle...\" which literally means \"I call myself...\". It’s warm, natural, and used in every social and professional setting!",
+      "culturalHookZh": "在法语里，自我介绍最地道的说法不是直接翻译“我的名字是”，而是说 \"Je m’appelle...\"（字面意思：“我称呼我自己为……”）。无论是在大学课堂还是商务场合，这句话都百试百灵！",
+      "grammarNote": {
+        "title": "Elision in \"Je m’appelle\" (省音规则：me + appelle → m’appelle)",
+        "termExplainZh": "术语解析：Reflexive Verb（代词式动词/自反动词）指主语动作回到自身（如 s’appeler 称呼自己）。",
+        "contentEn": "Because \"appelle\" starts with the vowel \"a\", the pronoun \"me\" drops its \"e\" and attaches with an apostrophe: Je me appelle → Je m’appelle (/ʒə ma.pɛl/). Same for Tu te appelles → Tu t’appelles (/ty ta.pɛl/)!",
+        "contentZh": "因为 appelle 以元音 a 开头，前面的代词 me 省去 e 变成 m’appelle (/ʒə ma.pɛl/)；同理，“你叫什么”中的 te + appelles 省音为 t’appelles (/ty ta.pɛl/)！"
+      },
+      "vocab": [
+        {
+          "id": "v8-1",
+          "topic": "Identity",
+          "fr": "Je m’appelle...",
+          "ipa": "/ʒə ma.pɛl/",
+          "en": "My name is... (I call myself...)",
+          "zh": "我叫……",
+          "memory": "Double \"ll\" after e makes it open /ɛ/: /ma.pɛl/, final -e silent.",
+          "example": "Bonjour, je m’appelle Lin.",
+          "exampleEn": "Hello, my name is Lin.",
+          "exampleZh": "你好，我叫林。"
+        },
+        {
+          "id": "v8-2",
+          "topic": "Identity",
+          "fr": "Comment tu t’appelles ?",
+          "ipa": "/kɔ.mɑ̃ ty ta.pɛl/",
+          "en": "What is your name? (informal)",
+          "zh": "你叫什么名字？",
+          "memory": "Comment (/kɔ.mɑ̃/ = how) + tu t’appelles (you call yourself).",
+          "example": "Salut ! Comment tu t’appelles ?",
+          "exampleEn": "Hi! What’s your name?",
+          "exampleZh": "嗨！你叫什么名字？"
+        },
+        {
+          "id": "v8-3",
+          "topic": "Identity",
+          "fr": "Moi, c’est...",
+          "ipa": "/mwa sɛ/",
+          "en": "Me, I’m... (casual introduction)",
+          "zh": "我呢，我叫……（口语常用）",
+          "memory": "Super natural among university students: \"Moi, c’est Alex !\" (/mwa sɛ a.lɛks/).",
+          "example": "Moi, c’est Camille. Enchantée !",
+          "exampleEn": "I’m Camille. Nice to meet you!",
+          "exampleZh": "我叫卡米耶。很高兴认识你！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camille",
+          "fr": "Salut ! Comment tu t’appelles ?",
+          "ipa": "/sa.ly | kɔ.mɑ̃ ty ta.pɛl/",
+          "en": "Hi! What is your name?",
+          "zh": "嗨！你叫什么名字？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonjour ! Je m’appelle Alex. Et toi ?",
+          "ipa": "/bɔ̃.ʒuʁ | ʒə ma.pɛl a.lɛks | e twa/",
+          "en": "Hello! My name is Alex. And you?",
+          "zh": "你好！我叫 Alex。你呢？"
+        },
+        {
+          "speaker": "Camille",
+          "fr": "Moi, c’est Camille. Enchantée !",
+          "ipa": "/mwa sɛ ka.mij | ɑ̃.ʃɑ̃.te/",
+          "en": "I’m Camille. Nice to meet you!",
+          "zh": "我叫卡米耶。很高兴认识你！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What does \"Je m’appelle...\" (/ʒə ma.pɛl/) mean?",
+          "options": [
+            "I live in Paris",
+            "My name is... (I call myself...)",
+            "I am twenty years old",
+            "See you tomorrow"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Je m’appelle...\" is the standard French way to say \"My name is...\".",
+          "explanationZh": "Je m’appelle... 是法语最标准的“我叫……”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete the question: \"_____ tu t’appelles ?\" (What is your name?)",
+          "sentenceParts": [
+            "",
+            " tu t’appelles ?"
+          ],
+          "options": [
+            "Comment",
+            "Merci",
+            "Bonjour",
+            "Avec"
+          ],
+          "correctAnswer": "Comment",
+          "explanationEn": "\"Comment\" (/kɔ.mɑ̃/) means \"How\" — literally \"How do you call yourself?\"",
+          "explanationZh": "Comment (/kɔ.mɑ̃/) 意为“如何/怎样”，用于询问姓名。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonjour, je m’appelle Alex. Enchanté !",
+          "targetIpa": "/bɔ̃.ʒuʁ | ʒə ma.pɛl a.lɛks | ɑ̃.ʃɑ̃.te/",
+          "targetEn": "Hello, my name is Alex. Nice to meet you!",
+          "tipEn": "Link \"m’appelle\" smoothly as /ma.pɛl/ with an open /ɛ/ sound.",
+          "tipZh": "注意 m’appelle 读作 /ma.pɛl/，重音落在第二音节 /pɛl/ 上。"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "level": 1,
+      "levelTitle": "LEVEL 1 — FIRST FRENCH WORDS",
+      "title": "Lesson 9: Numbers 0–20 (Les Nombres)",
+      "subtitle": "Count, give your age, and handle café prices with confidence",
+      "xpReward": 60,
+      "objectives": [
+        "Count fluently from 0 to 20 with accurate IPA pronunciation",
+        "Understand when final consonants in six (6), huit (8), and dix (10) change sound",
+        "Tell your age using \"J’ai ... ans\""
+      ],
+      "culturalHookEn": "Numbers pop up everywhere in France: metro lines (Ligne 1 à 14), Paris arrondissements (the 20 districts of Paris, from 1er to 20e), café prices, and telling your age!",
+      "culturalHookZh": "在巴黎生活或旅行，数字无处不在：巴黎著名的20个行政区（Arrondissements）、地铁1到14号线、咖啡馆账单以及表达年龄，全都离不开0到20的数字！",
+      "grammarNote": {
+        "title": "Pronunciation Secrets of Six (6), Dix (10) & Vingt (20)",
+        "termExplainZh": "术语解析：Cardinal Numbers（基数词）表示数量（1, 2, 3...）。",
+        "contentEn": "Alone, \"six\" (6) is /sis/ and \"dix\" (10) is /dis/ (final -x sounds like /s/!). Before a consonant, the -x goes silent (six cafés → /si ka.fe/). Before a vowel, the -x links as /z/ (dix ans → /di.zɑ̃/, 10 years old; vingt ans → /vɛ̃.tɑ̃/, 20 years old)!",
+        "contentZh": "数字发音三大秘诀：单独念时，six (6) 读 /sis/，dix (10) 读 /dis/（罕见的 x 发 /s/）；但如果后面跟着辅音开头的词，尾音脱落（six cafés 读 /si ka.fe/）；如果后面跟着元音（如 ans 岁），则联诵读成 /z/ 或 /t/（dix ans /di.zɑ̃/ 10岁，vingt ans /vɛ̃.tɑ̃/ 20岁）！"
+      },
+      "vocab": [
+        {
+          "id": "v9-1",
+          "topic": "Numbers",
+          "fr": "Un, deux, trois",
+          "ipa": "/œ̃ | dø | tʁwa/",
+          "en": "One, two, three",
+          "zh": "一，二，三",
+          "memory": "Un (/œ̃/), deux (/dø/, silent -x), trois (/tʁwa/, oi=/wa/, silent -s).",
+          "example": "Un, deux, trois, partez !",
+          "exampleEn": "One, two, three, go!",
+          "exampleZh": "一、二、三，出发！"
+        },
+        {
+          "id": "v9-2",
+          "topic": "Numbers",
+          "fr": "Quatre, cinq, six",
+          "ipa": "/katʁ | sɛ̃k | sis/",
+          "en": "Four, five, six",
+          "zh": "四，五，六",
+          "memory": "Quatre (like quarter), cinq (/sɛ̃k/ — final q sounds like /k/!), six (/sis/).",
+          "example": "Six croissants, s’il vous plaît.",
+          "exampleEn": "Six croissants, please.",
+          "exampleZh": "请给我六个牛角包。"
+        },
+        {
+          "id": "v9-3",
+          "topic": "Numbers",
+          "fr": "Sept, huit, neuf, dix",
+          "ipa": "/sɛt | ɥit | nœf | dis/",
+          "en": "Seven, eight, nine, ten",
+          "zh": "七，八，九，十",
+          "memory": "In \"sept\" (/sɛt/), the -p is silent but the -t IS pronounced!",
+          "example": "Il est huit heures.",
+          "exampleEn": "It is eight o’clock.",
+          "exampleZh": "现在八点钟。"
+        },
+        {
+          "id": "v9-4",
+          "topic": "Numbers",
+          "fr": "Vingt ans",
+          "ipa": "/vɛ̃.tɑ̃/",
+          "en": "Twenty years old",
+          "zh": "二十岁",
+          "memory": "Vingt (/vɛ̃/) links its final -t to \"ans\" (/ɑ̃/) → /vɛ̃.tɑ̃/!",
+          "example": "J’ai vingt ans.",
+          "exampleEn": "I am twenty years old.",
+          "exampleZh": "我二十岁。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sophie",
+          "fr": "Tu as quel âge ?",
+          "ipa": "/ty a kɛl aʒ/",
+          "en": "How old are you?",
+          "zh": "你多大了？"
+        },
+        {
+          "speaker": "You",
+          "fr": "J’ai vingt ans ! Et toi ?",
+          "ipa": "/ʒe vɛ̃.tɑ̃ | e twa/",
+          "en": "I am twenty years old! And you?",
+          "zh": "我二十岁！你呢？"
+        },
+        {
+          "speaker": "Sophie",
+          "fr": "Moi, j’ai dix-neuf ans.",
+          "ipa": "/mwa | ʒe diz.nœ.vɑ̃/",
+          "en": "Me, I am nineteen years old.",
+          "zh": "我十九岁。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How is the number 7 (\"sept\") pronounced in French?",
+          "options": [
+            "/sɛpt/",
+            "/sɛt/ (the \"p\" is silent, the \"t\" is pronounced)",
+            "/sɛ/",
+            "/si/"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "In \"sept\" (/sɛt/), the letter p is completely silent, while the final t is clearly pronounced!",
+          "explanationZh": "sept (7) 是特例：中间的 p 不发音，词尾的 t 要发音，读作 /sɛt/！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Say \"I am 20 years old\": \"J’ai _____ ans.\" (/ʒe vɛ̃.tɑ̃/)",
+          "sentenceParts": [
+            "J’ai ",
+            " ans."
+          ],
+          "options": [
+            "vingt",
+            "deux",
+            "bonjour",
+            "suis"
+          ],
+          "correctAnswer": "vingt",
+          "explanationEn": "\"J’ai vingt ans\" (/ʒe vɛ̃.tɑ̃/) means \"I am 20 years old\".",
+          "explanationZh": "J’ai vingt ans 表示“我20岁”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Un, deux, trois ! J’ai vingt ans.",
+          "targetIpa": "/œ̃ | dø | tʁwa | ʒe vɛ̃.tɑ̃/",
+          "targetEn": "One, two, three! I am twenty years old.",
+          "tipEn": "Link the -t of \"vingt\" into \"ans\": /vɛ̃.tɑ̃/!",
+          "tipZh": "注意 vingt 与 ans 的联诵，读作 /vɛ̃.tɑ̃/。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "level": 1,
+      "levelTitle": "LEVEL 1 — FIRST FRENCH WORDS",
+      "title": "Lesson 10: Essential Daily Expressions",
+      "subtitle": "Polite survival phrases you will use every single day in France",
+      "xpReward": 60,
+      "objectives": [
+        "Master polite survival expressions: De rien, Pardon, Je ne comprends pas",
+        "Ask someone to speak more slowly: \"Plus lentement, s’il vous plaît\"",
+        "Respond naturally when someone thanks you"
+      ],
+      "culturalHookEn": "When a native French speaker talks fast, don’t panic! Smiling and saying \"Excusez-moi, je débute en français. Pouvez-vous parler plus lentement ?\" (I’m a beginner in French, can you speak more slowly?) makes everyone slow down and help you warmly.",
+      "culturalHookZh": "当法国人语速太快时，千万别慌！微笑着说一句 \"Plus lentement, s’il vous plaît\"（请慢一点），对方立刻就会放慢语速温柔地和你交流。",
+      "grammarNote": {
+        "title": "Polite Formulas & \"Il y a\" (常用礼貌句式)",
+        "termExplainZh": "术语解析：Fixed Expression（固定短语）指作为整体记忆的日常高频句型。",
+        "contentEn": "\"De rien\" (/də ʁjɛ̃/, You’re welcome — lit. \"of nothing\") is casual; \"Je vous en prie\" (/ʒə vu.zɑ̃ pʁi/) is the elegant, polite way to say \"You’re very welcome\"!",
+        "contentZh": "别人说 Merci 时，日常回答 \"De rien\" (/də ʁjɛ̃/，不客气/小事一桩)，更优雅礼貌的回答则是 \"Je vous en prie\" (/ʒə vu.zɑ̃ pʁi/)！"
+      },
+      "vocab": [
+        {
+          "id": "v10-1",
+          "topic": "Daily Expressions",
+          "fr": "De rien",
+          "ipa": "/də ʁjɛ̃/",
+          "en": "You’re welcome (lit. Of nothing)",
+          "zh": "不客气 / 没什么",
+          "memory": "De (/də/ = of) + rien (/ʁjɛ̃/ = nothing, -ien = /jɛ̃/).",
+          "example": "— Merci ! — De rien !",
+          "exampleEn": "— Thank you! — You’re welcome!",
+          "exampleZh": "— 谢谢！ — 不客气！"
+        },
+        {
+          "id": "v10-2",
+          "topic": "Daily Expressions",
+          "fr": "Je ne comprends pas",
+          "ipa": "/ʒə nə kɔ̃.pʁɑ̃ pa/",
+          "en": "I don’t understand",
+          "zh": "我听不懂 / 我不明白",
+          "memory": "ne ... pas wraps around \"comprends\" (/kɔ̃.pʁɑ̃/, final -ds silent).",
+          "example": "Pardon, je ne comprends pas.",
+          "exampleEn": "Sorry, I don’t understand.",
+          "exampleZh": "抱歉，我不太明白。"
+        },
+        {
+          "id": "v10-3",
+          "topic": "Daily Expressions",
+          "fr": "Plus lentement",
+          "ipa": "/ply lɑ̃t.mɑ̃/",
+          "en": "More slowly",
+          "zh": "更慢一点",
+          "memory": "Lentement = slowly (adverb ending \"-ment\" in French = \"-ly\" in English!).",
+          "example": "Plus lentement, s’il vous plaît.",
+          "exampleEn": "More slowly, please.",
+          "exampleZh": "请说慢一点。"
+        },
+        {
+          "id": "v10-4",
+          "topic": "Daily Expressions",
+          "fr": "Bien sûr",
+          "ipa": "/bjɛ̃ syʁ/",
+          "en": "Of course / Certainly",
+          "zh": "当然可以",
+          "memory": "Bien (/bjɛ̃/ = well) + sûr (/syʁ/ = sure, with circumflex û = /y/).",
+          "example": "— Tu viens ? — Bien sûr !",
+          "exampleEn": "— Are you coming? — Of course!",
+          "exampleZh": "— 你来吗？ — 当然！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Passant (Passerby)",
+          "fr": "Excusez-moi, vous avez l’heure ?",
+          "ipa": "/ɛk.sky.ze mwa | vu.za.ve lœʁ/",
+          "en": "Excuse me, do you have the time?",
+          "zh": "打扰一下，请问现在几点？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Pardon, je ne comprends pas. Plus lentement, s’il vous plaît ?",
+          "ipa": "/paʁ.dɔ̃ | ʒə nə kɔ̃.pʁɑ̃ pa | ply lɑ̃t.mɑ̃ sil vu plɛ/",
+          "en": "Sorry, I don’t understand. More slowly, please?",
+          "zh": "抱歉，我没听懂。请慢一点好吗？"
+        },
+        {
+          "speaker": "Passant",
+          "fr": "Bien sûr ! Quelle heure est-il ?",
+          "ipa": "/bjɛ̃ syʁ | kɛl œʁ ɛ.til/",
+          "en": "Of course! What time is it?",
+          "zh": "当然可以！请问现在几点了？"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "When someone says \"Merci beaucoup !\", what is a natural French reply meaning \"You’re welcome\"?",
+          "options": [
+            "De rien ! (/də ʁjɛ̃/)",
+            "Plus lentement",
+            "Je ne comprends pas",
+            "Comment allez-vous"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"De rien !\" (/də ʁjɛ̃/) means \"You’re welcome!\" (literally \"Of nothing\").",
+          "explanationZh": "De rien ! 是最常用的“不客气！”"
+        },
+        {
+          "type": "fill-blank",
+          "question": "How do you politely ask someone to speak more slowly? \"Plus _____, s’il vous plaît.\"",
+          "sentenceParts": [
+            "Plus ",
+            ", s’il vous plaît."
+          ],
+          "options": [
+            "lentement",
+            "beaucoup",
+            "chinois",
+            "bonjour"
+          ],
+          "correctAnswer": "lentement",
+          "explanationEn": "\"Plus lentement\" (/ply lɑ̃t.mɑ̃/) means \"More slowly\".",
+          "explanationZh": "Plus lentement 意为“更慢一点”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Pardon, je ne comprends pas. Plus lentement, s’il vous plaît.",
+          "targetIpa": "/paʁ.dɔ̃ | ʒə nə kɔ̃.pʁɑ̃ pa | ply lɑ̃t.mɑ̃ sil vu plɛ/",
+          "targetEn": "Sorry, I don’t understand. More slowly, please.",
+          "tipEn": "Focus on the nasal vowels /ɔ̃/ and /ɑ̃/ in comprends (/kɔ̃.pʁɑ̃/) and lentement (/lɑ̃t.mɑ̃/).",
+          "tipZh": "注意 comprends 和 lentement 中的鼻化元音切换。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "level": 2,
+      "levelTitle": "LEVEL 2 — BASIC COMMUNICATION",
+      "title": "Lesson 11: Personal Subject Pronouns (Je, Tu, Il, Elle, On...)",
+      "subtitle": "Master all 9 subject pronouns and the secret of French \"On\"",
+      "xpReward": 70,
+      "objectives": [
+        "Master all French subject pronouns: Je, Tu, Il, Elle, On, Nous, Vous, Ils, Elles",
+        "Discover why native speakers use \"On\" (/ɔ̃/) 90% of the time in spoken French to mean \"We\"",
+        "Understand Ils (masculine/mixed plural) vs. Elles (100% feminine plural)"
+      ],
+      "culturalHookEn": "Secret of Spoken French: In textbooks, \"Nous\" means \"we\". But in everyday life in Paris, friends almost ALWAYS use the tiny pronoun \"On\" (/ɔ̃/) to mean \"we\"! For example, \"On y va !\" (/ɔ̃.ni va/) means \"Let’s go / We’re going!\"",
+      "culturalHookZh": "地道口语秘籍：虽然课本上“我们”是 Nous，但在法国日常口语里，90%的情况下法国人都会用超简单的代词 \"On\" (/ɔ̃/) 来代替“我们”！因为它跟在 Il/Elle 后面用完全一样的单数第三人称变位，省力又地道！",
+      "grammarNote": {
+        "title": "Subject Pronouns (主语人称代词全景)",
+        "termExplainZh": "术语解析：Subject Pronoun（主语人称代词）放在动词前表示动作发出者（我、你、他、我们、你们、他们）。",
+        "contentEn": "Singular: Je (I), Tu (You informal), Il (He/It), Elle (She/It), On (One / We in casual speech). Plural: Nous (We formal), Vous (You polite or plural), Ils (They masc./mixed), Elles (They fem.). Note: Il (/il/) and Ils (/il/) sound identical before a consonant!",
+        "contentZh": "注意发音：Il（他）和 Ils（他们）、Elle（她）和 Elles（她们）在辅音开头的动词前发音完全一样（因为词尾 -s 不发音）！只有遇到元音开头的动词时，复数的 -s 才会联诵读出 /z/ 音。"
+      },
+      "vocab": [
+        {
+          "id": "v11-1",
+          "topic": "Grammar Core",
+          "fr": "Il / Elle / On",
+          "ipa": "/il / ɛl / ɔ̃/",
+          "en": "He / She / We (casual) or One",
+          "zh": "他 / 她 / 我们（口语）或泛指人们",
+          "memory": "All three take the exact same verb form! E.g. Il parle, Elle parle, On parle.",
+          "example": "On parle français ensemble !",
+          "exampleEn": "We speak French together!",
+          "exampleZh": "我们一起说法语！"
+        },
+        {
+          "id": "v11-2",
+          "topic": "Grammar Core",
+          "fr": "Nous / Vous",
+          "ipa": "/nu / vu/",
+          "en": "We / You (polite or plural)",
+          "zh": "我们 / 您或你们",
+          "memory": "Rhyme pair! Nous (/nu/) and Vous (/vu/) both use \"ou\" = /u/ with silent -s.",
+          "example": "Nous sommes amis.",
+          "exampleEn": "We are friends.",
+          "exampleZh": "我们是朋友。"
+        },
+        {
+          "id": "v11-3",
+          "topic": "Grammar Core",
+          "fr": "Ils / Elles",
+          "ipa": "/il / ɛl/",
+          "en": "They (masculine/mixed vs. feminine)",
+          "zh": "他们 / 她们",
+          "memory": "Final -s is silent unless followed by a vowel (Ils ont → /il.zɔ̃/).",
+          "example": "Elles sont étudiantes.",
+          "exampleEn": "They (fem.) are students.",
+          "exampleZh": "她们是大学生。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Thomas",
+          "fr": "Salut ! On va au café ?",
+          "ipa": "/sa.ly | ɔ̃ va o ka.fe/",
+          "en": "Hi! Shall we go to the café?",
+          "zh": "嗨！我们去咖啡馆好吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui ! Ils ont de très bons croissants.",
+          "ipa": "/wi | il.zɔ̃ də tʁɛ bɔ̃ kʁwa.sɑ̃/",
+          "en": "Yes! They have very good croissants.",
+          "zh": "好呀！他们有非常好吃的牛角包。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "In everyday spoken French, which short pronoun do native speakers use most often to mean \"we\"?",
+          "options": [
+            "Tu (/ty/)",
+            "On (/ɔ̃/)",
+            "Elles (/ɛl/)",
+            "Vous (/vu/)"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"On\" (/ɔ̃/) literally means \"one/people\", and in everyday spoken French it is the #1 way to say \"we\"!",
+          "explanationZh": "On (/ɔ̃/) 在日常口语中是使用频率最高的“我们”！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Choose the pronoun for a group of female students: \"_____ sont étudiantes.\"",
+          "sentenceParts": [
+            "",
+            " sont étudiantes."
+          ],
+          "options": [
+            "Elles",
+            "Il",
+            "Tu",
+            "Je"
+          ],
+          "correctAnswer": "Elles",
+          "explanationEn": "\"Elles\" (/ɛl/) is the feminine plural pronoun (\"they\").",
+          "explanationZh": "Elles 是阴性复数“她们”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "On parle français ensemble !",
+          "targetIpa": "/ɔ̃ paʁl fʁɑ̃.sɛ ɑ̃.sɑ̃bl/",
+          "targetEn": "We speak French together!",
+          "tipEn": "Practice the rounded nasal /ɔ̃/ in \"On\" and the open nasal /ɑ̃/ in \"ensemble\".",
+          "tipZh": "注意 On (/ɔ̃/) 与 ensemble (/ɑ̃.sɑ̃bl/) 的鼻化元音对比。"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "level": 2,
+      "levelTitle": "LEVEL 2 — BASIC COMMUNICATION",
+      "title": "Lesson 12: Mastering \"Être\" (To Be)",
+      "subtitle": "Describe people, places, nationalities, and emotions with the #1 verb in French",
+      "xpReward": 70,
+      "objectives": [
+        "Conjugate \"Être\" (/ɛtʁ/) across all 6 person forms",
+        "Use \"C’est...\" (/sɛ/, It is / This is) for everyday descriptions",
+        "Describe locations and feelings (Je suis à Paris, Je suis content)"
+      ],
+      "culturalHookEn": "Just like Hamlet’s \"To be or not to be\" (\"Être ou ne pas être\" /ɛtʁ u nə pa.zɛtʁ/), the verb Être is the backbone of French conversation and also serves as an auxiliary verb for past tense later on.",
+      "culturalHookZh": "莎士比亚名句“生存还是毁灭”在法语里就是 \"Être ou ne pas être\"！掌握 Être 的六个变位，你就掌握了描述身份、国籍、性格和位置的万能钥匙。",
+      "grammarNote": {
+        "title": "Full Conjugation of Être (动词 Être 完整变位表)",
+        "termExplainZh": "术语解析：Irregular Verb（不规则动词）指变位不遵循普通词尾规则的高频核心动词。",
+        "contentEn": "Je suis (/ʒə sɥi/), Tu es (/ty ɛ/), Il/Elle/On est (/il ɛ/), Nous sommes (/nu sɔm/), Vous êtes (/vu.zɛt/), Ils/Elles sont (/il sɔ̃/).",
+        "contentZh": "背诵口诀：suis, es, est（单数后两个同音 /ɛ/）；sommes, êtes（联诵读 /vu.zɛt/）, sont (/sɔ̃/)！"
+      },
+      "vocab": [
+        {
+          "id": "v12-1",
+          "topic": "Grammar Core",
+          "fr": "Je suis / Tu es / Il est",
+          "ipa": "/ʒə sɥi / ty ɛ / il ɛ/",
+          "en": "I am / You are / He is",
+          "zh": "我是 / 你是 / 他是",
+          "memory": "Notice \"es\" and \"est\" both sound like open /ɛ/!",
+          "example": "Tu es prêt ? Oui, je suis prêt !",
+          "exampleEn": "Are you ready? Yes, I am ready!",
+          "exampleZh": "你准备好了吗？是的，我准备好了！"
+        },
+        {
+          "id": "v12-2",
+          "topic": "Grammar Core",
+          "fr": "Nous sommes / Vous êtes / Ils sont",
+          "ipa": "/nu sɔm / vu.zɛt / il sɔ̃/",
+          "en": "We are / You are / They are",
+          "zh": "我们是 / 您(你们)是 / 他们是",
+          "memory": "Always link \"Vous êtes\" with a /z/ sound: /vu.zɛt/!",
+          "example": "Vous êtes très gentil.",
+          "exampleEn": "You are very kind.",
+          "exampleZh": "您非常友善。"
+        },
+        {
+          "id": "v12-3",
+          "topic": "Daily Expressions",
+          "fr": "C’est magnifique !",
+          "ipa": "/sɛ ma.ɲi.fik/",
+          "en": "It is magnificent / wonderful!",
+          "zh": "太美了 / 太棒了！",
+          "memory": "Ce + est → C’est (/sɛ/). In magnifique, \"gn\" = /ɲ/!",
+          "example": "Paris, c’est magnifique !",
+          "exampleEn": "Paris is magnificent!",
+          "exampleZh": "巴黎太美了！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Léa",
+          "fr": "Vous êtes à Paris pour les études ?",
+          "ipa": "/vu.zɛt a pa.ʁi puʁ le.ze.tyd/",
+          "en": "Are you in Paris for studies?",
+          "zh": "你们来巴黎是为了求学吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui, nous sommes étudiants ici. C’est magnifique !",
+          "ipa": "/wi | nu sɔm.ze.ty.djɑ̃ i.si | sɛ ma.ɲi.fik/",
+          "en": "Yes, we are students here. It is wonderful!",
+          "zh": "是的，我们在这里读大学。这里太棒了！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "Which form of \"Être\" correctly completes: \"Vous _____ à Paris ?\" (Are you in Paris?)",
+          "options": [
+            "suis",
+            "êtes",
+            "sommes",
+            "sont"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Vous êtes\" (/vu.zɛt/) means \"You are\".",
+          "explanationZh": "Vous 对应的变位是 êtes，联诵读作 /vu.zɛt/。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete: \"Nous _____ amis.\" (We are friends.)",
+          "sentenceParts": [
+            "Nous ",
+            " amis."
+          ],
+          "options": [
+            "sommes",
+            "suis",
+            "est",
+            "êtes"
+          ],
+          "correctAnswer": "sommes",
+          "explanationEn": "\"Nous sommes\" (/nu sɔm/) means \"We are\".",
+          "explanationZh": "Nous sommes 表示“我们是”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Nous sommes à Paris, c’est magnifique !",
+          "targetIpa": "/nu sɔm a pa.ʁi | sɛ ma.ɲi.fik/",
+          "targetEn": "We are in Paris, it is magnificent!",
+          "tipEn": "Use the palatal /ɲ/ (\"ny\" sound) for the \"gn\" in magnifique (/ma.ɲi.fik/).",
+          "tipZh": "注意 magnifique 中的 gn 发 /ɲ/ 音。"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "level": 2,
+      "levelTitle": "LEVEL 2 — BASIC COMMUNICATION",
+      "title": "Lesson 13: Mastering \"Avoir\" (To Have)",
+      "subtitle": "Express possession, age, hunger, thirst, and \"Il y a\" (There is/are)",
+      "xpReward": 70,
+      "objectives": [
+        "Conjugate \"Avoir\" (/a.vwaʁ/) across all subject pronouns",
+        "Use everyday Avoir expressions: avoir faim (hungry), avoir soif (thirsty), avoir besoin de (need)",
+        "Master \"Il y a...\" (/i.lja/, There is / There are)"
+      ],
+      "culturalHookEn": "In French, you don’t say \"I am hungry\" — you say \"J’ai faim\" (I have hunger)! And one of the most useful phrases in the entire language is built from Avoir: \"Il y a\" (/i.lja/), meaning \"There is / There are\"!",
+      "culturalHookZh": "法语动词 Avoir（有）不仅表示拥有某物，还构成无数地道短语：饿了说 J’ai faim（我有饥饿），渴了说 J’ai soif（我有口渴），以及全法语最实用的存在句型 \"Il y a...\" (/i.lja/，这里有……)！",
+      "grammarNote": {
+        "title": "Conjugation of Avoir & Liaison Warning (Avoir 变位与联诵重点)",
+        "termExplainZh": "术语解析：Liaison Contrast（联诵辨义）指通过联诵辅音区分两个同音结构。",
+        "contentEn": "J’ai (/ʒe/), Tu as (/ty a/), Il/Elle/On a (/il a/), Nous avons (/nu.za.vɔ̃/), Vous avez (/vu.za.ve/), Ils/Elles ont (/il.zɔ̃/). Watch out: \"Ils ont\" (/il.zɔ̃/ = They have, with /z/ sound) vs \"Ils sont\" (/il sɔ̃/ = They are, with crisp /s/ sound)!",
+        "contentZh": "听力黄金区分点：Ils ont（他们有）必须把 s 联诵读成浊音 /il.zɔ̃/；而 Ils sont（他们是）中间是清音 /s/，读作 /il sɔ̃/！"
+      },
+      "vocab": [
+        {
+          "id": "v13-1",
+          "topic": "Grammar Core",
+          "fr": "J’ai / Tu as / Il a",
+          "ipa": "/ʒe / ty a / il a/",
+          "en": "I have / You have / He has",
+          "zh": "我有 / 你有 / 他有",
+          "memory": "In \"Tu as\", the final -s is silent (/ty a/).",
+          "example": "J’ai une question.",
+          "exampleEn": "I have a question.",
+          "exampleZh": "我有一个问题。"
+        },
+        {
+          "id": "v13-2",
+          "topic": "Daily Expressions",
+          "fr": "J’ai faim / J’ai soif",
+          "ipa": "/ʒe fɛ̃ / ʒe swaf/",
+          "en": "I am hungry / I am thirsty",
+          "zh": "我饿了 / 我渴了",
+          "memory": "Faim (/fɛ̃/, nasal vowel like famine); Soif (/swaf/, oi=/wa/, final -f in CaReFuL is pronounced!).",
+          "example": "J’ai faim ! On mange ?",
+          "exampleEn": "I’m hungry! Shall we eat?",
+          "exampleZh": "我饿了！我们去吃饭吗？"
+        },
+        {
+          "id": "v13-3",
+          "topic": "Daily Expressions",
+          "fr": "Il y a",
+          "ipa": "/i.lja/",
+          "en": "There is / There are",
+          "zh": "有 / 存在（某处有某物）",
+          "memory": "Three tiny words (Il + y + a) spoken fast as one smooth word: /i.lja/!",
+          "example": "Il y a un bon café ici.",
+          "exampleEn": "There is a good café here.",
+          "exampleZh": "这里有一家很棒的咖啡馆。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Hugo",
+          "fr": "Tu as faim ?",
+          "ipa": "/ty a fɛ̃/",
+          "en": "Are you hungry?",
+          "zh": "你饿了吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui, j’ai faim et j’ai soif ! Il y a un restaurant près d’ici ?",
+          "ipa": "/wi | ʒe fɛ̃ e ʒe swaf | i.lja œ̃ ʁɛs.to.ʁɑ̃ pʁɛ di.si/",
+          "en": "Yes, I’m hungry and thirsty! Is there a restaurant near here?",
+          "zh": "是的，我又饿又渴！这附近有餐厅吗？"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How do you say \"There is / There are\" in French?",
+          "options": [
+            "Je suis",
+            "Il y a (/i.lja/)",
+            "Comment ça va",
+            "De rien"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "\"Il y a\" (/i.lja/) means \"There is\" or \"There are\".",
+          "explanationZh": "Il y a (/i.lja/) 是法语表示“某处有某物”的核心句型。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Say \"I am hungry\" in authentic French: \"J’_____ faim.\"",
+          "sentenceParts": [
+            "J’",
+            " faim."
+          ],
+          "options": [
+            "ai",
+            "suis",
+            "es",
+            "sommes"
+          ],
+          "correctAnswer": "ai",
+          "explanationEn": "French uses Avoir (to have) for hunger: \"J’ai faim\" (/ʒe fɛ̃/).",
+          "explanationZh": "表达饥饿使用动词 avoir：J’ai faim (/ʒe fɛ̃/)。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "J’ai faim ! Il y a un café ici.",
+          "targetIpa": "/ʒe fɛ̃ | i.lja œ̃ ka.fe i.si/",
+          "targetEn": "I am hungry! There is a café here.",
+          "tipEn": "Blend \"Il y a\" smoothly into two syllables: /i.lja/.",
+          "tipZh": "把 Il y a 连读成顺滑的 /i.lja/。"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "level": 2,
+      "levelTitle": "LEVEL 2 — BASIC COMMUNICATION",
+      "title": "Lesson 14: Gender of Nouns (Le Masculin et Le Féminin)",
+      "subtitle": "Predict whether any French noun is masculine or feminine using word endings",
+      "xpReward": 70,
+      "objectives": [
+        "Understand why every French noun has grammatical gender",
+        "Use our 80% Ending Cheat-Sheet to spot masculine vs. feminine nouns instantly",
+        "Form plurals by adding silent \"-s\" or \"-x\""
+      ],
+      "culturalHookEn": "You don’t need to guess noun genders randomly! Linguistic studies show that a noun’s ending predicts its gender over 80% of the time in French.",
+      "culturalHookZh": "背法语名词的阴阳性绝不需要死记硬背！语言学统计表明，通过观察法语单词的后缀词尾，预测阴阳性的准确率高达80%以上！",
+      "grammarNote": {
+        "title": "Noun Gender Ending Patterns (名词词尾判断阴阳性的黄金规律)",
+        "termExplainZh": "术语解析：Suffix（后缀）指单词末尾的固定字母组合，直接决定法语名词的语法性别。",
+        "contentEn": "Typically MASCULINE: -eau (le château, l’eau is an exception), -age (le fromage, le voyage — except la page/plage), -isme, -ment (le monument), and consonant endings. Typically FEMININE: -tion/-sion (la nation), -té (la liberté, l’université), -ette (la baguette), -ure (la culture, la voiture).",
+        "contentZh": "阳性后缀：-eau（城堡 le château）、-age（奶酪 le fromage、旅行 le voyage）、-ment；阴性后缀：-tion（la station）、-té（大学 l’université）、-ette（法棍 la baguette）、-ure（文化 la culture、汽车 la voiture）！"
+      },
+      "vocab": [
+        {
+          "id": "v14-1",
+          "topic": "Food & Café",
+          "fr": "La baguette",
+          "ipa": "/la ba.ɡɛt/",
+          "en": "The French baguette bread (fem.)",
+          "zh": "法式长棍面包（阴性）",
+          "memory": "Ends in \"-ette\" → 100% Feminine (la baguette)! \"gu\" before e sounds like hard /ɡ/.",
+          "example": "Une baguette chaude, s’il vous plaît.",
+          "exampleEn": "A warm baguette, please.",
+          "exampleZh": "请给我一根热乎的法棍。"
+        },
+        {
+          "id": "v14-2",
+          "topic": "Food & Café",
+          "fr": "Le fromage",
+          "ipa": "/lə fʁɔ.maʒ/",
+          "en": "The cheese (masc.)",
+          "zh": "奶酪（阳性）",
+          "memory": "Ends in \"-age\" → Masculine (le fromage)! France has over 1,000 varieties of cheese.",
+          "example": "J’aime le fromage français.",
+          "exampleEn": "I love French cheese.",
+          "exampleZh": "我喜欢法国奶酪。"
+        },
+        {
+          "id": "v14-3",
+          "topic": "University",
+          "fr": "L’université (la)",
+          "ipa": "/ly.ni.vɛʁ.si.te/",
+          "en": "The university (fem.)",
+          "zh": "大学（阴性）",
+          "memory": "Ends in \"-té\" (matching English -ty) → Feminine! Uses l’ before vowel u.",
+          "example": "J’étudie à l’université.",
+          "exampleEn": "I study at the university.",
+          "exampleZh": "我在大学学习。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Clara",
+          "fr": "Tu aimes la culture française ?",
+          "ipa": "/ty ɛm la kyl.tyʁ fʁɑ̃.sɛz/",
+          "en": "Do you like French culture?",
+          "zh": "你喜欢法国文化吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui ! J’adore la baguette et le fromage !",
+          "ipa": "/wi | ʒa.dɔʁ la ba.ɡɛt e lə fʁɔ.maʒ/",
+          "en": "Yes! I love baguette and cheese!",
+          "zh": "是的！我超爱法棍面包和奶酪！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "Based on the suffix rule, nouns ending in \"-tion\" (nation), \"-té\" (liberté), and \"-ette\" (baguette) are:",
+          "options": [
+            "Masculine (le)",
+            "Feminine (la)",
+            "Plural only",
+            "Verbs"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "Nouns ending in -tion, -té, and -ette are feminine (la)!",
+          "explanationZh": "以 -tion, -té, -ette 结尾的名词均为阴性（搭配 la / une）！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Choose the correct article for \"baguette\" (-ette ending): \"_____ baguette, s’il vous plaît.\"",
+          "sentenceParts": [
+            "",
+            " baguette, s’il vous plaît."
+          ],
+          "options": [
+            "Une",
+            "Un",
+            "Le",
+            "Ils"
+          ],
+          "correctAnswer": "Une",
+          "explanationEn": "\"Baguette\" ends in -ette, so it is feminine: \"Une baguette\" (/yn ba.ɡɛt/).",
+          "explanationZh": "baguette 是阴性名词，搭配不定冠词 Une。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "J’aime la baguette et le fromage français.",
+          "targetIpa": "/ʒɛm la ba.ɡɛt e lə fʁɔ.maʒ fʁɑ̃.sɛ/",
+          "targetEn": "I like baguette and French cheese.",
+          "tipEn": "Make a soft voiced /ʒ/ at the end of fromage (/fʁɔ.maʒ/).",
+          "tipZh": "注意 fromage 词尾的 ge 发浊音 /ʒ/。"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "level": 2,
+      "levelTitle": "LEVEL 2 — BASIC COMMUNICATION",
+      "title": "Lesson 15: Articles — Un, Une, Des & Le, La, L’, Les",
+      "subtitle": "Master definite vs. indefinite articles and how French expresses \"I love...\"",
+      "xpReward": 70,
+      "objectives": [
+        "Distinguish Indefinite Articles (un, une, des = a/an, some) from Definite Articles (le, la, l’, les = the)",
+        "Know when le/la becomes l’ before a vowel or silent h",
+        "Use le/la/les after preference verbs like aimer (to like/love) and adorer"
+      ],
+      "culturalHookEn": "In English you say \"I love coffee\" (no article). In French, whenever you talk about things you like or love in general (J’aime..., J’adore..., Je préfère...), you MUST include the definite article: \"J’aime LE café, LA musique et LES croissants !\"",
+      "culturalHookZh": "中英法思维大不同：英语说 I like coffee（不加冠词），但法语在表达“我喜欢/热爱某类事物”（J’aime / J’adore）时，后面必须加上定冠词 le / la / l’ / les！例如：J’aime le café（我喜欢咖啡）。",
+      "grammarNote": {
+        "title": "The Complete Article Matrix (定冠词与不定冠词全表)",
+        "termExplainZh": "术语解析：Definite Article（定冠词 le/la/l’/les，指特定事物或总体类别）与 Indefinite Article（不定冠词 un/une/des，指泛指的一个或一些）。",
+        "contentEn": "Indefinite: un (masc.), une (fem.), des (/de/, plural \"some\" — never drop \"des\" in French!). Definite: le (masc.), la (fem.), l’ (before any vowel or silent h, e.g., l’ami, l’eau, l’hôtel), les (/le/, plural).",
+        "contentZh": "注意复数不定冠词 des (/de/)：英语里 a book 的复数 books 前面不加词，但法语里 un livre 的复数前面必须加上 des → des livres！"
+      },
+      "vocab": [
+        {
+          "id": "v15-1",
+          "topic": "Grammar Core",
+          "fr": "Un / Une / Des",
+          "ipa": "/œ̃ / yn / de/",
+          "en": "A / An / Some (plural)",
+          "zh": "一个（阳/阴）/ 一些（复数）",
+          "memory": "Des (/de/) is the plural of un/une!",
+          "example": "J’achète des croissants.",
+          "exampleEn": "I am buying (some) croissants.",
+          "exampleZh": "我买几个牛角包。"
+        },
+        {
+          "id": "v15-2",
+          "topic": "Grammar Core",
+          "fr": "Le / La / L’ / Les",
+          "ipa": "/lə / la / l / le/",
+          "en": "The (masc. / fem. / vowel / plural)",
+          "zh": "这/那（定冠词）",
+          "memory": "Use l’ before any vowel or silent h (l’université, l’hôtel, l’ami).",
+          "example": "J’adore la musique et le cinéma.",
+          "exampleEn": "I love music and cinema.",
+          "exampleZh": "我热爱音乐和电影。"
+        },
+        {
+          "id": "v15-3",
+          "topic": "Food & Café",
+          "fr": "L’eau (la)",
+          "ipa": "/lo/",
+          "en": "The water",
+          "zh": "水",
+          "memory": "Spelled E-A-U (3 vowels!), pronounced as one single pure sound: /o/! With l’ → /lo/.",
+          "example": "Une carafe d’eau, s’il vous plaît.",
+          "exampleEn": "A pitcher of tap water, please (free in French cafés!).",
+          "exampleZh": "请给我一壶饮用水（法国餐厅免费提供！）。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Serveur",
+          "fr": "Vous désirez ?",
+          "ipa": "/vu de.zi.ʁe/",
+          "en": "What would you like?",
+          "zh": "请问您要点什么？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Je voudrais un café, des croissants et une carafe d’eau, s’il vous plaît.",
+          "ipa": "/ʒə vu.dʁɛ œ̃ ka.fe | de kʁwa.sɑ̃ e yn ka.ʁaf do | sil vu plɛ/",
+          "en": "I would like a coffee, some croissants, and a pitcher of water, please.",
+          "zh": "我想要一杯咖啡、几个牛角包和一壶水，谢谢。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How is the French word for \"the water\" (\"l’eau\") pronounced?",
+          "options": [
+            "/lɛ.a.u/",
+            "/lo/",
+            "/ly/",
+            "/lwa/"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "The trigraph \"eau\" is ALWAYS pronounced /o/, so \"l’eau\" is simply /lo/!",
+          "explanationZh": "字母组合 eau 永远发一个纯元音 /o/，加上省音冠词 l’ 读作 /lo/！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "When talking about what you love in general, include the definite article: \"J’aime _____ cinéma français.\"",
+          "sentenceParts": [
+            "J’aime ",
+            " cinéma français."
+          ],
+          "options": [
+            "le",
+            "un",
+            "une",
+            "suis"
+          ],
+          "correctAnswer": "le",
+          "explanationEn": "After \"J’aime\", always use the definite article: \"J’aime le cinéma français\".",
+          "explanationZh": "表达喜好（J’aime）后必须使用定冠词 le/la/les。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "J’adore la musique et le cinéma français.",
+          "targetIpa": "/ʒa.dɔʁ la my.zik e lə si.ne.ma fʁɑ̃.sɛ/",
+          "targetEn": "I love music and French cinema.",
+          "tipEn": "Keep the /y/ rounded in musique (/my.zik/) and stress the final syllable of each phrase.",
+          "tipZh": "注意 musique 中字母 u 发 /y/，s 在两个元音之间发浊音 /z/。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "level": 3,
+      "levelTitle": "LEVEL 3 — EVERYDAY FRENCH",
+      "title": "Lesson 16: Ordering Food at a Bistro",
+      "subtitle": "Use \"Je voudrais...\" to order meals, drinks, and the bill like a Parisian",
+      "xpReward": 75,
+      "objectives": [
+        "Use the polite conditional \"Je voudrais...\" (/ʒə vu.dʁɛ/, I would like...)",
+        "Order a 3-course French bistro meal (Entrée, Plat, Dessert)",
+        "Ask for the bill politely: \"L’addition, s’il vous plaît\""
+      ],
+      "culturalHookEn": "False Friend Alert! In the US, \"entrée\" means the main dish. In France, \"une entrée\" (lit. entrance) is the STARTER/appetizer! The main course is called \"le plat principal\" (or \"le plat du jour\" = dish of the day).",
+      "culturalHookZh": "跨文化避坑指南：在美式英语里 entrée 指主菜，但在法语中，une entrée（字面意为“入场”）指的是【前菜/头盘】！真正的主菜叫做 le plat principal（今日特色主菜则是 le plat du jour）。",
+      "grammarNote": {
+        "title": "Polite Requests with \"Je voudrais\" (礼貌点单万金油)",
+        "termExplainZh": "术语解析：Conditional Mood（条件式）用于委婉礼貌地提出请求，相当于英语的 \"I would like\"。",
+        "contentEn": "Never say \"Je veux...\" (I want — sounds too blunt to a waiter!). Always use \"Je voudrais...\" (/ʒə vu.dʁɛ/, I would like) or \"Pour moi, un café\" (For me, a coffee).",
+        "contentZh": "点餐时千万不要直白地说 Je veux（我要……，听起来像命令），一定要用温柔礼貌的条件式 \"Je voudrais...\" (/ʒə vu.dʁɛ/，我想要……)！"
+      },
+      "vocab": [
+        {
+          "id": "v16-1",
+          "topic": "Food & Café",
+          "fr": "Je voudrais...",
+          "ipa": "/ʒə vu.dʁɛ/",
+          "en": "I would like...",
+          "zh": "我想要……（礼貌点单）",
+          "memory": "ou = /u/, ai = /ɛ/, final -s silent: /ʒə vu.dʁɛ/.",
+          "example": "Je voudrais le menu, s’il vous plaît.",
+          "exampleEn": "I would like the menu, please.",
+          "exampleZh": "请给我看一下菜单。"
+        },
+        {
+          "id": "v16-2",
+          "topic": "Food & Café",
+          "fr": "Le plat du jour",
+          "ipa": "/lə pla dy ʒuʁ/",
+          "en": "The dish of the day",
+          "zh": "今日主菜 / 今日特餐",
+          "memory": "Plat (/pla/, final -t silent, related to plate) + du jour (of the day).",
+          "example": "Quel est le plat du jour ?",
+          "exampleEn": "What is the dish of the day?",
+          "exampleZh": "请问今日特色主菜是什么？"
+        },
+        {
+          "id": "v16-3",
+          "topic": "Food & Café",
+          "fr": "L’addition (la)",
+          "ipa": "/la.di.sjɔ̃/",
+          "en": "The bill / check",
+          "zh": "账单（买单）",
+          "memory": "Literally \"the addition\" (adding up the prices)! -tion = /sjɔ̃/.",
+          "example": "L’addition, s’il vous plaît !",
+          "exampleEn": "The check, please!",
+          "exampleZh": "请买单！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Serveur",
+          "fr": "Bonjour ! Vous avez choisi ?",
+          "ipa": "/bɔ̃.ʒuʁ | vu.za.ve ʃwa.zi/",
+          "en": "Hello! Have you chosen?",
+          "zh": "您好！您点好菜了吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Oui, je voudrais le plat du jour et une carafe d’eau, s’il vous plaît.",
+          "ipa": "/wi | ʒə vu.dʁɛ lə pla dy ʒuʁ e yn ka.ʁaf do | sil vu plɛ/",
+          "en": "Yes, I would like the dish of the day and a pitcher of water, please.",
+          "zh": "是的，我想要今日特餐和一壶水，谢谢。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What is the most polite phrase for ordering food or drinks in France?",
+          "options": [
+            "Je voudrais... (/ʒə vu.dʁɛ/)",
+            "Au revoir",
+            "Je ne sais pas",
+            "Comment allez-vous"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"Je voudrais...\" (/ʒə vu.dʁɛ/) means \"I would like...\" and is the gold standard for polite ordering.",
+          "explanationZh": "Je voudrais... (/ʒə vu.dʁɛ/) 是最礼貌地道的点单用语。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Ask the waiter for the check/bill: \"_____, s’il vous plaît !\"",
+          "sentenceParts": [
+            "",
+            ", s’il vous plaît !"
+          ],
+          "options": [
+            "L’addition",
+            "La forêt",
+            "L’école",
+            "Le train"
+          ],
+          "correctAnswer": "L’addition",
+          "explanationEn": "\"L’addition, s’il vous plaît\" (/la.di.sjɔ̃ sil vu plɛ/) means \"The bill, please\".",
+          "explanationZh": "L’addition, s’il vous plaît 是餐厅买单必背句。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Je voudrais le plat du jour, s’il vous plaît.",
+          "targetIpa": "/ʒə vu.dʁɛ lə pla dy ʒuʁ | sil vu plɛ/",
+          "targetEn": "I would like the dish of the day, please.",
+          "tipEn": "Keep the final -t in \"plat\" (/pla/) silent and round your lips tightly for \"du\" (/dy/).",
+          "tipZh": "注意 plat 词尾 t 不发音 (/pla/)，du 发撮口音 /dy/。"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "level": 3,
+      "levelTitle": "LEVEL 3 — EVERYDAY FRENCH",
+      "title": "Lesson 17: Shopping & Prices (Combien ça coûte ?)",
+      "subtitle": "Ask for prices, sizes, and pay by card in French boutiques and markets",
+      "xpReward": 75,
+      "objectives": [
+        "Ask how much something costs: \"Combien ça coûte ?\" (/kɔ̃.bjɛ̃ sa kut/)",
+        "Look around a shop politely: \"Je regarde seulement\" (I’m just looking)",
+        "Pay by bank card: \"Par carte bancaire\""
+      ],
+      "culturalHookEn": "In French shops, after you say \"Bonjour !\", the clerk may ask \"Je peux vous aider ?\" (Can I help you?). If you just want to browse peacefully, smile and say \"Merci, je regarde seulement\" (Thanks, I’m just looking)!",
+      "culturalHookZh": "在法国逛街进店先说 Bonjour！当导购问需不需要帮忙时，如果你想自己随便逛逛，只需微笑着说一句 \"Merci, je regarde seulement\"（谢谢，我先随便看看），既礼貌又自在。",
+      "grammarNote": {
+        "title": "Asking About Price & Quantity with \"Combien\" (用 Combien 询问价格与数量)",
+        "termExplainZh": "术语解析：Interrogative Adverb（疑问副词 Combien = 多少）。",
+        "contentEn": "\"Combien ça coûte ?\" (/kɔ̃.bjɛ̃ sa kut/, How much does it cost?) or simply \"C’est combien ?\" (/sɛ kɔ̃.bjɛ̃/, How much is it?).",
+        "contentZh": "询问价格最常用的两句话：Combien ça coûte ? 或口语更简短的 C’est combien ? (/sɛ kɔ̃.bjɛ̃/)。"
+      },
+      "vocab": [
+        {
+          "id": "v17-1",
+          "topic": "Shopping",
+          "fr": "Combien ça coûte ?",
+          "ipa": "/kɔ̃.bjɛ̃ sa kut/",
+          "en": "How much does it cost?",
+          "zh": "这个多少钱？",
+          "memory": "Combien (/kɔ̃.bjɛ̃/ = how much) + ça coûte (/sa kut/ = it costs, oû=/u/).",
+          "example": "Excusez-moi, combien ça coûte ?",
+          "exampleEn": "Excuse me, how much does this cost?",
+          "exampleZh": "打扰一下，请问这个多少钱？"
+        },
+        {
+          "id": "v17-2",
+          "topic": "Shopping",
+          "fr": "Je regarde seulement",
+          "ipa": "/ʒə ʁə.ɡaʁd sœl.mɑ̃/",
+          "en": "I am just looking",
+          "zh": "我只是随便看看",
+          "memory": "Regarder = to look at; seulement = only.",
+          "example": "Merci, je regarde seulement.",
+          "exampleEn": "Thank you, I’m just looking.",
+          "exampleZh": "谢谢，我只是看看。"
+        },
+        {
+          "id": "v17-3",
+          "topic": "Shopping",
+          "fr": "Par carte",
+          "ipa": "/paʁ kaʁt/",
+          "en": "By card (credit/debit)",
+          "zh": "刷卡支付",
+          "memory": "Carte = card (pronounced /kaʁt/).",
+          "example": "Je paie par carte, s’il vous plaît.",
+          "exampleEn": "I’ll pay by card, please.",
+          "exampleZh": "请让我刷卡付款。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vendeuse",
+          "fr": "Bonjour ! Je peux vous aider ?",
+          "ipa": "/bɔ̃.ʒuʁ | ʒə pø vu.ze.de/",
+          "en": "Hello! Can I help you?",
+          "zh": "您好！需要帮您介绍吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonjour ! Combien ça coûte, s’il vous plaît ?",
+          "ipa": "/bɔ̃.ʒuʁ | kɔ̃.bjɛ̃ sa kut sil vu plɛ/",
+          "en": "Hello! How much does this cost, please?",
+          "zh": "您好！请问这个多少钱？"
+        },
+        {
+          "speaker": "Vendeuse",
+          "fr": "C’est quinze euros.",
+          "ipa": "/sɛ kɛ̃z ø.ʁo/",
+          "en": "It is fifteen euros.",
+          "zh": "十五欧元。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How do you ask \"How much does it cost?\" in French?",
+          "options": [
+            "Combien ça coûte ? (/kɔ̃.bjɛ̃ sa kut/)",
+            "Où est la gare ?",
+            "Je m’appelle Alex",
+            "Bonne journée"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"Combien ça coûte ?\" (/kɔ̃.bjɛ̃ sa kut/) means \"How much does it cost?\"",
+          "explanationZh": "Combien ça coûte ? 意为“这个多少钱？”"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Tell the shop assistant you will pay by card: \"Je paie par _____, s’il vous plaît.\"",
+          "sentenceParts": [
+            "Je paie par ",
+            ", s’il vous plaît."
+          ],
+          "options": [
+            "carte",
+            "lune",
+            "rue",
+            "forêt"
+          ],
+          "correctAnswer": "carte",
+          "explanationEn": "\"Par carte\" (/paʁ kaʁt/) means \"by card\".",
+          "explanationZh": "Par carte 表示“刷卡支付”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Excusez-moi, combien ça coûte ?",
+          "targetIpa": "/ɛk.sky.ze mwa | kɔ̃.bjɛ̃ sa kut/",
+          "targetEn": "Excuse me, how much does it cost?",
+          "tipEn": "Practice the nasal /ɔ̃/ and /jɛ̃/ in \"combien\" (/kɔ̃.bjɛ̃/) and pure /u/ in \"coûte\" (/kut/).",
+          "tipZh": "注意 combien 的双鼻音组合 /kɔ̃.bjɛ̃/。"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "level": 3,
+      "levelTitle": "LEVEL 3 — EVERYDAY FRENCH",
+      "title": "Lesson 18: Talking About Family (Ma Famille)",
+      "subtitle": "Introduce your parents, siblings, and friends using possessive adjectives (mon, ma, mes)",
+      "xpReward": 75,
+      "objectives": [
+        "Master Possessive Adjectives for \"My\": mon (masc.), ma (fem.), mes (plural)",
+        "Learn why \"mon\" is ALSO used before feminine nouns starting with a vowel (mon amie)",
+        "Talk warmly about your family and close friends"
+      ],
+      "culturalHookEn": "Listen closely to \"ma famille\" (/ma fa.mij/): the \"ill\" after a vowel makes a smooth \"y\" glide (/j/), NOT an \"l\" sound! And here is a clever French ear-pleasing rule: to say \"my female friend\", French says \"mon amie\" (/mɔ̃.na.mi/) instead of \"ma amie\" so two \"a\" vowels don’t crash!",
+      "culturalHookZh": "超级实用的发音与语法细节：1) famille（家庭）中的 ill 发半元音 /j/，读作 /fa.mij/（千万别读出 l 音）；2) 为了避免两个元音 a 打架，阴性名词如果以元音开头（如 amie 女性朋友，université 大学），前面的“我的”不用 ma，而要借用阳性的 mon → mon amie (/mɔ̃.na.mi/)、mon université！",
+      "grammarNote": {
+        "title": "Possessive Adjectives: Mon, Ma, Mes (物主形容词“我的”)",
+        "termExplainZh": "术语解析：Possessive Adjective（主有形容词/物主形容词）根据【所修饰物品】的阴阳性和单复数变化，而不是根据拥有者的性别变化！",
+        "contentEn": "Mon père (my father - masc.), Ma mère (my mother - fem.), Mes parents (my parents - plural). Special Euphony Rule: Before ANY vowel/silent h, use MON even if the noun is feminine (mon amie, mon école)!",
+        "contentZh": "重点：法语里用 mon 还是 ma，取决于后面的名词是阳性还是阴性（爸爸永远是 mon père，妈妈永远是 ma mère，复数永远是 mes）！"
+      },
+      "vocab": [
+        {
+          "id": "v18-1",
+          "topic": "Family",
+          "fr": "Ma famille",
+          "ipa": "/ma fa.mij/",
+          "en": "My family",
+          "zh": "我的家庭 / 家人",
+          "memory": "\"ill\" = /j/ glide (/fa.mij/), feminine noun.",
+          "example": "J’aime beaucoup ma famille.",
+          "exampleEn": "I love my family very much.",
+          "exampleZh": "我非常爱我的家人。"
+        },
+        {
+          "id": "v18-2",
+          "topic": "Family",
+          "fr": "Mon père / Ma mère",
+          "ipa": "/mɔ̃ pɛʁ / ma mɛʁ/",
+          "en": "My father / My mother",
+          "zh": "我的父亲 / 我的母亲",
+          "memory": "Rhyme pair with grave accent è (/ɛ/): père (/pɛʁ/) & mère (/mɛʁ/).",
+          "example": "Voici mon père et ma mère.",
+          "exampleEn": "Here are my father and my mother.",
+          "exampleZh": "这是我爸爸和我妈妈。"
+        },
+        {
+          "id": "v18-3",
+          "topic": "Family",
+          "fr": "Mon frère / Ma sœur",
+          "ipa": "/mɔ̃ fʁɛʁ / ma sœʁ/",
+          "en": "My brother / My sister",
+          "zh": "我的兄弟 / 我的姐妹",
+          "memory": "Frère (like fraternity); Sœur (/sœʁ/, œu = /œ/).",
+          "example": "J’ai un frère et une sœur.",
+          "exampleEn": "I have a brother and a sister.",
+          "exampleZh": "我有一个兄弟和一个姐妹。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Emma",
+          "fr": "Tu as des frères et sœurs ?",
+          "ipa": "/ty a de fʁɛʁ e sœʁ/",
+          "en": "Do you have brothers and sisters?",
+          "zh": "你有兄弟姐妹吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "J’ai une sœur. Elle est étudiante comme moi !",
+          "ipa": "/ʒe yn sœʁ | ɛl ɛ.te.ty.djɑ̃t kɔm mwa/",
+          "en": "I have a sister. She is a student like me!",
+          "zh": "我有一个姐姐/妹妹。她和我一样是大学生！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How is \"ma famille\" (my family) pronounced in French?",
+          "options": [
+            "/ma fa.mil/",
+            "/ma fa.mij/ (\"ill\" makes a /j/ glide)",
+            "/mɔ̃ fa.mi/",
+            "/ma fa.mə/"
+          ],
+          "correctIndex": 1,
+          "explanationEn": "After a vowel, \"-ille\" is pronounced /ij/ (except in ville, mille, tranquille). So famille is /fa.mij/!",
+          "explanationZh": "famille 中的 -ille 发 /ij/，因此读作 /ma fa.mij/。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Because \"école\" (school, fem.) starts with a vowel, which word for \"my\" must we use? \"_____ école\"",
+          "sentenceParts": [
+            "",
+            " école est grande."
+          ],
+          "options": [
+            "Mon",
+            "Ma",
+            "Mes",
+            "Le"
+          ],
+          "correctAnswer": "Mon",
+          "explanationEn": "Before any vowel or silent h, French replaces \"ma\" with \"mon\" for smooth pronunciation: \"Mon école\" (/mɔ̃.ne.kɔl/).",
+          "explanationZh": "阴性名词若以元音开头，前面必须用 mon 以实现顺畅联诵：Mon école (/mɔ̃.ne.kɔl/)。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Voici mon père, ma mère et ma sœur.",
+          "targetIpa": "/vwa.si mɔ̃ pɛʁ | ma mɛʁ e ma sœʁ/",
+          "targetEn": "Here are my father, my mother, and my sister.",
+          "tipEn": "Open your jaw for /ɛ/ in père and mère, and round your lips for /œ/ in sœur (/sœʁ/).",
+          "tipZh": "注意 père/mère 的 /ɛ/ 与 sœur 的圆唇 /œ/。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "level": 3,
+      "levelTitle": "LEVEL 3 — EVERYDAY FRENCH",
+      "title": "Lesson 19: Asking Questions (Où, Quand, Pourquoi, Qu’est-ce que)",
+      "subtitle": "Unlock the 5 W’s of French conversation and \"Qu’est-ce que c’est ?\"",
+      "xpReward": 75,
+      "objectives": [
+        "Master question words: Où (Where), Quand (When), Pourquoi (Why), Comment (How), Qui (Who)",
+        "Use the magic question starter \"Est-ce que...\" (/ɛs kə/) and \"Qu’est-ce que...\" (/kɛs kə/)",
+        "Answer \"Pourquoi ?\" with \"Parce que...\" (/paʁs kə/, Because...)"
+      ],
+      "culturalHookEn": "Look at \"Qu’est-ce que c’est ?\" — it looks like 5 words on paper, but French speakers pronounce the whole thing as a snappy 3-syllable rhythm: /kɛs.kə.sɛ/ (\"What is it?\")!",
+      "culturalHookZh": "法语最著名的日常提问句 \"Qu’est-ce que c’est ?\"（这是什么？），虽然字面上长长的，但法国人读起来极其轻快，只有三个音节：/kɛs.kə.sɛ/！把这串音当成一首歌的节奏记住，你的口语会瞬间无比流利！",
+      "grammarNote": {
+        "title": "The Question Words Toolkit (核心疑问词与句型)",
+        "termExplainZh": "术语解析：Interrogative Pronouns & Adverbs（疑问代词与疑问副词）。",
+        "contentEn": "Où (/u/, Where — notice the grave accent on ù!), Quand (/kɑ̃/, When), Pourquoi (/puʁ.kwa/, Why — answered with Parce que /paʁs kə/ = Because), Qui (/ki/, Who), Qu’est-ce que (/kɛs kə/, What).",
+        "contentZh": "五大疑问词：Où (/u/ 哪里，注意带重音符号，区别于 ou 或者)、Quand (/kɑ̃/ 什么时候)、Pourquoi (/puʁ.kwa/ 为什么，用 Parce que 因为 来回答)、Qui (/ki/ 谁)、Qu’est-ce que (/kɛs kə/ 什么)。"
+      },
+      "vocab": [
+        {
+          "id": "v19-1",
+          "topic": "Questions",
+          "fr": "Qu’est-ce que c’est ?",
+          "ipa": "/kɛs kə sɛ/",
+          "en": "What is this / What is it?",
+          "zh": "这是什么？",
+          "memory": "Pronounced simply as 3 syllables: /kɛs.kə.sɛ/!",
+          "example": "Excusez-moi, qu’est-ce que c’est ?",
+          "exampleEn": "Excuse me, what is this?",
+          "exampleZh": "打扰一下，请问这是什么？"
+        },
+        {
+          "id": "v19-2",
+          "topic": "Questions",
+          "fr": "Où est... ?",
+          "ipa": "/u ɛ/",
+          "en": "Where is...?",
+          "zh": "……在哪里？",
+          "memory": "Où (/u/ = where) + est (/ɛ/ = is).",
+          "example": "Où est la station de métro ?",
+          "exampleEn": "Where is the metro station?",
+          "exampleZh": "地铁站在哪里？"
+        },
+        {
+          "id": "v19-3",
+          "topic": "Questions",
+          "fr": "Pourquoi ? — Parce que...",
+          "ipa": "/puʁ.kwa / paʁs kə/",
+          "en": "Why? — Because...",
+          "zh": "为什么？ — 因为……",
+          "memory": "Pour (/puʁ/ = for) + quoi (/kwa/ = what) → For what = Why!",
+          "example": "Pourquoi tu apprends le français ? Parce que j’aime la culture !",
+          "exampleEn": "Why are you learning French? Because I love the culture!",
+          "exampleZh": "你为什么学法语？因为我热爱法国文化！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Léa",
+          "fr": "Pourquoi est-ce que tu apprends le français ?",
+          "ipa": "/puʁ.kwa ɛs kə ty a.pʁɑ̃ lə fʁɑ̃.sɛ/",
+          "en": "Why are you learning French?",
+          "zh": "你为什么学习法语呢？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Parce que j’adore le cinéma français et je veux voyager à Paris !",
+          "ipa": "/paʁs kə ʒa.dɔʁ lə si.ne.ma fʁɑ̃.sɛ e ʒə vø vwa.ja.ʒe a pa.ʁi/",
+          "en": "Because I love French cinema and I want to travel to Paris!",
+          "zh": "因为我热爱法国电影，而且我想去巴黎旅行！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How do you answer a \"Pourquoi ?\" (Why?) question in French?",
+          "options": [
+            "Parce que... (/paʁs kə/ = Because...)",
+            "Où est... (Where is...)",
+            "Combien (How much)",
+            "À bientôt (See you soon)"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"Pourquoi ?\" (Why?) is answered with \"Parce que...\" (/paʁs kə/, Because...).",
+          "explanationZh": "Pourquoi ?（为什么）对应使用 Parce que...（因为……）回答。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Ask \"Where is the hotel?\": \"_____ est l’hôtel ?\"",
+          "sentenceParts": [
+            "",
+            " est l’hôtel ?"
+          ],
+          "options": [
+            "Où",
+            "Qui",
+            "Merci",
+            "Oui"
+          ],
+          "correctAnswer": "Où",
+          "explanationEn": "\"Où\" (/u/, with a grave accent on ù) means \"Where\".",
+          "explanationZh": "带开音符的 Où (/u/) 表示“在哪里”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Excusez-moi, qu’est-ce que c’est ?",
+          "targetIpa": "/ɛk.sky.ze mwa | kɛs kə sɛ/",
+          "targetEn": "Excuse me, what is this?",
+          "tipEn": "Say \"qu’est-ce que c’est\" smoothly in 3 beats: /kɛs - kə - sɛ/!",
+          "tipZh": "把 qu’est-ce que c’est 连读成轻快的三拍：/kɛs.kə.sɛ/！"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "level": 3,
+      "levelTitle": "LEVEL 3 — EVERYDAY FRENCH",
+      "title": "Lesson 20: Basic Present Tense (-ER Verbs in Action)",
+      "subtitle": "Speak about your daily actions: parler, habiter, aimer, étudier, travailler",
+      "xpReward": 80,
+      "objectives": [
+        "Conjugate any regular -ER verb in the present tense",
+        "Apply the \"4 Silent Endings\" trick (parle, parles, parle, parlent all sound like /paʁl/)",
+        "Make negative sentences with \"ne ... pas\""
+      ],
+      "culturalHookEn": "Once you know how to conjugate \"parler\" (to speak), you automatically know how to conjugate over 4,000 French verbs — including aimer (to like/love), habiter (to live), étudier (to study), travailler (to work), regarder (to watch), and écouter (to listen)!",
+      "culturalHookZh": "学会 parler（说话）一个词的变位，你就自动解锁了超过4000个法语第一组规则动词（包括 aimer 喜欢、habiter 居住、étudier 学习、travailler 工作、regarder 观看、écouter 倾听）！",
+      "grammarNote": {
+        "title": "The -ER Verb Formula (第一组规则动词变位公式)",
+        "termExplainZh": "术语解析：Present Indicative（直陈式现在时）表示当前的习惯动作或状态。",
+        "contentEn": "Drop \"-er\" to get the stem (parl-), then add: Je -e, Tu -es, Il/Elle/On -e, Nous -ons (/ɔ̃/), Vous -ez (/e/), Ils/Elles -ent (SILENT!). Remember: -e, -es, -e, and -ent are 100% silent!",
+        "contentZh": "去掉词尾 -er 后加上对应词尾：Je -e, Tu -es, Il/Elle/On -e, Ils/Elles -ent（这四个词尾统统不发音！）；Nous -ons (/ɔ̃/), Vous -ez (/e/)。"
+      },
+      "vocab": [
+        {
+          "id": "v20-1",
+          "topic": "Verbs",
+          "fr": "Parler / J’aime parler",
+          "ipa": "/paʁ.le / ʒɛm paʁ.le/",
+          "en": "To speak / I like speaking",
+          "zh": "说话 / 我喜欢说",
+          "memory": "When two verbs follow each other, the first is conjugated (J’aime) and the second stays in the infinitive (parler /paʁ.le/)!",
+          "example": "Je parle anglais et un peu français.",
+          "exampleEn": "I speak English and a little French.",
+          "exampleZh": "我说英语和一点点法语。"
+        },
+        {
+          "id": "v20-2",
+          "topic": "Verbs",
+          "fr": "Habiter / J’habite à...",
+          "ipa": "/a.bi.te / ʒa.bit a/",
+          "en": "To live (in a city)",
+          "zh": "居住 / 我住在……",
+          "memory": "Silent H → Je + habite becomes J’habite (/ʒa.bit/)! Use \"à\" before any city name.",
+          "example": "J’habite à Shanghai.",
+          "exampleEn": "I live in Shanghai.",
+          "exampleZh": "我住在上海。"
+        },
+        {
+          "id": "v20-3",
+          "topic": "Verbs",
+          "fr": "Étudier / Travailler",
+          "ipa": "/e.ty.dje / tʁa.va.je/",
+          "en": "To study / To work",
+          "zh": "学习 / 工作",
+          "memory": "J’étudie (/ʒe.ty.di/), Je travaille (/ʒə tʁa.vaj/, \"ill\"=/j/).",
+          "example": "J’étudie à l’université et je travaille beaucoup.",
+          "exampleEn": "I study at the university and I work a lot.",
+          "exampleZh": "我在大学读书，而且学习很努力。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Antoine",
+          "fr": "Où est-ce que tu habites ?",
+          "ipa": "/u ɛs kə ty a.bit/",
+          "en": "Where do you live?",
+          "zh": "你住在哪里？"
+        },
+        {
+          "speaker": "You",
+          "fr": "J’habite à Pékin. J’étudie à l’université et j’apprends le français !",
+          "ipa": "/ʒa.bit a pe.kɛ̃ | ʒe.ty.di a ly.ni.vɛʁ.si.te e ʒa.pʁɑ̃ lə fʁɑ̃.sɛ/",
+          "en": "I live in Beijing. I study at the university and I am learning French!",
+          "zh": "我住在北京。我在大学读书，正在学习法语！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "Which 4 forms of \"parler\" sound 100% identical (/paʁl/) when spoken aloud?",
+          "options": [
+            "Je parle, Tu parles, Il/Elle parle, Ils/Elles parlent",
+            "Nous parlons, Vous parlez",
+            "Parler, Parlons, Parlez",
+            "None of them sound the same"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Because -e, -es, and the verb ending -ent are all silent, Je parle, Tu parles, Il parle, and Ils parlent are all pronounced /paʁl/!",
+          "explanationZh": "因为词尾 -e, -es, -ent 均不发音，这四个人称的变位读音全都是 /paʁl/！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Complete: \"Nous _____ français.\" (We speak French.)",
+          "sentenceParts": [
+            "Nous ",
+            " français."
+          ],
+          "options": [
+            "parlons",
+            "parle",
+            "parlez",
+            "parlent"
+          ],
+          "correctAnswer": "parlons",
+          "explanationEn": "With \"Nous\", regular verbs always end in \"-ons\" (/ɔ̃/): \"Nous parlons\" (/nu paʁ.lɔ̃/).",
+          "explanationZh": "Nous 对应的动词词尾永远是 -ons (/ɔ̃/)。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Je parle anglais et un peu français.",
+          "targetIpa": "/ʒə paʁl ɑ̃.ɡlɛ e œ̃ pø fʁɑ̃.sɛ/",
+          "targetEn": "I speak English and a little French.",
+          "tipEn": "\"Un peu\" (/œ̃ pø/) means \"a little\" — round your lips for /ø/!",
+          "tipZh": "注意 un peu (/œ̃ pø/，一点点) 的圆唇元音 /ø/。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "level": 4,
+      "levelTitle": "LEVEL 4 — PRACTICAL CONVERSATION",
+      "title": "Lesson 21: Introducing Yourself in Full Detail",
+      "subtitle": "Deliver a polished 5-sentence self-introduction in French",
+      "xpReward": 80,
+      "objectives": [
+        "Combine name, age, nationality, city, major, and hobbies into a cohesive introduction",
+        "Use connectors: et (and), mais (but), aussi (also), parce que (because)",
+        "Practice speaking your complete personal pitch aloud"
+      ],
+      "culturalHookEn": "Whether at a campus exchange event, an internship interview, or a language café, being able to deliver a smooth 30-second self-introduction (\"Se présenter\") builds instant rapport.",
+      "culturalHookZh": "无论是在国际交流周、法语角还是留学面试中，一段流畅自然的30秒完整自我介绍（Se présenter）都能让你瞬间赢得全场好感！",
+      "grammarNote": {
+        "title": "Connectors for Smooth Fluency (让口语丝滑衔接的连词)",
+        "termExplainZh": "术语解析：Conjunctions & Connectors（连词与逻辑连接词）。",
+        "contentEn": "et (/e/, and), mais (/mɛ/, but), aussi (/o.si/, also), un peu (/œ̃ pø/, a little), beaucoup (/bo.ku/, a lot).",
+        "contentZh": "善用连接词让句子不再碎片化：et (/e/ 和)、mais (/mɛ/ 但是)、aussi (/o.si/ 也)、un peu (/œ̃ pø/ 一点点)。"
+      },
+      "vocab": [
+        {
+          "id": "v21-1",
+          "topic": "Conversation",
+          "fr": "Enchanté(e) de faire votre connaissance",
+          "ipa": "/ɑ̃.ʃɑ̃.te də fɛʁ vɔ.tʁə kɔ.nɛ.sɑ̃s/",
+          "en": "Delighted to make your acquaintance",
+          "zh": "非常高兴认识您（完整礼貌表达）",
+          "memory": "Connaissance = knowledge/acquaintance.",
+          "example": "Bonjour, je suis ravi de faire votre connaissance.",
+          "exampleEn": "Hello, I am delighted to meet you.",
+          "exampleZh": "您好，非常高兴认识您。"
+        },
+        {
+          "id": "v21-2",
+          "topic": "Conversation",
+          "fr": "Pendant mon temps libre",
+          "ipa": "/pɑ̃.dɑ̃ mɔ̃ tɑ̃ libʁ/",
+          "en": "During my free time",
+          "zh": "在我的空闲时间里",
+          "memory": "Pendant (/pɑ̃.dɑ̃/ = during) + temps libre (free time).",
+          "example": "Pendant mon temps libre, j’écoute de la musique.",
+          "exampleEn": "In my free time, I listen to music.",
+          "exampleZh": "空闲时间里，我听音乐。"
+        },
+        {
+          "id": "v21-3",
+          "topic": "Conversation",
+          "fr": "Un peu / Aussi",
+          "ipa": "/œ̃ pø / o.si/",
+          "en": "A little / Also",
+          "zh": "一点点 / 也",
+          "memory": "au = /o/ in aussi (/o.si/).",
+          "example": "Je parle chinois, anglais et un peu français aussi.",
+          "exampleEn": "I speak Chinese, English, and a little French too.",
+          "exampleZh": "我说中文、英文，也会说一点法语。"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "You",
+          "fr": "Bonjour ! Je m’appelle Lin, j’ai vingt ans et je suis étudiant chinois.",
+          "ipa": "/bɔ̃.ʒuʁ | ʒə ma.pɛl lin | ʒe vɛ̃.tɑ̃ e ʒə sɥi.ze.ty.djɑ̃ ʃi.nwa/",
+          "en": "Hello! My name is Lin, I am 20 years old and I am a Chinese student.",
+          "zh": "大家好！我叫林，今年20岁，是一名中国大学生。"
+        },
+        {
+          "speaker": "You",
+          "fr": "Je parle anglais et j’apprends le français parce que j’aime la culture française !",
+          "ipa": "/ʒə paʁl ɑ̃.ɡlɛ e ʒa.pʁɑ̃ lə fʁɑ̃.sɛ paʁs kə ʒɛm la kyl.tyʁ fʁɑ̃.sɛz/",
+          "en": "I speak English and I am learning French because I love French culture!",
+          "zh": "我会说英语，并且正在学习法语，因为我热爱法国文化！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What does \"Pendant mon temps libre\" (/pɑ̃.dɑ̃ mɔ̃ tɑ̃ libʁ/) mean?",
+          "options": [
+            "During my free time",
+            "Where is the train station",
+            "The bill, please",
+            "See you tomorrow"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"Pendant mon temps libre\" means \"During my free time\".",
+          "explanationZh": "Pendant mon temps libre 意为“在我的业余/空闲时间里”。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Say \"I speak a little French\": \"Je parle _____ français.\"",
+          "sentenceParts": [
+            "Je parle ",
+            " français."
+          ],
+          "options": [
+            "un peu",
+            "combien",
+            "où",
+            "madame"
+          ],
+          "correctAnswer": "un peu",
+          "explanationEn": "\"Un peu\" (/œ̃ pø/) means \"a little\".",
+          "explanationZh": "Un peu (/œ̃ pø/) 意为“一点点”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Bonjour ! Je suis étudiant et j’apprends le français.",
+          "targetIpa": "/bɔ̃.ʒuʁ | ʒə sɥi.ze.ty.djɑ̃ e ʒa.pʁɑ̃ lə fʁɑ̃.sɛ/",
+          "targetEn": "Hello! I am a student and I am learning French.",
+          "tipEn": "Keep a steady, musical rhythm across both clauses and land gently on \"français\".",
+          "tipZh": "保持均匀流畅的节奏，重音温柔地落在句尾 français 上。"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "level": 4,
+      "levelTitle": "LEVEL 4 — PRACTICAL CONVERSATION",
+      "title": "Lesson 22: At a Parisian Café (Au Café)",
+      "subtitle": "Order un express, un café crème, and un croissant on a sunny Paris terrace",
+      "xpReward": 80,
+      "objectives": [
+        "Understand French coffee culture: why ordering \"un café\" gets you an espresso!",
+        "Choose between sur place (for here) and à emporter (to go)",
+        "Role-play a complete Parisian café visit"
+      ],
+      "culturalHookEn": "Insider Tip: If you order \"un café\" in Paris, the waiter will bring you a small, strong shot of espresso (\"un express\")! If you want coffee with steamed milk, ask for \"un café au lait\" or \"un café crème\" (often shortened to just \"un crème\")!",
+      "culturalHookZh": "巴黎咖啡馆内行贴士：在法国点单说 \"Un café\"，服务员端上来的永远是一小杯浓缩咖啡（Espresso / Un express）！如果你想喝加奶的拿铁风格咖啡，请点 \"Un café crème\"（或者直接说内行话 \"Un crème\"）或 \"Un café au lait\"！",
+      "grammarNote": {
+        "title": "Dining Options: Sur place vs. À emporter",
+        "termExplainZh": "术语解析：Prepositional Phrase（介词短语）用于说明用餐方式（堂食或外带）。",
+        "contentEn": "At bakeries and cafés, you’ll always hear: \"C’est pour consommer sur place ou à emporter ?\" — \"Sur place\" (/syʁ plas/) = For here / dine-in; \"À emporter\" (/a ɑ̃.pɔʁ.te/) = To go / takeaway!",
+        "contentZh": "走进法国面包店或咖啡馆必听高频问句：“堂食还是打包带走？”—— 堂食回答 \"Sur place\" (/syʁ plas/)，打包带走回答 \"À emporter\" (/a ɑ̃.pɔʁ.te/)！"
+      },
+      "vocab": [
+        {
+          "id": "v22-1",
+          "topic": "Food & Café",
+          "fr": "Un café crème",
+          "ipa": "/œ̃ ka.fe kʁɛm/",
+          "en": "An espresso with steamed milk / cream",
+          "zh": "奶咖 / 拿铁咖啡",
+          "memory": "Crème (/kʁɛm/) = cream/milk foam.",
+          "example": "Un café crème et un croissant, s’il vous plaît.",
+          "exampleEn": "A coffee with milk and a croissant, please.",
+          "exampleZh": "请给我一杯奶咖和一个牛角包。"
+        },
+        {
+          "id": "v22-2",
+          "topic": "Food & Café",
+          "fr": "Sur place / À emporter",
+          "ipa": "/syʁ plas / a ɑ̃.pɔʁ.te/",
+          "en": "For here (dine-in) / To go (takeaway)",
+          "zh": "堂食 / 打包带走",
+          "memory": "Sur place = on the spot; À emporter = to carry away (like portable/export).",
+          "example": "Sur place, s’il vous plaît.",
+          "exampleEn": "For here, please.",
+          "exampleZh": "在这里吃（堂食），谢谢。"
+        },
+        {
+          "id": "v22-3",
+          "topic": "Food & Café",
+          "fr": "En terrasse",
+          "ipa": "/ɑ̃ tɛ.ʁas/",
+          "en": "On the outdoor terrace",
+          "zh": "在露天座位区",
+          "memory": "Parisians love sitting \"en terrasse\" facing the street to people-watch!",
+          "example": "On s’installe en terrasse ?",
+          "exampleEn": "Shall we sit on the terrace?",
+          "exampleZh": "我们坐露天座位好吗？"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Serveur",
+          "fr": "Bonjour ! Vous prenez quelque chose ?",
+          "ipa": "/bɔ̃.ʒuʁ | vu pʁə.ne kɛl.kə ʃoz/",
+          "en": "Hello! Would you like to order something?",
+          "zh": "您好！想喝点什么吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Bonjour ! Je voudrais un café crème et un croissant, sur place s’il vous plaît.",
+          "ipa": "/bɔ̃.ʒuʁ | ʒə vu.dʁɛ œ̃ ka.fe kʁɛm e œ̃ kʁwa.sɑ̃ | syʁ plas sil vu plɛ/",
+          "en": "Hello! I would like a coffee with milk and a croissant, for here please.",
+          "zh": "您好！我想要一杯奶咖和一个牛角包，堂食，谢谢。"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "When a French baker asks \"Sur place ou à emporter ?\", what does \"À emporter\" mean?",
+          "options": [
+            "To go / Takeaway",
+            "With extra sugar",
+            "Without ice",
+            "On the outdoor roof"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"Sur place\" means for here (dine-in), and \"À emporter\" (/a ɑ̃.pɔʁ.te/) means to go / takeaway!",
+          "explanationZh": "Sur place 是堂食，À emporter 是打包外带。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "If you want coffee with steamed milk instead of a plain black espresso, order: \"Un café _____\"",
+          "sentenceParts": [
+            "Un café ",
+            ", s’il vous plaît."
+          ],
+          "options": [
+            "crème",
+            "train",
+            "rue",
+            "livre"
+          ],
+          "correctAnswer": "crème",
+          "explanationEn": "\"Un café crème\" (/œ̃ ka.fe kʁɛm/) is coffee with steamed milk.",
+          "explanationZh": "Un café crème 是加奶热咖啡。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Je voudrais un café crème et un croissant, sur place.",
+          "targetIpa": "/ʒə vu.dʁɛ œ̃ ka.fe kʁɛm e œ̃ kʁwa.sɑ̃ | syʁ plas/",
+          "targetEn": "I would like a coffee with milk and a croissant, for here.",
+          "tipEn": "Pronounce \"croissant\" with /kʁwa.sɑ̃/ (silent final -t!).",
+          "tipZh": "注意 croissant 读作 /kʁwa.sɑ̃/，词尾 t 绝不发音。"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "level": 4,
+      "levelTitle": "LEVEL 4 — PRACTICAL CONVERSATION",
+      "title": "Lesson 23: Asking for Directions (Demander son chemin)",
+      "subtitle": "Navigate streets, metro stations, and landmarks using \"Aller\" (to go)",
+      "xpReward": 80,
+      "objectives": [
+        "Use \"Je cherche...\" (/ʒə ʃɛʁʃ/, I am looking for...) and \"Pour aller à...\" (To go to...)",
+        "Understand directions: tout droit (straight ahead), à gauche (left), à droite (right)",
+        "Conjugate the essential irregular verb \"Aller\" (to go)"
+      ],
+      "culturalHookEn": "Walking through Paris (\"flâner\") is a joy! When asking a local for directions, start with \"Bonjour, excusez-moi...\" and listen for three key landmarks: \"tout droit\" (straight ahead), \"à gauche\" (to the left), and \"à droite\" (to the right).",
+      "culturalHookZh": "在巴黎漫步（Flâner）是一大享受！问路时记住三个核心方向词：tout droit (/tu dʁwa/ 一直往前走)、à gauche (/a ɡoʃ/ 向左转)、à droite (/a dʁwat/ 向右转)！",
+      "grammarNote": {
+        "title": "The Verb \"Aller\" (To Go) & Contractions (au / aux)",
+        "termExplainZh": "术语解析：Contraction（缩合冠词）指介词 à 与定冠词 le/les 强制合并：à + le → au (/o/)，à + les → aux (/o/)。",
+        "contentEn": "Aller (to go): Je vais (/ʒə vɛ/), Tu vas (/ty va/), Il/Elle/On va (/il va/), Nous allons (/nu.za.lɔ̃/), Vous allez (/vu.za.le/), Ils/Elles vont (/il vɔ̃/). Important: à + le NEVER stays \"à le\" — it fuses into \"au\" (/o/), e.g., \"Je vais au musée du Louvre\"!",
+        "contentZh": "语法铁律：介词 à（去/在）遇到阳性定冠词 le 时，必须合并缩合成 \"au\" (/o/)！例如去卢浮宫必须说 \"Je vais au Louvre\"，去咖啡馆说 \"On va au café\"；遇到阴性 la 则保持 \"à la gare\"（去火车站）。"
+      },
+      "vocab": [
+        {
+          "id": "v23-1",
+          "topic": "Travel",
+          "fr": "Tout droit",
+          "ipa": "/tu dʁwa/",
+          "en": "Straight ahead",
+          "zh": "一直往前走 / 直走",
+          "memory": "Both final -t letters are silent (/tu dʁwa/)! oi = /wa/.",
+          "example": "Allez tout droit.",
+          "exampleEn": "Go straight ahead.",
+          "exampleZh": "请一直往前走。"
+        },
+        {
+          "id": "v23-2",
+          "topic": "Travel",
+          "fr": "À gauche / À droite",
+          "ipa": "/a ɡoʃ / a dʁwat/",
+          "en": "To the left / To the right",
+          "zh": "在左边(向左) / 在右边(向右)",
+          "memory": "In gauche, au = /o/ and ch = /ʃ/ (/ɡoʃ/). In droite, final -te sounds like /t/ (/dʁwat/).",
+          "example": "Tournez à gauche, puis à droite.",
+          "exampleEn": "Turn left, then right.",
+          "exampleZh": "先左转，然后右转。"
+        },
+        {
+          "id": "v23-3",
+          "topic": "Travel",
+          "fr": "La gare / Le métro",
+          "ipa": "/la ɡaʁ / lə me.tʁo/",
+          "en": "The train station / The subway",
+          "zh": "火车站 / 地铁",
+          "memory": "Paris has famous train stations like Gare du Nord and Gare de Lyon.",
+          "example": "Excusez-moi, où est la gare ?",
+          "exampleEn": "Excuse me, where is the train station?",
+          "exampleZh": "打扰一下，请问火车站在哪？"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "You",
+          "fr": "Bonjour Monsieur ! Excusez-moi, pour aller au musée du Louvre, s’il vous plaît ?",
+          "ipa": "/bɔ̃.ʒuʁ mə.sjø | ɛk.sky.ze mwa | puʁ a.le o my.ze dy luvʁ | sil vu plɛ/",
+          "en": "Hello Sir! Excuse me, how do I get to the Louvre Museum, please?",
+          "zh": "先生您好！打扰一下，请问去卢浮宫怎么走？"
+        },
+        {
+          "speaker": "Parisien",
+          "fr": "C’est très simple : allez tout droit, puis tournez à gauche !",
+          "ipa": "/sɛ tʁɛ sɛ̃pl | a.le tu dʁwa | pɥi tuʁ.ne a ɡoʃ/",
+          "en": "It’s very simple: go straight ahead, then turn left!",
+          "zh": "非常简单：一直往前走，然后左转就到了！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "What do \"tout droit\", \"à gauche\", and \"à droite\" mean?",
+          "options": [
+            "Straight ahead, to the left, to the right",
+            "Morning, afternoon, evening",
+            "Coffee, tea, water",
+            "One, two, three"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Tout droit (/tu dʁwa/) = straight ahead; à gauche (/a ɡoʃ/) = left; à droite (/a dʁwat/) = right.",
+          "explanationZh": "tout droit = 直走，à gauche = 向左，à droite = 向右。"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Because \"à + le\" contracts into \"au\", complete: \"Je vais _____ café.\" (I am going to the café.)",
+          "sentenceParts": [
+            "Je vais ",
+            " café."
+          ],
+          "options": [
+            "au",
+            "à le",
+            "une",
+            "des"
+          ],
+          "correctAnswer": "au",
+          "explanationEn": "\"à + le\" ALWAYS contracts to \"au\" (/o/): \"Je vais au café\".",
+          "explanationZh": "à + le 必须缩合成 au (/o/)：Je vais au café。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Allez tout droit, puis tournez à gauche.",
+          "targetIpa": "/a.le tu dʁwa | pɥi tuʁ.ne a ɡoʃ/",
+          "targetEn": "Go straight ahead, then turn left.",
+          "tipEn": "Keep both final -t’s silent in \"tout droit\" (/tu dʁwa/) and pronounce \"gauche\" as /ɡoʃ/.",
+          "tipZh": "注意 tout droit 两个 t 都不发音 (/tu dʁwa/)，gauche 读 /ɡoʃ/。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "level": 4,
+      "levelTitle": "LEVEL 4 — PRACTICAL CONVERSATION",
+      "title": "Lesson 24: Talking About University Life (La Vie Universitaire)",
+      "subtitle": "Discuss courses, exams, the library, and campus life with classmates",
+      "xpReward": 85,
+      "objectives": [
+        "Talk about your university major and classes (les cours, la bibliothèque, le campus)",
+        "Express what you want to do (\"Je veux...\") and can do (\"Je peux...\")",
+        "Share study plans with French classmates"
+      ],
+      "culturalHookEn": "In France, university students often shorten words in daily campus conversation: \"l’université\" or \"la faculté\" is casually called \"la fac\" (/la fak/), the student dining hall is \"le resto U\" (/lə ʁɛs.to y/), and a lecture hall is \"un amphi\"!",
+      "culturalHookZh": "法国大学生校园俚语揭秘：法国同学平时很少一板一眼地说 l’université，而是亲切地简称为 \"la fac\" (/la fak/，源自 faculté 学院)；大学食堂叫做 \"le resto U\" (/lə ʁɛs.to y/)，阶梯大教室则叫 \"un amphi\"！",
+      "grammarNote": {
+        "title": "Modal Verbs: Vouloir (Want) & Pouvoir (Can)",
+        "termExplainZh": "术语解析：Modal Verbs（情态助动词）后直接跟动词原形（Infinitive），无需加介词！",
+        "contentEn": "Je veux (/ʒə vø/, I want) / Tu veux (/ty vø/) + infinitive; Je peux (/ʒə pø/, I can) / Tu peux (/ty pø/) + infinitive. Notice the rhyme: veux (/vø/) and peux (/pø/) both end in silent -x!",
+        "contentZh": "黄金押韵组合：Je veux (/ʒə vø/ 我想) 与 Je peux (/ʒə pø/ 我能/可以)，后面直接加任何动词原形！例如：Je peux parler français（我会说法语），Tu veux étudier avec moi ?（你想和我一起学习吗？）。"
+      },
+      "vocab": [
+        {
+          "id": "v24-1",
+          "topic": "University",
+          "fr": "La bibliothèque",
+          "ipa": "/la bi.bli.jɔ.tɛk/",
+          "en": "The library",
+          "zh": "图书馆",
+          "memory": "Related to \"bibliography\". Remember: \"La librairie\" in French is a BOOKSTORE, while \"la bibliothèque\" is the LIBRARY!",
+          "example": "Je révise à la bibliothèque.",
+          "exampleEn": "I am studying/reviewing at the library.",
+          "exampleZh": "我在图书馆复习。"
+        },
+        {
+          "id": "v24-2",
+          "topic": "University",
+          "fr": "Un cours / Un examen",
+          "ipa": "/œ̃ kuʁ / œ̃.nɛɡ.za.mɛ̃/",
+          "en": "A class/course / An exam",
+          "zh": "一门课 / 一场考试",
+          "memory": "In \"examen\", the final \"-en\" is pronounced /ɛ̃/ (/ɛɡ.za.mɛ̃/)!",
+          "example": "J’ai un cours de français ce matin.",
+          "exampleEn": "I have a French class this morning.",
+          "exampleZh": "我今天上午有一节法语课。"
+        },
+        {
+          "id": "v24-3",
+          "topic": "University",
+          "fr": "Je veux / Je peux",
+          "ipa": "/ʒə vø / ʒə pø/",
+          "en": "I want / I can",
+          "zh": "我想要 / 我可以",
+          "memory": "Both use eu = /ø/ with silent -x!",
+          "example": "Tu peux m’aider, s’il te plaît ?",
+          "exampleEn": "Can you help me, please?",
+          "exampleZh": "你能帮我一下吗？"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Manon",
+          "fr": "Salut ! Tu as cours cet après-midi ?",
+          "ipa": "/sa.ly | ty a kuʁ sɛ.ta.pʁɛ.mi.di/",
+          "en": "Hi! Do you have class this afternoon?",
+          "zh": "嗨！你今天下午有课吗？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Non, je vais à la bibliothèque pour étudier. Tu veux venir avec moi ?",
+          "ipa": "/nɔ̃ | ʒə vɛ a la bi.bli.jɔ.tɛk puʁ e.ty.dje | ty vø və.niʁ a.vɛk mwa/",
+          "en": "No, I’m going to the library to study. Do you want to come with me?",
+          "zh": "没有，我要去图书馆学习。你想和我一起去吗？"
+        },
+        {
+          "speaker": "Manon",
+          "fr": "Oui, bonne idée ! On y va !",
+          "ipa": "/wi | bɔ.ni.de | ɔ̃.ni va/",
+          "en": "Yes, good idea! Let’s go!",
+          "zh": "好呀，好主意！我们走吧！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "Watch out for the famous French \"False Friend\": What does \"la bibliothèque\" mean?",
+          "options": [
+            "The library (where you borrow books and study)",
+            "A nightclub",
+            "A bakery",
+            "A train ticket"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "\"La bibliothèque\" (/la bi.bli.jɔ.tɛk/) is the library! (Whereas \"la librairie\" is a bookshop where you buy books.)",
+          "explanationZh": "La bibliothèque 是图书馆（注意不要和表示“书店”的 la librairie 混淆）！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Ask a friend \"Do you want to study with me?\": \"Tu _____ étudier avec moi ?\"",
+          "sentenceParts": [
+            "Tu ",
+            " étudier avec moi ?"
+          ],
+          "options": [
+            "veux",
+            "suis",
+            "sommes",
+            "coûte"
+          ],
+          "correctAnswer": "veux",
+          "explanationEn": "\"Tu veux\" (/ty vø/) means \"You want / Do you want\".",
+          "explanationZh": "Tu veux (/ty vø/) 表示“你想……吗”。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Je vais à la bibliothèque. On y va !",
+          "targetIpa": "/ʒə vɛ a la bi.bli.jɔ.tɛk | ɔ̃.ni va/",
+          "targetEn": "I am going to the library. Let’s go!",
+          "tipEn": "\"On y va !\" (/ɔ̃.ni va/) is the #1 natural French phrase for \"Let’s go!\"",
+          "tipZh": "On y va ! (/ɔ̃.ni va/) 是法国人每天挂在嘴边的“我们走吧！”"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "level": 4,
+      "levelTitle": "LEVEL 4 — PRACTICAL CONVERSATION",
+      "title": "Lesson 25: Simple French Conversations & Future Plans",
+      "subtitle": "Put everything together into natural multi-turn conversations and talk about plans",
+      "xpReward": 100,
+      "objectives": [
+        "Hold a complete multi-turn conversation combining greetings, small talk, invitations, and farewells",
+        "Use the Near Future (\"Aller + Infinitive\" = going to do) to talk about plans effortlessly",
+        "Celebrate reaching CEFR A1 Foundation readiness!"
+      ],
+      "culturalHookEn": "You’ve reached Lesson 25! Here is a grammatical superpower: because you already know \"Aller\" (Je vais, Tu vas, On va...), you can immediately talk about the FUTURE in French! Just put any verb infinitive after Aller: \"Je vais visiter Paris\" (I am going to visit Paris)!",
+      "culturalHookZh": "恭喜你来到第25课！送你一个法语语法超能力——【最近将来时 (Futur Proche)】：只需要用你已经学会的 Aller（去：Je vais, Tu vas, On va）加上任何动词原形，就能直接表达“我将要做某事”！例如：Je vais parler français（我将要说法语）！",
+      "grammarNote": {
+        "title": "The Near Future: Aller + Infinitive (最近将来时：Aller + 动词原形)",
+        "termExplainZh": "术语解析：Futur Proche（最近将来时）由助动词 Aller 的现在时变位 + 动词原形构成，对应英语的 \"be going to do\"。",
+        "contentEn": "Formula: Subject + Aller (conjugated) + Infinitive Verb. Examples: Je vais manger (I am going to eat), Tu vas réussir (You are going to succeed), On va célébrer (We are going to celebrate)!",
+        "contentZh": "公式：主语 + Aller变位 (vais/vas/va/allons/allez/vont) + 动词原形。口语中使用频率极高，零记忆负担！"
+      },
+      "vocab": [
+        {
+          "id": "v25-1",
+          "topic": "Conversation",
+          "fr": "Je vais visiter...",
+          "ipa": "/ʒə vɛ vi.zi.te/",
+          "en": "I am going to visit...",
+          "zh": "我打算去参观/游览……",
+          "memory": "Je vais (I go/am going) + visiter (to visit).",
+          "example": "Ce week-end, je vais visiter le Louvre.",
+          "exampleEn": "This weekend, I am going to visit the Louvre.",
+          "exampleZh": "这个周末我打算去参观卢浮宫。"
+        },
+        {
+          "id": "v25-2",
+          "topic": "Conversation",
+          "fr": "Avec plaisir !",
+          "ipa": "/a.vɛk plɛ.ziʁ/",
+          "en": "With pleasure! / I’d love to!",
+          "zh": "非常乐意！ / 太好啦！",
+          "memory": "The warmest way to accept any invitation in France.",
+          "example": "— On dîne ensemble ce soir ? — Avec plaisir !",
+          "exampleEn": "— Shall we have dinner together tonight? — With pleasure!",
+          "exampleZh": "— 今晚我们一起吃晚饭好吗？ — 非常乐意！"
+        },
+        {
+          "id": "v25-3",
+          "topic": "Conversation",
+          "fr": "Félicitations !",
+          "ipa": "/fe.li.si.ta.sjɔ̃/",
+          "en": "Congratulations!",
+          "zh": "恭喜你！ / 祝贺！",
+          "memory": "5 even syllables ending in nasal /sjɔ̃/!",
+          "example": "Félicitations pour ton progrès en français !",
+          "exampleEn": "Congratulations on your progress in French!",
+          "exampleZh": "祝贺你在法语上取得的进步！"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Chloé",
+          "fr": "Salut ! Qu’est-ce que tu vas faire ce soir ?",
+          "ipa": "/sa.ly | kɛs kə ty va fɛʁ sə swaʁ/",
+          "en": "Hi! What are you going to do tonight?",
+          "zh": "嗨！你今晚打算做什么？"
+        },
+        {
+          "speaker": "You",
+          "fr": "Je vais regarder un film français, puis on va dîner au restaurant. Tu veux venir ?",
+          "ipa": "/ʒə vɛ ʁə.ɡaʁ.de œ̃ film fʁɑ̃.sɛ | pɥi ɔ̃ va di.ne o ʁɛs.to.ʁɑ̃ | ty vø və.niʁ/",
+          "en": "I’m going to watch a French movie, then we’re going to have dinner at the restaurant. Do you want to come?",
+          "zh": "我打算看一部法国电影，然后我们去餐厅吃晚饭。你想一起来吗？"
+        },
+        {
+          "speaker": "Chloé",
+          "fr": "Oui, avec plaisir ! Félicitations, tu parles très bien français maintenant !",
+          "ipa": "/wi | a.vɛk plɛ.ziʁ | fe.li.si.ta.sjɔ̃ | ty paʁl tʁɛ bjɛ̃ fʁɑ̃.sɛ mɛ̃.tə.nɑ̃/",
+          "en": "Yes, with pleasure! Congratulations, you speak French very well now!",
+          "zh": "好呀，非常乐意！祝贺你，你现在的法语说得真棒！"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "multiple-choice",
+          "question": "How do you form the Near Future (\"going to do\") in French?",
+          "options": [
+            "Conjugate \"Aller\" (vais, vas, va...) + Verb in the Infinitive (e.g., Je vais parler)",
+            "Add \"-ed\" to the end of the noun",
+            "Put \"Merci\" at the start of the sentence",
+            "Remove the subject pronoun"
+          ],
+          "correctIndex": 0,
+          "explanationEn": "Aller (present tense) + Infinitive forms the Near Future (Futur Proche), just like \"I am going to...\" in English!",
+          "explanationZh": "Aller 的现在时变位 + 动词原形 即可构成最近将来时（将要做某事）！"
+        },
+        {
+          "type": "fill-blank",
+          "question": "Accept an invitation warmly: \"Oui, avec _____ !\" (Yes, with pleasure!)",
+          "sentenceParts": [
+            "Oui, avec ",
+            " !"
+          ],
+          "options": [
+            "plaisir",
+            "gauche",
+            "examen",
+            "faim"
+          ],
+          "correctAnswer": "plaisir",
+          "explanationEn": "\"Avec plaisir !\" (/a.vɛk plɛ.ziʁ/) means \"With pleasure!\"",
+          "explanationZh": "Avec plaisir ! 是欣然接受邀请的地道表达。"
+        },
+        {
+          "type": "speaking",
+          "targetFr": "Avec plaisir ! Je vais parler français tous les jours.",
+          "targetIpa": "/a.vɛk plɛ.ziʁ | ʒə vɛ paʁ.le fʁɑ̃.sɛ tu le ʒuʁ/",
+          "targetEn": "With pleasure! I am going to speak French every day.",
+          "tipEn": "In \"tous les jours\" (/tu le ʒuʁ/ = every day), the -s in \"tous\" is silent!",
+          "tipZh": "注意 tous les jours（每天）中 tous 的词尾 s 不发音，读作 /tu le ʒuʁ/！"
+        }
+      ]
+    }
+  ],
+  "phonetics": [
+    {
+      "symbol": "/y/",
+      "category": "Oral Vowels",
+      "nameEn": "Close front rounded vowel",
+      "nameZh": "前高圆唇元音（撮口音）",
+      "spellings": [
+        "u",
+        "û",
+        "eu (in avoir)"
+      ],
+      "tongueEn": "Round your lips tightly (like whistling) while keeping your tongue high and forward in the exact position used for English \"ee\" (/i/).",
+      "tongueZh": "保持发 /i/（中文“衣”）时的舌位不动，同时把双唇紧紧收圆向前突出（近似中文“淤”但唇形更紧）。",
+      "memoryTip": "Formula: /i/ tongue + /u/ rounded lips = /y/! Spelled with a single letter \"u\" in French.",
+      "examples": [
+        {
+          "fr": "Tu",
+          "ipa": "/ty/",
+          "en": "You (informal)",
+          "zh": "你",
+          "sentence": "Tu parles français ?",
+          "sentenceEn": "Do you speak French?",
+          "sentenceZh": "你说流利的法语吗？"
+        },
+        {
+          "fr": "Lune",
+          "ipa": "/lyn/",
+          "en": "Moon",
+          "zh": "月亮",
+          "sentence": "La lune est belle ce soir.",
+          "sentenceEn": "The moon is beautiful tonight.",
+          "sentenceZh": "今晚月色真美。"
+        },
+        {
+          "fr": "Rue",
+          "ipa": "/ʁy/",
+          "en": "Street",
+          "zh": "街道",
+          "sentence": "J’habite dans cette rue.",
+          "sentenceEn": "I live on this street.",
+          "sentenceZh": "我住在这条街上。"
+        }
+      ]
+    },
+    {
+      "symbol": "/u/",
+      "category": "Oral Vowels",
+      "nameEn": "Close back rounded vowel",
+      "nameZh": "后高圆唇元音",
+      "spellings": [
+        "ou",
+        "où",
+        "oû"
+      ],
+      "tongueEn": "Pull your tongue back and round your lips firmly, like the \"oo\" in \"food\", but shorter and tenser.",
+      "tongueZh": "舌头后缩，双唇收圆突出，发音类似中文“乌”，但肌肉更紧绷。注意法语里必须拼写为 \"ou\" 才发这个音！",
+      "memoryTip": "Whenever you see \"ou\" (like \"Bonjour\" or \"Oui\"), think \"oo\" (/u/). Single \"u\" is ALWAYS /y/!",
+      "examples": [
+        {
+          "fr": "Tout",
+          "ipa": "/tu/",
+          "en": "All / Everything",
+          "zh": "全部 / 一切",
+          "sentence": "Tout va bien.",
+          "sentenceEn": "Everything is going well.",
+          "sentenceZh": "一切都好。"
+        },
+        {
+          "fr": "Bonjour",
+          "ipa": "/bɔ̃.ʒuʁ/",
+          "en": "Hello / Good day",
+          "zh": "你好",
+          "sentence": "Bonjour, madame !",
+          "sentenceEn": "Hello, ma’am!",
+          "sentenceZh": "您好，女士！"
+        },
+        {
+          "fr": "Nous",
+          "ipa": "/nu/",
+          "en": "We / Us",
+          "zh": "我们",
+          "sentence": "Nous sommes étudiants.",
+          "sentenceEn": "We are students.",
+          "sentenceZh": "我们是学生。"
+        }
+      ]
+    },
+    {
+      "symbol": "/e/",
+      "category": "Oral Vowels",
+      "nameEn": "Close-mid front unrounded vowel",
+      "nameZh": "半闭前不圆唇元音",
+      "spellings": [
+        "é",
+        "-er",
+        "-ez",
+        "et"
+      ],
+      "tongueEn": "Corners of the mouth stretched wide (like a smile), tongue high-mid in front. Pure vowel without gliding into \"y\" like English \"ay\".",
+      "tongueZh": "嘴角向两侧拉开呈微笑状，开口度小，舌位靠前。千万不要像英语 say 那样滑动成双元音，保持纯粹单音！",
+      "memoryTip": "Look at acute accent \"é\" pointing up and right — lift your cheeks into a crisp smile!",
+      "examples": [
+        {
+          "fr": "Café",
+          "ipa": "/ka.fe/",
+          "en": "Coffee / Café",
+          "zh": "咖啡 / 咖啡馆",
+          "sentence": "Un café, s’il vous plaît.",
+          "sentenceEn": "A coffee, please.",
+          "sentenceZh": "请给我一杯咖啡。"
+        },
+        {
+          "fr": "Parler",
+          "ipa": "/paʁ.le/",
+          "en": "To speak",
+          "zh": "说话（动词原形）",
+          "sentence": "J’aime parler français.",
+          "sentenceEn": "I like speaking French.",
+          "sentenceZh": "我喜欢说法语。"
+        },
+        {
+          "fr": "Été",
+          "ipa": "/e.te/",
+          "en": "Summer",
+          "zh": "夏天",
+          "sentence": "En été, il fait chaud.",
+          "sentenceEn": "In summer, it is warm.",
+          "sentenceZh": "夏天天气炎热。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ɛ/",
+      "category": "Oral Vowels",
+      "nameEn": "Open-mid front unrounded vowel",
+      "nameZh": "半开前不圆唇元音",
+      "spellings": [
+        "è",
+        "ê",
+        "ai",
+        "ei",
+        "est",
+        "e + double consonant"
+      ],
+      "tongueEn": "Open your mouth wider than /e/, like the \"e\" in English \"bed\" or \"merci\".",
+      "tongueZh": "比 /e/ 开口度更大，下巴自然放松微降，类似英语 bed 中的 e。",
+      "memoryTip": "Grave accent \"è\" slopes down and open — drop your jaw slightly to open the sound!",
+      "examples": [
+        {
+          "fr": "Mère",
+          "ipa": "/mɛʁ/",
+          "en": "Mother",
+          "zh": "母亲",
+          "sentence": "Ma mère est professeure.",
+          "sentenceEn": "My mother is a teacher.",
+          "sentenceZh": "我妈妈是老师。"
+        },
+        {
+          "fr": "Merci",
+          "ipa": "/mɛʁ.si/",
+          "en": "Thank you",
+          "zh": "谢谢",
+          "sentence": "Merci beaucoup !",
+          "sentenceEn": "Thank you very much!",
+          "sentenceZh": "非常感谢！"
+        },
+        {
+          "fr": "Fête",
+          "ipa": "/fɛt/",
+          "en": "Party / Festival",
+          "zh": "节日 / 派对",
+          "sentence": "C’est la fête aujourd’hui.",
+          "sentenceEn": "It is a celebration today.",
+          "sentenceZh": "今天是个节日。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ə/",
+      "category": "Oral Vowels",
+      "nameEn": "Schwa / Central rounded vowel",
+      "nameZh": "中央元音（哑音 e）",
+      "spellings": [
+        "e (at end of open syllable)"
+      ],
+      "tongueEn": "Relax your tongue in the center, but gently round your lips forward (unlike English schwa, French /ə/ has light lip rounding).",
+      "tongueZh": "舌头自然平放口腔中央，但双唇需要轻微收圆前突（类似发 হালকা “厄”时微微嘟嘴）。在词尾无重音符号时完全不发音。",
+      "memoryTip": "Short 2-letter words like je, me, te, le, ce, de, ne all use this soft, gently rounded /ə/.",
+      "examples": [
+        {
+          "fr": "Je",
+          "ipa": "/ʒə/",
+          "en": "I",
+          "zh": "我",
+          "sentence": "Je suis chinois.",
+          "sentenceEn": "I am Chinese.",
+          "sentenceZh": "我是中国人。"
+        },
+        {
+          "fr": "Le",
+          "ipa": "/lə/",
+          "en": "The (masculine)",
+          "zh": "这/那（阳性定冠词）",
+          "sentence": "Le livre est sur la table.",
+          "sentenceEn": "The book is on the table.",
+          "sentenceZh": "书在桌子上。"
+        },
+        {
+          "fr": "Demain",
+          "ipa": "/də.mɛ̃/",
+          "en": "Tomorrow",
+          "zh": "明天",
+          "sentence": "À demain !",
+          "sentenceEn": "See you tomorrow!",
+          "sentenceZh": "明天见！"
+        }
+      ]
+    },
+    {
+      "symbol": "/œ/ & /ø/",
+      "category": "Oral Vowels",
+      "nameEn": "Front rounded mid vowels",
+      "nameZh": "前圆唇半开/半闭元音",
+      "spellings": [
+        "eu",
+        "œu"
+      ],
+      "tongueEn": "Say /e/ or /ɛ/ with your tongue in front, then round your lips into an \"O\" shape. /ø/ is closed (peu), /œ/ is open before a pronounced consonant (peur).",
+      "tongueZh": "舌位在口腔前部（发 /e/ 或 /ɛ/ 的位置），同时把嘴唇收圆。词尾开音节发较紧的 /ø/（如 peu），闭音节（后接发音辅音）发开口较大的 /œ/（如 cœur）。",
+      "memoryTip": "Look at the ligature \"œ\" — it literally fuses \"o\" (lips) + \"e\" (tongue)!",
+      "examples": [
+        {
+          "fr": "Cœur",
+          "ipa": "/kœʁ/",
+          "en": "Heart",
+          "zh": "心 / 心脏",
+          "sentence": "J’apprends par cœur.",
+          "sentenceEn": "I learn by heart.",
+          "sentenceZh": "我背得滚瓜烂熟。"
+        },
+        {
+          "fr": "Deux",
+          "ipa": "/dø/",
+          "en": "Two",
+          "zh": "二",
+          "sentence": "Deux croissants, s’il vous plaît.",
+          "sentenceEn": "Two croissants, please.",
+          "sentenceZh": "请给我两个牛角包。"
+        },
+        {
+          "fr": "Heureux",
+          "ipa": "/ø.ʁø/",
+          "en": "Happy",
+          "zh": "快乐的 / 幸福的",
+          "sentence": "Je suis très heureux.",
+          "sentenceEn": "I am very happy.",
+          "sentenceZh": "我非常开心。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ɔ̃/",
+      "category": "Nasal Vowels",
+      "nameEn": "Rounded back nasal vowel",
+      "nameZh": "后圆唇鼻化元音",
+      "spellings": [
+        "on",
+        "om (before b/p)"
+      ],
+      "tongueEn": "Round your lips as if saying \"oh\" (/ɔ/), and let air resonate through BOTH your mouth and nose at the same time. Do NOT let your tongue touch the roof of your mouth to make an \"n\" sound!",
+      "tongueZh": "双唇收圆发 /ɔ/ 的同时，软腭下垂，让气流同时从口腔和鼻腔共鸣冲出。切记：舌尖绝不能抬起顶住上齿龈发成中文“翁/昂”的 -n 尾音！",
+      "memoryTip": "Notice the tilde (~) on top of /ɔ̃/ — think of fragrance floating softly up into your nose without blocking your mouth.",
+      "examples": [
+        {
+          "fr": "Bon",
+          "ipa": "/bɔ̃/",
+          "en": "Good",
+          "zh": "好的",
+          "sentence": "C’est très bon !",
+          "sentenceEn": "It is very good!",
+          "sentenceZh": "这非常棒 / 很好吃！"
+        },
+        {
+          "fr": "Nom",
+          "ipa": "/nɔ̃/",
+          "en": "Name / Noun",
+          "zh": "名字 / 名词",
+          "sentence": "Quel est votre nom ?",
+          "sentenceEn": "What is your name?",
+          "sentenceZh": "您叫什么名字？"
+        },
+        {
+          "fr": "Monde",
+          "ipa": "/mɔ̃d/",
+          "en": "World / People",
+          "zh": "世界 / 人们",
+          "sentence": "Tout le monde est là.",
+          "sentenceEn": "Everyone is here.",
+          "sentenceZh": "大家都到了。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ɑ̃/",
+      "category": "Nasal Vowels",
+      "nameEn": "Open back nasal vowel",
+      "nameZh": "后开鼻化元音",
+      "spellings": [
+        "an",
+        "am",
+        "en",
+        "em"
+      ],
+      "tongueEn": "Drop your jaw wide open as if saying \"ah\" (/ɑ/) for the doctor, and send air through your nose and mouth together without closing the tongue.",
+      "tongueZh": "口腔大开（像看牙医发“啊”），同时让气流进入鼻腔共鸣，舌头平放，不要收尾音 -ng。",
+      "memoryTip": "Both \"an\" and \"en\" sound identical in standard Parisian French (/ɑ̃/), as in \"France\" and \"Enfant\".",
+      "examples": [
+        {
+          "fr": "Français",
+          "ipa": "/fʁɑ̃.sɛ/",
+          "en": "French",
+          "zh": "法语 / 法国的",
+          "sentence": "J’étudie le français.",
+          "sentenceEn": "I study French.",
+          "sentenceZh": "我学习法语。"
+        },
+        {
+          "fr": "Grand",
+          "ipa": "/ɡʁɑ̃/",
+          "en": "Tall / Big / Great",
+          "zh": "高大的 / 伟大的",
+          "sentence": "Paris est une grande ville.",
+          "sentenceEn": "Paris is a big city.",
+          "sentenceZh": "巴黎是一座大城市。"
+        },
+        {
+          "fr": "Temps",
+          "ipa": "/tɑ̃/",
+          "en": "Time / Weather",
+          "zh": "时间 / 天气",
+          "sentence": "Il fait beau temps.",
+          "sentenceEn": "The weather is nice.",
+          "sentenceZh": "天气很好。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ɛ̃/",
+      "category": "Nasal Vowels",
+      "nameEn": "Open-mid front nasal vowel",
+      "nameZh": "前展唇鼻化元音",
+      "spellings": [
+        "in",
+        "im",
+        "ain",
+        "ein",
+        "un",
+        "ym",
+        "-ien"
+      ],
+      "tongueEn": "Spread your lips wide like a smile while saying /ɛ/, and nasalize the airflow. Never close the tip of your tongue at the end!",
+      "tongueZh": "嘴角向两边拉开（像发 /ɛ/ 的微笑口型），同时加上鼻腔共鸣。注意 \"in\", \"ain\", \"ein\" 在现代标准法语中都发这个音！",
+      "memoryTip": "Think of a glass of French wine: \"Vin\" (/vɛ̃/) + \"Pain\" (/pɛ̃/, bread) + \"Matin\" (/ma.tɛ̃/, morning)!",
+      "examples": [
+        {
+          "fr": "Vin",
+          "ipa": "/vɛ̃/",
+          "en": "Wine",
+          "zh": "葡萄酒",
+          "sentence": "Un verre de vin rouge.",
+          "sentenceEn": "A glass of red wine.",
+          "sentenceZh": "一杯红葡萄酒。"
+        },
+        {
+          "fr": "Pain",
+          "ipa": "/pɛ̃/",
+          "en": "Bread",
+          "zh": "面包",
+          "sentence": "J’achète du pain frais.",
+          "sentenceEn": "I buy fresh bread.",
+          "sentenceZh": "我买新鲜面包。"
+        },
+        {
+          "fr": "Bien",
+          "ipa": "/bjɛ̃/",
+          "en": "Well / Good",
+          "zh": "好 / 很好",
+          "sentence": "Très bien, merci !",
+          "sentenceEn": "Very well, thank you!",
+          "sentenceZh": "非常好，谢谢！"
+        }
+      ]
+    },
+    {
+      "symbol": "/ʁ/",
+      "category": "Consonants",
+      "nameEn": "Voiced uvular fricative (French R)",
+      "nameZh": "小舌擦音（法语灵魂 R 音）",
+      "spellings": [
+        "r",
+        "rr"
+      ],
+      "tongueEn": "Keep the tip of your tongue resting flat behind your LOWER front teeth! Raise the back of your tongue gently toward your uvula (like gargling water softly or breathing out warm air).",
+      "tongueZh": "秘诀：舌尖必须全程抵住【下排门牙】内侧不动！舌根轻轻抬起靠近小舌，让气流通过产生柔和的摩擦（就像轻轻漱口或发温和的“喝”音）。千万不要卷舌！",
+      "memoryTip": "Anchor your tongue tip to your bottom teeth. If the tip stays down, your throat naturally makes the authentic French /ʁ/!",
+      "examples": [
+        {
+          "fr": "Merci",
+          "ipa": "/mɛʁ.si/",
+          "en": "Thank you",
+          "zh": "谢谢",
+          "sentence": "Merci pour votre aide.",
+          "sentenceEn": "Thank you for your help.",
+          "sentenceZh": "感谢您的帮助。"
+        },
+        {
+          "fr": "Paris",
+          "ipa": "/pa.ʁi/",
+          "en": "Paris",
+          "zh": "巴黎",
+          "sentence": "Bienvenue à Paris !",
+          "sentenceEn": "Welcome to Paris!",
+          "sentenceZh": "欢迎来到巴黎！"
+        },
+        {
+          "fr": "Au revoir",
+          "ipa": "/o ʁə.vwaʁ/",
+          "en": "Goodbye",
+          "zh": "再见",
+          "sentence": "Au revoir et à bientôt !",
+          "sentenceEn": "Goodbye and see you soon!",
+          "sentenceZh": "再见，回头见！"
+        }
+      ]
+    },
+    {
+      "symbol": "/ʒ/ & /ʃ/",
+      "category": "Consonants",
+      "nameEn": "Postalveolar fricatives",
+      "nameZh": "舌叶摩擦音",
+      "spellings": [
+        "j / g(e,i) → /ʒ/",
+        "ch → /ʃ/"
+      ],
+      "tongueEn": "/ʃ/ (spelled \"ch\") is soft \"sh\" as in \"shoe\" (never \"tsh\" like chair!). /ʒ/ (spelled \"j\" or soft \"g\") is the voiced version, like the \"s\" in \"measure\" or \"pleasure\".",
+      "tongueZh": "法语的 \"ch\" 永远发轻柔的 /ʃ/（如英语 she，绝不发成切音 tsh）；\"j\" 以及在 e/i/y 前的 \"g\" 发声带振动的浊音 /ʒ/（如 Bonjour 中的 j）。",
+      "memoryTip": "Chat (/ʃa/ = cat) is soft like \"shhh!\"; Jour (/ʒuʁ/ = day) vibrates your vocal cords!",
+      "examples": [
+        {
+          "fr": "Chat",
+          "ipa": "/ʃa/",
+          "en": "Cat",
+          "zh": "猫",
+          "sentence": "Le chat dort sur le lit.",
+          "sentenceEn": "The cat sleeps on the bed.",
+          "sentenceZh": "猫咪在床上睡觉。"
+        },
+        {
+          "fr": "Jour",
+          "ipa": "/ʒuʁ/",
+          "en": "Day",
+          "zh": "日子 / 白天",
+          "sentence": "Quel beau jour !",
+          "sentenceEn": "What a beautiful day!",
+          "sentenceZh": "多美好的一天！"
+        },
+        {
+          "fr": "Jeune",
+          "ipa": "/ʒœn/",
+          "en": "Young",
+          "zh": "年轻的",
+          "sentence": "C’est un jeune étudiant.",
+          "sentenceEn": "He is a young student.",
+          "sentenceZh": "他是一位年轻的学生。"
+        }
+      ]
+    },
+    {
+      "symbol": "/ɲ/ & /j/",
+      "category": "Consonants",
+      "nameEn": "Palatal nasal & glide",
+      "nameZh": "硬腭鼻音与半元音",
+      "spellings": [
+        "gn → /ɲ/",
+        "ill / y / i+vowel → /j/"
+      ],
+      "tongueEn": "/ɲ/ (spelled \"gn\") sounds like \"ny\" in \"canyon\" or Italian \"gnocchi\". /j/ (spelled \"ill\" after a vowel or \"y\") is a smooth \"y\" glide like in \"yes\".",
+      "tongueZh": "\"gn\" 组合发 /ɲ/（舌面贴住硬腭，类似中文“捏”的前半部分）；\"ill\" 在元音后通常发半元音 /j/（如 fille /fij/，除了 ville/mille/tranquille 发 /l/）。",
+      "memoryTip": "Champagne (/ʃɑ̃.paɲ/) uses \"gn\" → /ɲ/; Famille (/fa.mij/) uses \"ill\" → /j/!",
+      "examples": [
+        {
+          "fr": "Montagne",
+          "ipa": "/mɔ̃.taɲ/",
+          "en": "Mountain",
+          "zh": "山脉",
+          "sentence": "J’aime la montagne.",
+          "sentenceEn": "I love the mountains.",
+          "sentenceZh": "我喜欢大山。"
+        },
+        {
+          "fr": "Fille",
+          "ipa": "/fij/",
+          "en": "Girl / Daughter",
+          "zh": "女孩 / 女儿",
+          "sentence": "C’est une petite fille.",
+          "sentenceEn": "She is a little girl.",
+          "sentenceZh": "她是个小女孩。"
+        },
+        {
+          "fr": "Travail",
+          "ipa": "/tʁa.vaj/",
+          "en": "Work",
+          "zh": "工作",
+          "sentence": "Bon travail !",
+          "sentenceEn": "Good job / Good work!",
+          "sentenceZh": "干得好！"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "id": "mp-1",
+      "contrast": "/y/ vs /u/",
+      "titleEn": "The Classic Lip-Position Contrast: \"u\" (/y/) vs \"ou\" (/u/)",
+      "titleZh": "法语最核心对比：字母 u (/y/ 舌前撮口) vs 字母组合 ou (/u/ 舌后圆唇)",
+      "pairA": {
+        "fr": "Tu",
+        "ipa": "/ty/",
+        "en": "You (informal)",
+        "zh": "你"
+      },
+      "pairB": {
+        "fr": "Tout",
+        "ipa": "/tu/",
+        "en": "All / Everything",
+        "zh": "全部"
+      },
+      "tip": "Keep your tongue forward like /i/ for \"Tu\" (/ty/), and pull your tongue back for \"Tout\" (/tu/)."
+    },
+    {
+      "id": "mp-2",
+      "contrast": "/y/ vs /u/",
+      "titleEn": "Street vs Wheel: Rue (/ʁy/) vs Roue (/ʁu/)",
+      "titleZh": "街道 vs 车轮：Rue (/ʁy/) 与 Roue (/ʁu/)",
+      "pairA": {
+        "fr": "Rue",
+        "ipa": "/ʁy/",
+        "en": "Street",
+        "zh": "街道"
+      },
+      "pairB": {
+        "fr": "Roue",
+        "ipa": "/ʁu/",
+        "en": "Wheel",
+        "zh": "轮子"
+      },
+      "tip": "Notice the spelling: \"u\" is ALWAYS /y/, while \"ou\" is ALWAYS /u/."
+    },
+    {
+      "id": "mp-3",
+      "contrast": "Oral /o/ vs Nasal /ɔ̃/",
+      "titleEn": "Handsome vs Good: Beau (/bo/) vs Bon (/bɔ̃/)",
+      "titleZh": "口腔元音 vs 鼻化元音：Beau (/bo/) 与 Bon (/bɔ̃/)",
+      "pairA": {
+        "fr": "Beau",
+        "ipa": "/bo/",
+        "en": "Handsome / Beautiful",
+        "zh": "美丽的 / 英俊的"
+      },
+      "pairB": {
+        "fr": "Bon",
+        "ipa": "/bɔ̃/",
+        "en": "Good / Tasty",
+        "zh": "好的 / 美味的"
+      },
+      "tip": "In \"Beau\" (spelled eau), air exits only the mouth. In \"Bon\" (spelled on), air resonates in the nose without touching the tongue tip!"
+    },
+    {
+      "id": "mp-4",
+      "contrast": "/e/ vs /ɛ/",
+      "titleEn": "Closed Smile /e/ vs Open Jaw /ɛ/: Été vs Ère",
+      "titleZh": "半闭元音 /e/ vs 半开元音 /ɛ/：Pré (/pʁe/) 与 Prêt (/pʁɛ/)",
+      "pairA": {
+        "fr": "Pré",
+        "ipa": "/pʁe/",
+        "en": "Meadow",
+        "zh": "草地"
+      },
+      "pairB": {
+        "fr": "Prêt",
+        "ipa": "/pʁɛ/",
+        "en": "Ready",
+        "zh": "准备好的"
+      },
+      "tip": "Acute accent (é) keeps the mouth narrow and smiling (/e/); circumflex/grave (ê/è) opens the jaw (/ɛ/)."
+    },
+    {
+      "id": "mp-5",
+      "contrast": "/ʁ/ vs /l/",
+      "titleEn": "French Uvular /ʁ/ vs Alveolar /l/: Riz vs Lit",
+      "titleZh": "小舌音 /ʁ/ vs 边音 /l/：Riz (/ʁi/ 米饭) 与 Lit (/li/ 床)",
+      "pairA": {
+        "fr": "Riz",
+        "ipa": "/ʁi/",
+        "en": "Rice",
+        "zh": "米饭"
+      },
+      "pairB": {
+        "fr": "Lit",
+        "ipa": "/li/",
+        "en": "Bed",
+        "zh": "床"
+      },
+      "tip": "For \"Riz\" (/ʁi/), keep your tongue tip glued behind your bottom teeth. For \"Lit\" (/li/), flick the tongue tip up to your upper teeth ridge."
+    }
+  ],
+  "spelling": [
+    {
+      "id": "sr-1",
+      "titleEn": "1. The Golden \"CaReFuL\" Final Consonant Rule",
+      "titleZh": "1. 词尾辅音不发音黄金法则（C-R-F-L 例外记忆法）",
+      "ruleEn": "In French, final consonants (especially -s, -t, -d, -x, -z, -p, -g) are usually SILENT! However, the consonants C, R, F, L (think of the English word \"CaReFuL\") ARE usually pronounced at the end of words.",
+      "ruleZh": "法语单词末尾的辅音字母（特别是 s, t, d, x, z, p）通常完全不发音！但字母 C, R, F, L（用英文单词 CaReFuL “小心”来记忆）在词尾通常会发音（一级动词词尾 -er 除外，发 /e/）。",
+      "examples": [
+        {
+          "fr": "Petit",
+          "ipa": "/pə.ti/",
+          "noteEn": "Final -t is silent!",
+          "noteZh": "词尾 -t 不发音"
+        },
+        {
+          "fr": "Français",
+          "ipa": "/fʁɑ̃.sɛ/",
+          "noteEn": "Final -s is silent!",
+          "noteZh": "词尾 -s 不发音"
+        },
+        {
+          "fr": "Avec",
+          "ipa": "/a.vɛk/",
+          "noteEn": "Final -c (in CaReFuL) IS pronounced!",
+          "noteZh": "c 在 CaReFuL 中，发音！"
+        },
+        {
+          "fr": "Chef",
+          "ipa": "/ʃɛf/",
+          "noteEn": "Final -f (in CaReFuL) IS pronounced!",
+          "noteZh": "f 在 CaReFuL 中，发音！"
+        }
+      ]
+    },
+    {
+      "id": "sr-2",
+      "titleEn": "2. Vowel Combinations (Digraphs & Trigraphs)",
+      "titleZh": "2. 见词能读：核心元音字母组合规律",
+      "ruleEn": "French spelling is 95% predictable! Unlike English, once you know what a letter combination makes, it almost ALWAYS makes that exact sound.",
+      "ruleZh": "法语虽然拼写字母多，但“见词能读”的规律性高达95%！只要记住这几组固定搭配，看到任何生词都能直接拼读出来：",
+      "examples": [
+        {
+          "fr": "eau / au → /o/",
+          "ipa": "Beau /bo/, Chaud /ʃo/",
+          "noteEn": "Always pronounced like a pure \"oh\"",
+          "noteZh": "永远发圆唇 /o/（如水 eau /o/）"
+        },
+        {
+          "fr": "oi → /wa/",
+          "ipa": "Moi /mwa/, Trois /tʁwa/",
+          "noteEn": "Always pronounced \"wah\"",
+          "noteZh": "永远发 /wa/（如波瓦、我 moi）"
+        },
+        {
+          "fr": "ou → /u/",
+          "ipa": "Bonjour /bɔ̃.ʒuʁ/, Oui /wi/",
+          "noteEn": "Always \"oo\", whereas single \"u\" is /y/",
+          "noteZh": "ou 发 /u/，单字母 u 发撮口音 /y/"
+        },
+        {
+          "fr": "ai / ei → /ɛ/",
+          "ipa": "Lait /lɛ/, Treize /tʁɛz/",
+          "noteEn": "Pronounced like open /ɛ/",
+          "noteZh": "发开口度较大的 /ɛ/"
+        }
+      ]
+    },
+    {
+      "id": "sr-3",
+      "titleEn": "3. Liaison (联诵) & Elision (省音) — The Secret of French Flow",
+      "titleZh": "3. 联诵 (Liaison) 与省音 (Elision) —— 法语如丝般顺滑的秘诀",
+      "ruleEn": "French hates vowel collisions! (1) Elision: Drop a final vowel before another vowel using an apostrophe (Je + aime → J’aime). (2) Liaison: Link a normally silent final consonant to the next word’s starting vowel (Les amis → /le.za.mi/, where -s becomes /z/!).",
+      "ruleZh": "法语最忌讳两个元音生硬碰撞！（1）省音：前词词尾元音遇到后词词首元音时省去并加撇号（Je aime → J’aime）；（2）联诵：原本不发音的词尾辅音，遇到下一个以元音开头的词时“复活”并连读（s/x 变 /z/，d/t 变 /t/，n 变 /n/）。",
+      "examples": [
+        {
+          "fr": "Les amis",
+          "ipa": "/le.za.mi/",
+          "noteEn": "Silent -s wakes up as /z/ before \"a\"!",
+          "noteZh": "词尾 s 遇到元音 a 复活读作 /z/"
+        },
+        {
+          "fr": "Vous avez",
+          "ipa": "/vu.za.ve/",
+          "noteEn": "You have — linked smoothly as /vu.za.ve/",
+          "noteZh": "您有 —— s 复活变成 /z/ 与 avez 连读"
+        },
+        {
+          "fr": "C’est un ami",
+          "ipa": "/sɛ.tœ̃.na.mi/",
+          "noteEn": "Double linkage: Ce+est → C’est, un+ami → /œ̃.na.mi/",
+          "noteZh": "省音加联诵，一气呵成"
+        },
+        {
+          "fr": "J’habite",
+          "ipa": "/ʒa.bit/",
+          "noteEn": "Letter \"h\" is ALWAYS silent in French, so Je + habite → J’habite!",
+          "noteZh": "法语 h 永远不发音，因此前面照样省音！"
+        }
+      ]
+    },
+    {
+      "id": "sr-4",
+      "titleEn": "4. French Accent Marks & Rhythm (重音符号与节奏)",
+      "titleZh": "4. 五大重音符号与法语独特节奏",
+      "ruleEn": "Accents are part of spelling and guide pronunciation: é (acute = /e/), è (grave = /ɛ/ or distinguishes meaning like ou vs où), ê (circumflex = often marks an old \"s\" from Latin, like fête = feast, hôpital = hospital!), ç (cedilla = makes c sound like /s/ before a, o, u). And remember: stress in French ALWAYS falls gently on the VERY LAST syllable of a phrase!",
+      "ruleZh": "1) é 发微笑闭音 /e/；2) è 发开口 /ɛ/ 或区分词义（ou 或者 vs où 哪里）；3) ê（小帽子）常代表古法语脱落的字母 s（利用英语同源词秒记：fête=feast，forêt=forest，hôpital=hospital，île=isle！）；4) ç（软音符）让 c 在 a/o/u 前依然发 /s/（如 Français）。此外，法语的重音永远轻轻落在词组或句子的【最后一个音节】上！",
+      "examples": [
+        {
+          "fr": "Hôpital / Forêt",
+          "ipa": "/o.pi.tal/ /fɔ.ʁɛ/",
+          "noteEn": "Circumflex (ˆ) = English \"s\" (Hospital / Forest)!",
+          "noteZh": "词源记忆神技：看到小帽子 ˆ 联想英语里的 s！"
+        },
+        {
+          "fr": "Ça va",
+          "ipa": "/sa va/",
+          "noteEn": "Cedilla (ç) keeps \"c\" soft (/s/) before \"a\"",
+          "noteZh": "软音符 ç 保证在 a 前读 /s/ 而不是 /k/"
+        }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gm-1",
+      "level": "A0",
+      "titleEn": "Grammatical Gender (Masculine & Feminine)",
+      "termZh": "语法术语：Grammatical Gender（名词的语法阴阳性）",
+      "summaryEn": "Every French noun is either Masculine (阳性) or Feminine (阴性) — even inanimate objects like tables and books! Always learn a noun TOGETHER with its article (un/le or une/la).",
+      "summaryZh": "法语中每一个名词都有“性别”（阳性 Masculine 或 阴性 Feminine），哪怕是没有生命的桌子和书！秘诀：背单词时一定要把冠词（un/une 或 le/la）和名词绑在一起当成一个整体来记！",
+      "spellingHack": "80% Gender Prediction Rule: Words ending in -e (especially -tion, -sion, -té, -ette, -ure) are usually FEMININE (la table, la liberté). Words ending in consonants or other vowels (-eau, -age, -isme, -ment) are usually MASCULINE (le café, le livre, le fromage).",
+      "table": [
+        {
+          "type": "Indefinite (不定冠词: a/an)",
+          "masc": "un livre (/œ̃ livʁ/ - a book)",
+          "fem": "une table (/yn tabl/ - a table)",
+          "plural": "des livres (/de livʁ/ - books)"
+        },
+        {
+          "type": "Definite (定冠词: the)",
+          "masc": "le café (/lə ka.fe/ - the coffee)",
+          "fem": "la lune (/la lyn/ - the moon)",
+          "plural": "les amis (/le.za.mi/ - the friends)"
+        }
+      ],
+      "quiz": {
+        "q": "Based on the article and ending, which word is Feminine (阴性)?",
+        "options": [
+          "le café",
+          "un livre",
+          "une maison",
+          "le train"
+        ],
+        "answer": 2,
+        "explain": "\"une maison\" uses the feminine indefinite article \"une\" (a/an). Always memorize the article with the noun!"
+      }
+    },
+    {
+      "id": "gm-2",
+      "level": "A1",
+      "titleEn": "Subject Pronouns & The Verb \"Être\" (To Be)",
+      "termZh": "语法术语：Subject Pronoun（主语人称代词）& Verb Conjugation（动词变位）",
+      "summaryEn": "\"Conjugation\" (动词变位) simply means changing a verb’s form to match who is doing the action (just like English \"I am, you are, he is\"). \"Être\" (/ɛtʁ/, to be) is the #1 most important verb in French.",
+      "summaryZh": "什么是“动词变位 (Conjugation)”？就像英语里 I 后用 am、you 后用 are 一样，法语动词会根据主语（我、你、他）改变拼写。注意法语区分“你 (tu，用于朋友/同辈)”和“您/你们 (vous，用于礼貌敬称或多人)”！",
+      "spellingHack": "Pronunciation shortcut: \"tu es\" (/ty ɛ/) and \"il/elle est\" (/il ɛ/) sound identically /ɛ/ for the verb!",
+      "table": [
+        {
+          "type": "Singular (单数)",
+          "masc": "Je suis (/ʒə sɥi/ - I am) | Tu es (/ty ɛ/ - You are)",
+          "fem": "Il / Elle / On est (/il ɛ/ - He/She/One is)",
+          "plural": "—"
+        },
+        {
+          "type": "Plural (复数)",
+          "masc": "Nous sommes (/nu sɔm/ - We are)",
+          "fem": "Vous êtes (/vu.zɛt/ - You polite/plural are)",
+          "plural": "Ils / Elles sont (/il sɔ̃/ - They are)"
+        }
+      ],
+      "quiz": {
+        "q": "How do you say \"I am a student\" in French?",
+        "options": [
+          "Je es étudiant",
+          "Je suis étudiant",
+          "Je sommes étudiant",
+          "Je est étudiant"
+        ],
+        "answer": 1,
+        "explain": "\"Je suis\" (/ʒə sɥi/) means \"I am\". \"Suis\" is the first-person singular form of Être."
+      }
+    },
+    {
+      "id": "gm-3",
+      "level": "A1",
+      "titleEn": "The Verb \"Avoir\" (To Have) & Idiomatic Expressions",
+      "termZh": "语法术语：Auxiliary Verb（助动词）& Idiomatic Expression（习惯表达）",
+      "summaryEn": "\"Avoir\" (/a.vwaʁ/, to have) is used not only for possession (\"I have a book\"), but also for age (\"I have 20 years\" = I am 20), hunger (\"I have hunger\" = I am hungry), and thirst!",
+      "summaryZh": "法语动词 Avoir（有）非常神奇！法国人表达年龄、饥饿、口渴、冷热时，不用“我是(Je suis)”，而是说“我有20岁 (J’ai vingt ans)”、“我有饥饿 (J’ai faim)”、“我有口渴 (J’ai soif)”！",
+      "spellingHack": "Notice: Je + ai becomes \"J’ai\" (/ʒe/) because of elision (省音). And in \"Ils ont\" (/il.zɔ̃/, they have), the -s links as a /z/ sound (distinguishing it from \"Ils sont\" /il sɔ̃/ = they are!).",
+      "table": [
+        {
+          "type": "Singular (单数)",
+          "masc": "J’ai (/ʒe/ - I have) | Tu as (/ty a/ - You have)",
+          "fem": "Il / Elle / On a (/il a/ - He/She has)",
+          "plural": "—"
+        },
+        {
+          "type": "Plural (复数)",
+          "masc": "Nous avons (/nu.za.vɔ̃/ - We have)",
+          "fem": "Vous avez (/vu.za.ve/ - You have)",
+          "plural": "Ils / Elles ont (/il.zɔ̃/ - They have)"
+        }
+      ],
+      "quiz": {
+        "q": "How do French speakers naturally say \"I am 20 years old\"?",
+        "options": [
+          "Je suis vingt ans",
+          "J’ai vingt ans",
+          "Tu as vingt ans",
+          "Il a vingt ans"
+        ],
+        "answer": 1,
+        "explain": "In French, you \"have\" your years of age: \"J’ai vingt ans\" (/ʒe vɛ̃.tɑ̃/)."
+      }
+    },
+    {
+      "id": "gm-4",
+      "level": "A1",
+      "titleEn": "Regular -ER Verbs in Present Tense (第一组规则动词现在时)",
+      "termZh": "语法术语：Infinitive（动词原形）& Stem + Ending（词干 + 词尾）",
+      "summaryEn": "Good news! 90% of all French verbs end in \"-er\" (like parler = to speak, aimer = to love, habiter = to live). Even better: for Je, Tu, Il/Elle, and Ils/Elles, the verb endings (-e, -es, -e, -ent) are ALL SILENT, so they all sound identical when spoken!",
+      "summaryZh": "天大的好消息！法语90%的动词都是以 -er 结尾的“第一组规则动词”（如 parler 说话，aimer 喜欢，habiter 居住）。更棒的是：虽然单数我/你/他和复数他们的词尾拼写不同（-e, -es, -e, -ent），但这四个词尾在口语里【全都静音不发音】！也就是说 parler 在这四个人称下读音全都是 /paʁl/！",
+      "spellingHack": "The Golden Silent Box: Je parle (/paʁl/), Tu parles (/paʁl/), Il parle (/paʁl/), Ils parlent (/paʁl/) — 4 spellings, 1 single pronunciation (/paʁl/)!",
+      "table": [
+        {
+          "type": "The 4 Silent Endings (/paʁl/)",
+          "masc": "Je parle (-e) | Tu parles (-es)",
+          "fem": "Il / Elle parle (-e)",
+          "plural": "Ils / Elles parlent (-ent is ALWAYS silent on verbs!)"
+        },
+        {
+          "type": "The 2 Pronounced Endings",
+          "masc": "Nous parlons (/nu paʁ.lɔ̃/ -ons)",
+          "fem": "Vous parlez (/vu paʁ.le/ -ez)",
+          "plural": "—"
+        }
+      ],
+      "quiz": {
+        "q": "How is \"Ils parlent\" (They speak) pronounced in French?",
+        "options": [
+          "/il paʁ.lɑ̃t/",
+          "/il paʁl/",
+          "/il paʁ.le/",
+          "/il.zə paʁl/"
+        ],
+        "answer": 1,
+        "explain": "The verb ending \"-ent\" for \"Ils/Elles\" is 100% silent! So \"parlent\" sounds just like \"parle\": /paʁl/."
+      }
+    },
+    {
+      "id": "gm-5",
+      "level": "A1",
+      "titleEn": "Negation (\"Ne ... pas\") & Asking Questions",
+      "termZh": "语法术语：Negation（否定句“三明治结构”）& Interrogative（疑问句）",
+      "summaryEn": "To make any sentence negative, make a \"sandwich\" around the verb with \"ne ... pas\" (or \"n’ ... pas\" before a vowel). To ask a question in daily life, you have 3 easy ways: 1) Raise your voice at the end, 2) Put \"Est-ce que\" (/ɛs kə/) at the beginning, or 3) Invert verb-pronoun.",
+      "summaryZh": "1) 否定句“三明治法则”：把 ne 和 pas 夹在变位动词的两侧（遇到元音省音为 n’...pas），例如 Je parle → Je ne parle pas（我不说）；J’aime → Je n’aime pas（我不喜欢）。2) 提问三招：最简单的是语调直接上扬，或者在任何陈述句前加上万能提问词 \"Est-ce que\" (/ɛs kə/)！",
+      "spellingHack": "In fast everyday Parisian conversation, speakers often drop the \"ne\" in casual speech (\"Je sais pas\"), though in writing and polite speech we keep both \"Je ne sais pas\" (/ʒə nə sɛ pa/).",
+      "table": [
+        {
+          "type": "Negation Sandwich (否定)",
+          "masc": "Je comprends (I understand)",
+          "fem": "→ Je ne comprends pas (I don’t understand)",
+          "plural": "J’ai → Je n’ai pas (I don’t have)"
+        },
+        {
+          "type": "3 Ways to Ask (提问)",
+          "masc": "1. Intonation: Tu parles français ?",
+          "fem": "2. Est-ce que: Est-ce que tu parles français ?",
+          "plural": "3. Formal: Parles-tu français ?"
+        }
+      ],
+      "quiz": {
+        "q": "How do you negate \"Je parle anglais\" (I speak English) into \"I do not speak English\"?",
+        "options": [
+          "Je pas parle anglais",
+          "Ne je parle pas anglais",
+          "Je ne parle pas anglais",
+          "Je parle ne pas anglais"
+        ],
+        "answer": 2,
+        "explain": "\"ne\" and \"pas\" hug the conjugated verb \"parle\" like a sandwich: \"Je ne parle pas anglais\"."
+      }
+    }
+  ],
+  "culture": [
+    {
+      "id": "cm-1",
+      "type": "Classic Cinema 🎬",
+      "source": "Le Fabuleux Destin d’Amélie Poulain (《天使爱美丽》, 2001)",
+      "speaker": "Narrator (André Dussollier)",
+      "level": "A1–A2",
+      "french": "Elle aime les petits plaisirs de la vie.",
+      "ipa": "/ɛl ɛm le pə.ti plɛ.ziʁ də la vi/",
+      "en": "She loves the little pleasures of life.",
+      "zh": "她热爱生活中的微小确幸（小乐趣）。",
+      "culturalContextEn": "Directed by Jean-Pierre Jeunet, \"Amélie\" celebrates the poetic French concept of savoring everyday sensory moments in Montmartre, Paris — cracking crème brûlée with a spoon or skipping stones at Canal Saint-Martin.",
+      "culturalContextZh": "《天使爱美丽》取景于巴黎蒙马特高地。法国文化非常推崇感知日常生活的细微诗意——比如用勺子敲碎焦糖布丁脆壳、或在圣马丁运河打水漂。这句话是您在日常对话中表达生活品味的绝佳地道句型。",
+      "memoryAndSpelling": "Breakdown: Elle (/ɛl/, she) + aime (/ɛm/, loves — silent -e) + les petits (/le pə.ti/, the little — both final -s and -t are silent!) + plaisirs (/plɛ.ziʁ/, pleasures — \"ai\" = /ɛ/, single \"s\" between vowels = /z/) + de la vie (/də la vi/, of life).",
+      "keyVocab": [
+        {
+          "fr": "Plaisir",
+          "ipa": "/plɛ.ziʁ/",
+          "en": "Pleasure",
+          "zh": "乐趣 / 荣幸"
+        },
+        {
+          "fr": "La vie",
+          "ipa": "/la vi/",
+          "en": "Life",
+          "zh": "生活 / 生命"
+        }
+      ]
+    },
+    {
+      "id": "cm-2",
+      "type": "Historic Speech 🏛️",
+      "source": "Appel du 18 juin 1940 (戴高乐将军《6月18日呼吁》演讲)",
+      "speaker": "Charles de Gaulle (President & Leader of Free France)",
+      "level": "A2–B1",
+      "french": "Quoi qu’il arrive, la flamme de la résistance française ne doit pas s’éteindre et ne s’éteindra pas.",
+      "ipa": "/kwa kil a.ʁiv | la flam də la ʁe.zis.tɑ̃s fʁɑ̃.sɛz nə dwa pa se.tɛ̃dʁ e nə se.tɛ̃.dʁa pa/",
+      "en": "Whatever happens, the flame of French resistance must not be extinguished and will not be extinguished.",
+      "zh": "无论发生什么，法兰西抵抗运动的火焰绝不能熄灭，也绝不会熄灭。",
+      "culturalContextEn": "Broadcast from BBC London on June 18, 1940, this is the most famous political speech in modern French history. Notice how De Gaulle uses rhythmic repetition (\"ne doit pas s’éteindre\" — present obligation / \"ne s’éteindra pas\" — future certainty) for rhetorical power.",
+      "culturalContextZh": "1940年6月18日戴高乐将军在伦敦BBC发表的这篇演讲是法国现代史上最著名的政治演说。法语政客演讲极度讲究节奏对称与重音递进：前半句用现在时 \"ne doit pas s’éteindre\"（绝不能熄灭），后半句用简单将来时 \"ne s’éteindra pas\"（绝不会熄灭），掷地有声。",
+      "memoryAndSpelling": "Spelling & Memory: \"Quoi\" = /kwa/ (qu=/k/ + oi=/wa/); \"Résistance\" shares the exact Latin root with English; \"ne ... pas\" wraps around the conjugated verb (\"doit\") to mean \"not\".",
+      "keyVocab": [
+        {
+          "fr": "La flamme",
+          "ipa": "/la flam/",
+          "en": "The flame",
+          "zh": "火焰"
+        },
+        {
+          "fr": "S’éteindre",
+          "ipa": "/se.tɛ̃dʁ/",
+          "en": "To go out / extinguish",
+          "zh": "熄灭"
+        }
+      ]
+    },
+    {
+      "id": "cm-3",
+      "type": "Literary & Cinema Masterpiece 🌟",
+      "source": "Le Petit Prince (《小王子》, Antoine de Saint-Exupéry)",
+      "speaker": "Le Renard (The Fox)",
+      "level": "A1–A2",
+      "french": "On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux.",
+      "ipa": "/ɔ̃ nə vwa bjɛ̃ ka.vɛk lə kœʁ | le.sɑ̃.sjɛl ɛ.tɛ̃.vi.zibl puʁ le.zjø/",
+      "en": "One sees clearly only with the heart. What is essential is invisible to the eyes.",
+      "zh": "只有用心才能看清。本质的东西用眼睛是看不见的。",
+      "culturalContextEn": "Every French person knows this quote by heart! Written by aviator-writer Saint-Exupéry, it teaches two crucial French structures: \"ne ... que\" (which means \"only\", not \"not\"!) and the irregular plural \"les yeux\" (/le.zjø/, the eyes, linked with a /z/ liaison!).",
+      "culturalContextZh": "这是法国人人皆知的国民金句！它包含两个超级实用的法语核心知识点：1) \"ne ... que\" 并不是否定，而是表示“仅仅、只有”（只用心才能看清）；2) \"les yeux\" (/le.zjø/，眼睛的复数) 是法语联诵的经典代表，les 的词尾 s 遇到 y 变成 /z/ 音！",
+      "memoryAndSpelling": "Memory trick: \"Essentiel\" and \"Invisible\" are cognates with English (spelled almost identically, just pronounced with French nasal vowels!). \"Cœur\" (/kœʁ/) = core/heart.",
+      "keyVocab": [
+        {
+          "fr": "Le cœur",
+          "ipa": "/lə kœʁ/",
+          "en": "The heart",
+          "zh": "心"
+        },
+        {
+          "fr": "Les yeux",
+          "ipa": "/le.zjø/",
+          "en": "The eyes",
+          "zh": "眼睛（复数）"
+        }
+      ]
+    },
+    {
+      "id": "cm-4",
+      "type": "Modern Cinema 🎬",
+      "source": "Intouchables (《触不可及》, 2011)",
+      "speaker": "Philippe & Driss (François Cluzet & Omar Sy)",
+      "level": "A1–A2",
+      "french": "Parfois, il faut regarder dans le monde des autres pour voir ce qui manque au sien.",
+      "ipa": "/paʁ.fwa | il fo ʁə.ɡaʁ.de dɑ̃ lə mɔ̃d de.zotʁ puʁ vwaʁ sə ki mɑ̃k o sjɛ̃/",
+      "en": "Sometimes, you have to look into other people’s world to see what is missing in your own.",
+      "zh": "有时候，你必须去看看别人的世界，才能发现自己的世界里缺了什么。",
+      "culturalContextEn": "\"Intouchables\" is one of France’s highest-grossing films of all time, based on a true story of friendship across social classes in Paris. It uses the super-common everyday expression \"Il faut + infinitive\" (One must / You have to...).",
+      "culturalContextZh": "《触不可及》是法国影史票房传奇，展现了跨越阶层的真挚友谊。句中的 \"Il faut + 动词原形\"（必须做某事/需要做某事）是法国人每天说上百遍的最高频口语结构！",
+      "memoryAndSpelling": "Pattern to memorize: \"Il faut\" (/il fo/, final -t is silent, au = /o/) + any verb in infinitive! E.g., \"Il faut parler\" (You must speak), \"Il faut manger\" (You must eat).",
+      "keyVocab": [
+        {
+          "fr": "Parfois",
+          "ipa": "/paʁ.fwa/",
+          "en": "Sometimes",
+          "zh": "有时候"
+        },
+        {
+          "fr": "Il faut",
+          "ipa": "/il fo/",
+          "en": "It is necessary / You have to",
+          "zh": "必须 / 需要"
+        }
+      ]
+    },
+    {
+      "id": "cm-5",
+      "type": "Contemporary Speech 🏛️",
+      "source": "Discours sur la Francophonie (马克龙总统关于法语与文化的演讲)",
+      "speaker": "Emmanuel Macron (President of France)",
+      "level": "A2–B1",
+      "french": "La langue française est notre maison commune, un espace de liberté et de création.",
+      "ipa": "/la lɑ̃ɡ fʁɑ̃.sɛz ɛ nɔ.tʁə mɛ.zɔ̃ kɔ.myn | œ̃.nɛs.pas də li.bɛʁ.te e də kʁe.a.sjɔ̃/",
+      "en": "The French language is our common home, a space of freedom and creation.",
+      "zh": "法语是我们共同的家园，一个充满自由与创造力的空间。",
+      "culturalContextEn": "Spoken across 5 continents by over 320 million people, French (\"la Francophonie\") is celebrated in political speeches for its precision and clarity. Notice how adjectives in French usually come AFTER the noun: \"maison commune\" (house common), \"langue française\" (language French).",
+      "culturalContextZh": "全球五大洲有超过3.2亿人使用法语。在这段演讲中，你可以直观看到法语最核心的语序特点：形容词通常放在名词【后面】（maison commune 共同的家园，langue française 法国的语言）。同时注意英文以 -tion 结尾的词（creation, nation, action）在法语里拼写几乎完全一样，只是重音在词尾读作 /sjɔ̃/！",
+      "memoryAndSpelling": "Cognate Super-Hack: Over 3,000 English words ending in \"-ty\" (liberty, university, city) become \"-té\" (/te/) in French (liberté, université, cité), and \"-tion\" stays \"-tion\" (/sjɔ̃/)!",
+      "keyVocab": [
+        {
+          "fr": "La maison",
+          "ipa": "/la mɛ.zɔ̃/",
+          "en": "The house / home",
+          "zh": "房子 / 家园"
+        },
+        {
+          "fr": "La liberté",
+          "ipa": "/la li.bɛʁ.te/",
+          "en": "Freedom / Liberty",
+          "zh": "自由"
+        }
+      ]
+    }
+  ]
+}

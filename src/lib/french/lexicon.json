@@ -1,0 +1,1185 @@
+{
+  "bonjour": {
+    "ipa": "/bɔ̃.ʒuʁ/",
+    "en": "Hello / Good morning",
+    "zh": "你好 / 早上好",
+    "pos": "Interjection",
+    "note": "Bon (good) + jour (day)"
+  },
+  "bonsoir": {
+    "ipa": "/bɔ̃.swaʁ/",
+    "en": "Good evening",
+    "zh": "晚上好",
+    "pos": "Interjection",
+    "note": "Bon (good) + soir (evening, oi=/wa/)"
+  },
+  "salut": {
+    "ipa": "/sa.ly/",
+    "en": "Hi / Bye (informal)",
+    "zh": "嗨 / 拜拜（朋友间）",
+    "pos": "Interjection",
+    "note": "Final -t is silent; u = /y/"
+  },
+  "merci": {
+    "ipa": "/mɛʁ.si/",
+    "en": "Thank you",
+    "zh": "谢谢",
+    "pos": "Interjection",
+    "note": "e before r in closed syllable = /ɛ/"
+  },
+  "beaucoup": {
+    "ipa": "/bo.ku/",
+    "en": "Very much / A lot",
+    "zh": "非常 / 很多",
+    "pos": "Adverb",
+    "note": "eau=/o/, ou=/u/, final -p is silent"
+  },
+  "oui": {
+    "ipa": "/wi/",
+    "en": "Yes",
+    "zh": "是的",
+    "pos": "Adverb",
+    "note": "ou+i glides into /wi/"
+  },
+  "non": {
+    "ipa": "/nɔ̃/",
+    "en": "No",
+    "zh": "不 / 不是",
+    "pos": "Adverb",
+    "note": "on = nasal vowel /ɔ̃/"
+  },
+  "je": {
+    "ipa": "/ʒə/",
+    "en": "I (1st person singular)",
+    "zh": "我（主语人称代词）",
+    "pos": "Pronoun",
+    "note": "Becomes j' before a vowel or silent h"
+  },
+  "j": {
+    "ipa": "/ʒ/",
+    "en": "I (elided form of Je before vowel)",
+    "zh": "我（Je 在元音前的省音形式）",
+    "pos": "Pronoun",
+    "note": "Elision: Je + vowel → J'"
+  },
+  "tu": {
+    "ipa": "/ty/",
+    "en": "You (informal singular)",
+    "zh": "你（亲近单数）",
+    "pos": "Pronoun",
+    "note": "Single u = front rounded vowel /y/"
+  },
+  "il": {
+    "ipa": "/il/",
+    "en": "He / It (masculine)",
+    "zh": "他 / 它（阳性）",
+    "pos": "Pronoun",
+    "note": "Impersonal 'Il y a' = There is/are"
+  },
+  "elle": {
+    "ipa": "/ɛl/",
+    "en": "She / It (feminine)",
+    "zh": "她 / 它（阴性）",
+    "pos": "Pronoun",
+    "note": "Double ll after e makes open /ɛ/"
+  },
+  "on": {
+    "ipa": "/ɔ̃/",
+    "en": "We (casual) / One / People",
+    "zh": "我们（口语常用）/ 人们",
+    "pos": "Pronoun",
+    "note": "Takes the exact same verb form as il/elle"
+  },
+  "nous": {
+    "ipa": "/nu/",
+    "en": "We / Us",
+    "zh": "我们",
+    "pos": "Pronoun",
+    "note": "ou = /u/, final -s silent (or /z/ in liaison)"
+  },
+  "vous": {
+    "ipa": "/vu/",
+    "en": "You (polite singular or plural)",
+    "zh": "您 / 你们",
+    "pos": "Pronoun",
+    "note": "ou = /u/, final -s links as /z/ before vowels"
+  },
+  "ils": {
+    "ipa": "/il/",
+    "en": "They (masculine or mixed group)",
+    "zh": "他们",
+    "pos": "Pronoun",
+    "note": "Sounds like /il/ before consonants, /il.z/ before vowels"
+  },
+  "elles": {
+    "ipa": "/ɛl/",
+    "en": "They (feminine plural)",
+    "zh": "她们",
+    "pos": "Pronoun",
+    "note": "Sounds like /ɛl/ before consonants, /ɛl.z/ before vowels"
+  },
+  "moi": {
+    "ipa": "/mwa/",
+    "en": "Me (stressed pronoun)",
+    "zh": "我（重读人称代词）",
+    "pos": "Pronoun",
+    "note": "oi = /wa/"
+  },
+  "toi": {
+    "ipa": "/twa/",
+    "en": "You (stressed pronoun)",
+    "zh": "你（重读人称代词）",
+    "pos": "Pronoun",
+    "note": "oi = /wa/, used in 'Et toi ?'"
+  },
+  "suis": {
+    "ipa": "/sɥi/",
+    "en": "am (from être: Je suis)",
+    "zh": "是（être 第一人称单数）",
+    "pos": "Verb (être)",
+    "note": "ui = /ɥi/, final -s silent"
+  },
+  "es": {
+    "ipa": "/ɛ/",
+    "en": "are (from être: Tu es)",
+    "zh": "是（être 第二人称单数）",
+    "pos": "Verb (être)",
+    "note": "Pronounced open /ɛ/"
+  },
+  "est": {
+    "ipa": "/ɛ/",
+    "en": "is (from être: Il/Elle/On est)",
+    "zh": "是（être 第三人称单数）",
+    "pos": "Verb (être)",
+    "note": "Pronounced open /ɛ/; -t links in liaison"
+  },
+  "sommes": {
+    "ipa": "/sɔm/",
+    "en": "are (from être: Nous sommes)",
+    "zh": "是（être 第一人称复数）",
+    "pos": "Verb (être)",
+    "note": "Final -es is silent"
+  },
+  "êtes": {
+    "ipa": "/ɛt/",
+    "en": "are (from être: Vous êtes)",
+    "zh": "是（être 第二人称复数/尊称）",
+    "pos": "Verb (être)",
+    "note": "Circumflex ê = /ɛ/, links as /vu.zɛt/"
+  },
+  "sont": {
+    "ipa": "/sɔ̃/",
+    "en": "are (from être: Ils/Elles sont)",
+    "zh": "是（être 第三人称复数）",
+    "pos": "Verb (être)",
+    "note": "on = nasal /ɔ̃/, final -t silent"
+  },
+  "ai": {
+    "ipa": "/e/",
+    "en": "have (from avoir: J'ai)",
+    "zh": "有（avoir 第一人称单数）",
+    "pos": "Verb (avoir)",
+    "note": "J'ai is pronounced /ʒe/"
+  },
+  "as": {
+    "ipa": "/a/",
+    "en": "have (from avoir: Tu as)",
+    "zh": "有（avoir 第二人称单数）",
+    "pos": "Verb (avoir)",
+    "note": "Final -s is silent"
+  },
+  "a": {
+    "ipa": "/a/",
+    "en": "has (from avoir: Il/Elle/On a)",
+    "zh": "有（avoir 第三人称单数）",
+    "pos": "Verb (avoir)",
+    "note": "Without accent = verb avoir; à with accent = to/at"
+  },
+  "avons": {
+    "ipa": "/a.vɔ̃/",
+    "en": "have (from avoir: Nous avons)",
+    "zh": "有（avoir 第一人称复数）",
+    "pos": "Verb (avoir)",
+    "note": "Nous avons links as /nu.za.vɔ̃/"
+  },
+  "avez": {
+    "ipa": "/a.ve/",
+    "en": "have (from avoir: Vous avez)",
+    "zh": "有（avoir 第二人称复数）",
+    "pos": "Verb (avoir)",
+    "note": "Vous avez links as /vu.za.ve/"
+  },
+  "ont": {
+    "ipa": "/ɔ̃/",
+    "en": "have (from avoir: Ils/Elles ont)",
+    "zh": "有（avoir 第三人称复数）",
+    "pos": "Verb (avoir)",
+    "note": "Ils ont links as /il.zɔ̃/"
+  },
+  "un": {
+    "ipa": "/œ̃/",
+    "en": "a / an / one (masculine)",
+    "zh": "一个（阳性不定冠词/数字1）",
+    "pos": "Article / Number",
+    "note": "Nasal vowel; links as /œ̃.n/ before vowels"
+  },
+  "une": {
+    "ipa": "/yn/",
+    "en": "a / an / one (feminine)",
+    "zh": "一个（阴性不定冠词）",
+    "pos": "Article",
+    "note": "u = /y/ + pronounced n"
+  },
+  "des": {
+    "ipa": "/de/",
+    "en": "some (plural indefinite article) / of the",
+    "zh": "一些（复数不定冠词）",
+    "pos": "Article",
+    "note": "Plural of un/une"
+  },
+  "le": {
+    "ipa": "/lə/",
+    "en": "the (masculine singular)",
+    "zh": "这/那（阳性单数定冠词）",
+    "pos": "Article",
+    "note": "Central rounded vowel /ə/"
+  },
+  "la": {
+    "ipa": "/la/",
+    "en": "the (feminine singular)",
+    "zh": "这/那（阴性单数定冠词）",
+    "pos": "Article",
+    "note": "Becomes l' before a vowel"
+  },
+  "l": {
+    "ipa": "/l/",
+    "en": "the (elided form of le/la before vowel)",
+    "zh": "定冠词 le/la 在元音前的省音形式",
+    "pos": "Article",
+    "note": "E.g. l'université, l'hôtel, l'eau"
+  },
+  "les": {
+    "ipa": "/le/",
+    "en": "the (plural definite article)",
+    "zh": "这/那些（复数定冠词）",
+    "pos": "Article",
+    "note": "Links as /le.z/ before a vowel (les amis)"
+  },
+  "du": {
+    "ipa": "/dy/",
+    "en": "some / of the (contraction of de + le)",
+    "zh": "部分冠词 / 的（de + le 缩合）",
+    "pos": "Article / Preposition",
+    "note": "u = /y/"
+  },
+  "au": {
+    "ipa": "/o/",
+    "en": "to the / at the (contraction of à + le)",
+    "zh": "去/在（à + le 的强制缩合形式）",
+    "pos": "Preposition",
+    "note": "au is always pronounced /o/"
+  },
+  "aux": {
+    "ipa": "/o/",
+    "en": "to the / at the (plural: à + les)",
+    "zh": "去/在（à + les 的复数缩合）",
+    "pos": "Preposition",
+    "note": "Final -x silent unless liaison"
+  },
+  "de": {
+    "ipa": "/də/",
+    "en": "of / from",
+    "zh": "……的 / 来自",
+    "pos": "Preposition",
+    "note": "Becomes d' before a vowel"
+  },
+  "d": {
+    "ipa": "/d/",
+    "en": "of / from (elided form of de)",
+    "zh": "介词 de 在元音前的省音",
+    "pos": "Preposition",
+    "note": "E.g. une carafe d'eau (/do/)"
+  },
+  "à": {
+    "ipa": "/a/",
+    "en": "to / at / in (before cities)",
+    "zh": "在 / 去（用于城市或地点前）",
+    "pos": "Preposition",
+    "note": "Grave accent distinguishes à (at/to) from a (has)"
+  },
+  "en": {
+    "ipa": "/ɑ̃/",
+    "en": "in / to / by",
+    "zh": "在……里 / 使用（语言/交通）",
+    "pos": "Preposition",
+    "note": "Nasal vowel /ɑ̃/"
+  },
+  "dans": {
+    "ipa": "/dɑ̃/",
+    "en": "in / inside",
+    "zh": "在……里面",
+    "pos": "Preposition",
+    "note": "an = /ɑ̃/, final -s silent"
+  },
+  "avec": {
+    "ipa": "/a.vɛk/",
+    "en": "with",
+    "zh": "和 / 带有",
+    "pos": "Preposition",
+    "note": "Final -c is pronounced (CaReFuL rule!)"
+  },
+  "pour": {
+    "ipa": "/puʁ/",
+    "en": "for / in order to (+ infinitive)",
+    "zh": "为了 / 给",
+    "pos": "Preposition",
+    "note": "ou = /u/ + French /ʁ/"
+  },
+  "sur": {
+    "ipa": "/syʁ/",
+    "en": "on / about",
+    "zh": "在……上面 / 关于",
+    "pos": "Preposition",
+    "note": "u = /y/ + /ʁ/"
+  },
+  "et": {
+    "ipa": "/e/",
+    "en": "and",
+    "zh": "和 / 与",
+    "pos": "Conjunction",
+    "note": "Always pronounced /e/; final -t NEVER links!"
+  },
+  "ou": {
+    "ipa": "/u/",
+    "en": "or",
+    "zh": "或者",
+    "pos": "Conjunction",
+    "note": "No accent = or; où with grave accent = where"
+  },
+  "où": {
+    "ipa": "/u/",
+    "en": "where",
+    "zh": "哪里",
+    "pos": "Adverb / Pronoun",
+    "note": "Grave accent on ù distinguishes it from 'ou' (or)"
+  },
+  "mais": {
+    "ipa": "/mɛ/",
+    "en": "but",
+    "zh": "但是",
+    "pos": "Conjunction",
+    "note": "ai = /ɛ/, final -s silent"
+  },
+  "parce": {
+    "ipa": "/paʁs/",
+    "en": "because (in 'parce que')",
+    "zh": "因为（构成 parce que）",
+    "pos": "Conjunction",
+    "note": "Parce que = /paʁs kə/"
+  },
+  "que": {
+    "ipa": "/kə/",
+    "en": "that / what / than",
+    "zh": "引导从句或疑问（什么/那）",
+    "pos": "Conjunction / Pronoun",
+    "note": "qu = /k/, becomes qu' before vowel"
+  },
+  "qu": {
+    "ipa": "/k/",
+    "en": "that / what (elided form of que)",
+    "zh": "que 在元音前的省音形式",
+    "pos": "Pronoun / Conjunction",
+    "note": "qu is always pronounced /k/"
+  },
+  "qui": {
+    "ipa": "/ki/",
+    "en": "who / which / that",
+    "zh": "谁 / 关系代词",
+    "pos": "Pronoun",
+    "note": "qu + i = /ki/"
+  },
+  "quoi": {
+    "ipa": "/kwa/",
+    "en": "what",
+    "zh": "什么",
+    "pos": "Pronoun",
+    "note": "qu (/k/) + oi (/wa/) = /kwa/"
+  },
+  "comment": {
+    "ipa": "/kɔ.mɑ̃/",
+    "en": "how / what (in Comment tu t'appelles)",
+    "zh": "如何 / 怎样",
+    "pos": "Adverb",
+    "note": "en = nasal /ɑ̃/, final -t silent (except in Comment allez-vous)"
+  },
+  "combien": {
+    "ipa": "/kɔ̃.bjɛ̃/",
+    "en": "how much / how many",
+    "zh": "多少（钱/数量）",
+    "pos": "Adverb",
+    "note": "om = /ɔ̃/ + bien = /bjɛ̃/"
+  },
+  "pourquoi": {
+    "ipa": "/puʁ.kwa/",
+    "en": "why",
+    "zh": "为什么",
+    "pos": "Adverb",
+    "note": "Pour (for) + quoi (what)"
+  },
+  "quand": {
+    "ipa": "/kɑ̃/",
+    "en": "when",
+    "zh": "什么时候",
+    "pos": "Adverb",
+    "note": "qu=/k/, an=/ɑ̃/, final -d silent"
+  },
+  "ne": {
+    "ipa": "/nə/",
+    "en": "not (part 1 of negation 'ne ... pas')",
+    "zh": "不（否定结构 ne...pas 的前半部分）",
+    "pos": "Adverb",
+    "note": "Becomes n' before a vowel"
+  },
+  "n": {
+    "ipa": "/n/",
+    "en": "not (elided form of ne before vowel)",
+    "zh": "否定词 ne 在元音前的省音",
+    "pos": "Adverb",
+    "note": "E.g. Je n'aime pas"
+  },
+  "pas": {
+    "ipa": "/pa/",
+    "en": "not (part 2 of negation 'ne ... pas')",
+    "zh": "不（否定结构后半部分）",
+    "pos": "Adverb",
+    "note": "Final -s is silent"
+  },
+  "plus": {
+    "ipa": "/ply/",
+    "en": "more (or no more)",
+    "zh": "更 / 更多",
+    "pos": "Adverb",
+    "note": "u = /y/"
+  },
+  "très": {
+    "ipa": "/tʁɛ/",
+    "en": "very",
+    "zh": "非常 / 很",
+    "pos": "Adverb",
+    "note": "è = /ɛ/, final -s silent"
+  },
+  "bien": {
+    "ipa": "/bjɛ̃/",
+    "en": "well / good",
+    "zh": "好 / 很好",
+    "pos": "Adverb",
+    "note": "-ien = nasal /jɛ̃/"
+  },
+  "aussi": {
+    "ipa": "/o.si/",
+    "en": "also / too",
+    "zh": "也",
+    "pos": "Adverb",
+    "note": "au = /o/, double ss = crisp /s/"
+  },
+  "peu": {
+    "ipa": "/pø/",
+    "en": "little / few (un peu = a little)",
+    "zh": "一点点（un peu）",
+    "pos": "Adverb",
+    "note": "eu in open syllable = /ø/"
+  },
+  "tout": {
+    "ipa": "/tu/",
+    "en": "all / everything / very",
+    "zh": "全部 / 一切",
+    "pos": "Pronoun / Adverb",
+    "note": "ou = /u/, final -t silent"
+  },
+  "tous": {
+    "ipa": "/tu/",
+    "en": "all / every (in 'tous les jours')",
+    "zh": "所有的 / 每一个",
+    "pos": "Adjective",
+    "note": "Silent -s when used as adjective (tous les jours)"
+  },
+  "ici": {
+    "ipa": "/i.si/",
+    "en": "here",
+    "zh": "这里",
+    "pos": "Adverb",
+    "note": "c before i = /s/"
+  },
+  "maintenant": {
+    "ipa": "/mɛ̃.tə.nɑ̃/",
+    "en": "now",
+    "zh": "现在",
+    "pos": "Adverb",
+    "note": "ain = /ɛ̃/, an = /ɑ̃/"
+  },
+  "parfois": {
+    "ipa": "/paʁ.fwa/",
+    "en": "sometimes",
+    "zh": "有时候",
+    "pos": "Adverb",
+    "note": "oi = /wa/, final -s silent"
+  },
+  "seulement": {
+    "ipa": "/sœl.mɑ̃/",
+    "en": "only / just",
+    "zh": "仅仅 / 只是",
+    "pos": "Adverb",
+    "note": "-ment = English -ly"
+  },
+  "lentement": {
+    "ipa": "/lɑ̃t.mɑ̃/",
+    "en": "slowly",
+    "zh": "慢地 / 缓慢地",
+    "pos": "Adverb",
+    "note": "lent (slow) + -ement (-ly)"
+  },
+  "ensemble": {
+    "ipa": "/ɑ̃.sɑ̃bl/",
+    "en": "together",
+    "zh": "一起 / 共同",
+    "pos": "Adverb",
+    "note": "Two nasal /ɑ̃/ vowels!"
+  },
+  "aujourd'hui": {
+    "ipa": "/o.ʒuʁ.dɥi/",
+    "en": "today",
+    "zh": "今天",
+    "pos": "Adverb",
+    "note": "au=/o/, ou=/u/, ui=/ɥi/"
+  },
+  "demain": {
+    "ipa": "/də.mɛ̃/",
+    "en": "tomorrow",
+    "zh": "明天",
+    "pos": "Adverb",
+    "note": "ain = nasal /ɛ̃/"
+  },
+  "bientôt": {
+    "ipa": "/bjɛ̃.to/",
+    "en": "soon (À bientôt = See you soon)",
+    "zh": "不久 / 很快",
+    "pos": "Adverb",
+    "note": "ô = /o/, final -t silent"
+  },
+  "aime": {
+    "ipa": "/ɛm/",
+    "en": "love / like (Je/Il/Elle aime)",
+    "zh": "喜欢 / 热爱（aimer 变位）",
+    "pos": "Verb (aimer)",
+    "note": "ai = /ɛ/, final -e silent"
+  },
+  "aimes": {
+    "ipa": "/ɛm/",
+    "en": "love / like (Tu aimes)",
+    "zh": "喜欢（Tu aimes）",
+    "pos": "Verb (aimer)",
+    "note": "Final -es is completely silent"
+  },
+  "adore": {
+    "ipa": "/a.dɔʁ/",
+    "en": "adore / love very much",
+    "zh": "非常喜爱 / 热爱",
+    "pos": "Verb (adorer)",
+    "note": "J'adore = /ʒa.dɔʁ/"
+  },
+  "parle": {
+    "ipa": "/paʁl/",
+    "en": "speak / speaks (from parler)",
+    "zh": "说 / 讲（parler 变位）",
+    "pos": "Verb (parler)",
+    "note": "Final -e is silent"
+  },
+  "parles": {
+    "ipa": "/paʁl/",
+    "en": "speak (Tu parles)",
+    "zh": "说（Tu parles）",
+    "pos": "Verb (parler)",
+    "note": "Final -es is silent"
+  },
+  "parlez": {
+    "ipa": "/paʁ.le/",
+    "en": "speak (Vous parlez)",
+    "zh": "说（Vous parlez）",
+    "pos": "Verb (parler)",
+    "note": "-ez ending is pronounced /e/"
+  },
+  "parlons": {
+    "ipa": "/paʁ.lɔ̃/",
+    "en": "speak (Nous parlons)",
+    "zh": "说（Nous parlons）",
+    "pos": "Verb (parler)",
+    "note": "-ons ending is nasal /ɔ̃/"
+  },
+  "parlent": {
+    "ipa": "/paʁl/",
+    "en": "speak (Ils/Elles parlent)",
+    "zh": "说（他们/她们说）",
+    "pos": "Verb (parler)",
+    "note": "Verb ending -ent is 100% SILENT!"
+  },
+  "parler": {
+    "ipa": "/paʁ.le/",
+    "en": "to speak (infinitive)",
+    "zh": "说话（动词原形）",
+    "pos": "Verb (Infinitive)",
+    "note": "-er infinitive ending = /e/"
+  },
+  "habite": {
+    "ipa": "/a.bit/",
+    "en": "live / lives (from habiter)",
+    "zh": "居住（habiter 变位）",
+    "pos": "Verb (habiter)",
+    "note": "Letter h is silent!"
+  },
+  "habites": {
+    "ipa": "/a.bit/",
+    "en": "live (Tu habites)",
+    "zh": "居住（Tu habites）",
+    "pos": "Verb (habiter)",
+    "note": "Silent h and silent -es"
+  },
+  "étudie": {
+    "ipa": "/e.ty.di/",
+    "en": "study / studies (from étudier)",
+    "zh": "学习 / 攻读",
+    "pos": "Verb (étudier)",
+    "note": "é=/e/, u=/y/"
+  },
+  "étudier": {
+    "ipa": "/e.ty.dje/",
+    "en": "to study (infinitive)",
+    "zh": "学习（动词原形）",
+    "pos": "Verb (Infinitive)",
+    "note": "-ier = /je/"
+  },
+  "travaille": {
+    "ipa": "/tʁa.vaj/",
+    "en": "work / works (from travailler)",
+    "zh": "工作 / 努力学习",
+    "pos": "Verb (travailler)",
+    "note": "ill after a = /j/ glide"
+  },
+  "apprends": {
+    "ipa": "/a.pʁɑ̃/",
+    "en": "learn / am learning (from apprendre)",
+    "zh": "学习（apprendre 变位）",
+    "pos": "Verb (apprendre)",
+    "note": "en = /ɑ̃/, final -ds silent"
+  },
+  "comprends": {
+    "ipa": "/kɔ̃.pʁɑ̃/",
+    "en": "understand (from comprendre)",
+    "zh": "理解 / 听懂",
+    "pos": "Verb (comprendre)",
+    "note": "om=/ɔ̃/, en=/ɑ̃/, final -ds silent"
+  },
+  "voudrais": {
+    "ipa": "/vu.dʁɛ/",
+    "en": "would like (polite conditional: Je voudrais)",
+    "zh": "想要（礼貌点单条件式）",
+    "pos": "Verb (vouloir)",
+    "note": "ou=/u/, ai=/ɛ/, final -s silent"
+  },
+  "veux": {
+    "ipa": "/vø/",
+    "en": "want (Je/Tu veux)",
+    "zh": "想要（vouloir 变位）",
+    "pos": "Verb (vouloir)",
+    "note": "eu = /ø/, final -x silent"
+  },
+  "peux": {
+    "ipa": "/pø/",
+    "en": "can / am able to (Je/Tu peux)",
+    "zh": "能够 / 可以（pouvoir 变位）",
+    "pos": "Verb (pouvoir)",
+    "note": "eu = /ø/, final -x silent"
+  },
+  "vais": {
+    "ipa": "/vɛ/",
+    "en": "go / am going to (Je vais)",
+    "zh": "去 / 将要（aller 第一人称）",
+    "pos": "Verb (aller)",
+    "note": "Used for Near Future: Je vais + infinitive"
+  },
+  "vas": {
+    "ipa": "/va/",
+    "en": "go / are going (Tu vas)",
+    "zh": "去 / 最近好吗（Tu vas）",
+    "pos": "Verb (aller)",
+    "note": "Final -s is silent"
+  },
+  "va": {
+    "ipa": "/va/",
+    "en": "goes / is going (Il/Elle/On va, Ça va)",
+    "zh": "去 / 进展（Ça va）",
+    "pos": "Verb (aller)",
+    "note": "On va = We go / Let's go"
+  },
+  "allez": {
+    "ipa": "/a.le/",
+    "en": "go / are doing (Vous allez)",
+    "zh": "去 / 您好吗（Comment allez-vous）",
+    "pos": "Verb (aller)",
+    "note": "-ez = /e/"
+  },
+  "faut": {
+    "ipa": "/fo/",
+    "en": "is necessary / must (in 'Il faut')",
+    "zh": "必须 / 需要（Il faut）",
+    "pos": "Verb (falloir)",
+    "note": "au = /o/, final -t silent"
+  },
+  "voit": {
+    "ipa": "/vwa/",
+    "en": "sees (Il/Elle/On voit)",
+    "zh": "看见（voir 变位）",
+    "pos": "Verb (voir)",
+    "note": "oi = /wa/, final -t silent"
+  },
+  "voir": {
+    "ipa": "/vwaʁ/",
+    "en": "to see",
+    "zh": "看 / 看见（动词原形）",
+    "pos": "Verb (Infinitive)",
+    "note": "oi = /wa/ + /ʁ/"
+  },
+  "regarder": {
+    "ipa": "/ʁə.ɡaʁ.de/",
+    "en": "to look at / to watch",
+    "zh": "观看 / 看",
+    "pos": "Verb (Infinitive)",
+    "note": "-er = /e/"
+  },
+  "regarde": {
+    "ipa": "/ʁə.ɡaʁd/",
+    "en": "look / am looking (Je regarde)",
+    "zh": "看（Je regarde seulement 我只是看看）",
+    "pos": "Verb (regarder)",
+    "note": "Final -e silent"
+  },
+  "appelle": {
+    "ipa": "/a.pɛl/",
+    "en": "call (in Je m'appelle = My name is)",
+    "zh": "称呼 / 叫（Je m'appelle 我叫）",
+    "pos": "Verb (appeler)",
+    "note": "ell = open /ɛl/"
+  },
+  "appelles": {
+    "ipa": "/a.pɛl/",
+    "en": "call (in Tu t'appelles)",
+    "zh": "叫（Tu t'appelles 你叫）",
+    "pos": "Verb (appeler)",
+    "note": "Final -es silent"
+  },
+  "français": {
+    "ipa": "/fʁɑ̃.sɛ/",
+    "en": "French (language or masculine adj.)",
+    "zh": "法语 / 法国的（阳性）",
+    "pos": "Noun / Adjective",
+    "note": "ç = /s/, ai = /ɛ/, final -s silent"
+  },
+  "française": {
+    "ipa": "/fʁɑ̃.sɛz/",
+    "en": "French (feminine adjective/noun)",
+    "zh": "法国的 / 法国女性（阴性）",
+    "pos": "Adjective / Noun",
+    "note": "Final -se sounds like voiced /z/!"
+  },
+  "chinois": {
+    "ipa": "/ʃi.nwa/",
+    "en": "Chinese (masculine)",
+    "zh": "中国的 / 中国人（阳性）",
+    "pos": "Adjective / Noun",
+    "note": "ch=/ʃ/, oi=/wa/, final -s silent"
+  },
+  "chinoise": {
+    "ipa": "/ʃi.nwaz/",
+    "en": "Chinese (feminine)",
+    "zh": "中国的 / 中国女性（阴性）",
+    "pos": "Adjective / Noun",
+    "note": "Adding -e wakes up the s as /z/!"
+  },
+  "anglais": {
+    "ipa": "/ɑ̃.ɡlɛ/",
+    "en": "English",
+    "zh": "英语 / 英国的",
+    "pos": "Noun / Adjective",
+    "note": "an=/ɑ̃/, ai=/ɛ/, final -s silent"
+  },
+  "étudiant": {
+    "ipa": "/e.ty.djɑ̃/",
+    "en": "university student (male)",
+    "zh": "大学生（男）",
+    "pos": "Noun",
+    "note": "Final -t is silent in masculine"
+  },
+  "étudiante": {
+    "ipa": "/e.ty.djɑ̃t/",
+    "en": "university student (female)",
+    "zh": "大学生（女）",
+    "pos": "Noun",
+    "note": "Final -te is pronounced /t/ in feminine"
+  },
+  "étudiants": {
+    "ipa": "/e.ty.djɑ̃/",
+    "en": "university students (plural)",
+    "zh": "大学生们",
+    "pos": "Noun (Plural)",
+    "note": "Final -ts is silent!"
+  },
+  "université": {
+    "ipa": "/y.ni.vɛʁ.si.te/",
+    "en": "university (feminine)",
+    "zh": "大学（阴性名词）",
+    "pos": "Noun (Fem.)",
+    "note": "-té suffix matches English -ty"
+  },
+  "bibliothèque": {
+    "ipa": "/bi.bli.jɔ.tɛk/",
+    "en": "library (feminine)",
+    "zh": "图书馆（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "False friend: librairie = bookstore, bibliothèque = library!"
+  },
+  "café": {
+    "ipa": "/ka.fe/",
+    "en": "coffee / café (masculine)",
+    "zh": "咖啡 / 咖啡馆（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "é = /e/"
+  },
+  "croissant": {
+    "ipa": "/kʁwa.sɑ̃/",
+    "en": "croissant (masculine)",
+    "zh": "牛角包 / 可颂（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "oi=/wa/, an=/ɑ̃/, final -t silent"
+  },
+  "croissants": {
+    "ipa": "/kʁwa.sɑ̃/",
+    "en": "croissants (plural)",
+    "zh": "牛角包（复数）",
+    "pos": "Noun (Plural)",
+    "note": "Final -ts is silent"
+  },
+  "baguette": {
+    "ipa": "/ba.ɡɛt/",
+    "en": "French baguette bread (feminine)",
+    "zh": "法式长棍面包（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "-ette ending is always feminine"
+  },
+  "fromage": {
+    "ipa": "/fʁɔ.maʒ/",
+    "en": "cheese (masculine)",
+    "zh": "奶酪（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "-age ending is usually masculine"
+  },
+  "eau": {
+    "ipa": "/o/",
+    "en": "water (feminine: l'eau)",
+    "zh": "水（阴性：l'eau）",
+    "pos": "Noun (Fem.)",
+    "note": "3 vowel letters E-A-U pronounced as a single /o/!"
+  },
+  "plat": {
+    "ipa": "/pla/",
+    "en": "dish / course (le plat du jour)",
+    "zh": "菜肴 / 主菜",
+    "pos": "Noun (Masc.)",
+    "note": "Final -t is silent"
+  },
+  "jour": {
+    "ipa": "/ʒuʁ/",
+    "en": "day",
+    "zh": "日子 / 白天",
+    "pos": "Noun (Masc.)",
+    "note": "ou = /u/ + /ʁ/"
+  },
+  "journée": {
+    "ipa": "/ʒuʁ.ne/",
+    "en": "day (duration, as in Bonne journée)",
+    "zh": "一天（强调全天时光）",
+    "pos": "Noun (Fem.)",
+    "note": "Bonne journée = Have a nice day!"
+  },
+  "vie": {
+    "ipa": "/vi/",
+    "en": "life (la vie)",
+    "zh": "生活 / 生命（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "Final -e is silent (C'est la vie !)"
+  },
+  "cœur": {
+    "ipa": "/kœʁ/",
+    "en": "heart (le cœur)",
+    "zh": "心 / 心脏（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "œu = front rounded vowel /œ/"
+  },
+  "yeux": {
+    "ipa": "/jø/",
+    "en": "eyes (plural of œil; les yeux = /le.zjø/)",
+    "zh": "眼睛（复数：les yeux）",
+    "pos": "Noun (Plural)",
+    "note": "Links with les as /le.zjø/"
+  },
+  "monde": {
+    "ipa": "/mɔ̃d/",
+    "en": "world / people (tout le monde = everyone)",
+    "zh": "世界 / 大家",
+    "pos": "Noun (Masc.)",
+    "note": "on = /ɔ̃/ + pronounced d"
+  },
+  "maison": {
+    "ipa": "/mɛ.zɔ̃/",
+    "en": "house / home (feminine)",
+    "zh": "房子 / 家（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "ai=/ɛ/, single s between vowels=/z/, on=/ɔ̃/"
+  },
+  "liberté": {
+    "ipa": "/li.bɛʁ.te/",
+    "en": "freedom / liberty (feminine)",
+    "zh": "自由（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "France's motto: Liberté, Égalité, Fraternité"
+  },
+  "flamme": {
+    "ipa": "/flam/",
+    "en": "flame (la flamme)",
+    "zh": "火焰（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "From De Gaulle's famous 1940 speech"
+  },
+  "résistance": {
+    "ipa": "/ʁe.zis.tɑ̃s/",
+    "en": "resistance (la résistance)",
+    "zh": "抵抗 / 抵抗运动（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "en/an = /ɑ̃/"
+  },
+  "essentiel": {
+    "ipa": "/e.sɑ̃.sjɛl/",
+    "en": "essential (l'essentiel = what is essential)",
+    "zh": "本质 / 核心事物",
+    "pos": "Noun / Adjective",
+    "note": "From Le Petit Prince"
+  },
+  "invisible": {
+    "ipa": "/ɛ̃.vi.zibl/",
+    "en": "invisible",
+    "zh": "看不见的 / 隐形的",
+    "pos": "Adjective",
+    "note": "in- prefix = nasal /ɛ̃/"
+  },
+  "plaisir": {
+    "ipa": "/plɛ.ziʁ/",
+    "en": "pleasure (Avec plaisir = With pleasure!)",
+    "zh": "乐趣 / 荣幸",
+    "pos": "Noun (Masc.)",
+    "note": "ai=/ɛ/, s between vowels=/z/"
+  },
+  "plaisirs": {
+    "ipa": "/plɛ.ziʁ/",
+    "en": "pleasures (les petits plaisirs)",
+    "zh": "小确幸 / 乐趣（复数）",
+    "pos": "Noun (Plural)",
+    "note": "Final -s is silent"
+  },
+  "petit": {
+    "ipa": "/pə.ti/",
+    "en": "small / little (masculine)",
+    "zh": "小的（阳性）",
+    "pos": "Adjective",
+    "note": "Final -t is silent"
+  },
+  "petits": {
+    "ipa": "/pə.ti/",
+    "en": "small / little (masculine plural)",
+    "zh": "小的（阳性复数）",
+    "pos": "Adjective",
+    "note": "Final -ts is silent"
+  },
+  "petite": {
+    "ipa": "/pə.tit/",
+    "en": "small / little (feminine)",
+    "zh": "小的（阴性）",
+    "pos": "Adjective",
+    "note": "Final -te is pronounced /t/"
+  },
+  "grand": {
+    "ipa": "/ɡʁɑ̃/",
+    "en": "big / tall / great (masculine)",
+    "zh": "大的 / 伟大的（阳性）",
+    "pos": "Adjective",
+    "note": "Final -d is silent"
+  },
+  "grande": {
+    "ipa": "/ɡʁɑ̃d/",
+    "en": "big / tall / great (feminine)",
+    "zh": "大的（阴性）",
+    "pos": "Adjective",
+    "note": "Final -de is pronounced /d/"
+  },
+  "bon": {
+    "ipa": "/bɔ̃/",
+    "en": "good (masculine)",
+    "zh": "好的 / 美味的（阳性）",
+    "pos": "Adjective",
+    "note": "Nasal vowel /ɔ̃/"
+  },
+  "bonne": {
+    "ipa": "/bɔn/",
+    "en": "good (feminine, as in Bonne journée)",
+    "zh": "好的（阴性：消除鼻化，读出 /n/）",
+    "pos": "Adjective",
+    "note": "Double nn denasalizes /ɔ̃/ into oral /ɔn/!"
+  },
+  "paris": {
+    "ipa": "/pa.ʁi/",
+    "en": "Paris (capital of France)",
+    "zh": "巴黎",
+    "pos": "Proper Noun",
+    "note": "Final -s is silent!"
+  },
+  "rue": {
+    "ipa": "/ʁy/",
+    "en": "street (feminine: une rue)",
+    "zh": "街道（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "u = /y/, final -e silent"
+  },
+  "hôtel": {
+    "ipa": "/o.tɛl/",
+    "en": "hotel (masculine: un hôtel)",
+    "zh": "酒店（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "Silent h, ô = /o/, final -l pronounced"
+  },
+  "gare": {
+    "ipa": "/ɡaʁ/",
+    "en": "train station (feminine: la gare)",
+    "zh": "火车站（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "a + /ʁ/"
+  },
+  "métro": {
+    "ipa": "/me.tʁo/",
+    "en": "subway / metro (masculine)",
+    "zh": "地铁（阳性）",
+    "pos": "Noun (Masc.)",
+    "note": "Short for Métropolitain"
+  },
+  "gauche": {
+    "ipa": "/ɡoʃ/",
+    "en": "left (à gauche = to the left)",
+    "zh": "左边（à gauche 向左）",
+    "pos": "Noun / Adj.",
+    "note": "au = /o/, ch = /ʃ/"
+  },
+  "droite": {
+    "ipa": "/dʁwat/",
+    "en": "right (à droite = to the right)",
+    "zh": "右边（à droite 向右）",
+    "pos": "Noun / Adj.",
+    "note": "oi = /wa/"
+  },
+  "droit": {
+    "ipa": "/dʁwa/",
+    "en": "straight (tout droit = straight ahead)",
+    "zh": "直的（tout droit 一直往前）",
+    "pos": "Adverb / Adj.",
+    "note": "Final -t is silent"
+  },
+  "faim": {
+    "ipa": "/fɛ̃/",
+    "en": "hunger (J'ai faim = I am hungry)",
+    "zh": "饥饿（J'ai faim 我饿了）",
+    "pos": "Noun (Fem.)",
+    "note": "aim = nasal /ɛ̃/"
+  },
+  "soif": {
+    "ipa": "/swaf/",
+    "en": "thirst (J'ai soif = I am thirsty)",
+    "zh": "口渴（J'ai soif 我渴了）",
+    "pos": "Noun (Fem.)",
+    "note": "oi = /wa/, final -f pronounced"
+  },
+  "famille": {
+    "ipa": "/fa.mij/",
+    "en": "family (ma famille)",
+    "zh": "家庭 / 家人（阴性）",
+    "pos": "Noun (Fem.)",
+    "note": "ill after vowel = /j/ glide"
+  },
+  "père": {
+    "ipa": "/pɛʁ/",
+    "en": "father (mon père)",
+    "zh": "父亲 / 爸爸",
+    "pos": "Noun (Masc.)",
+    "note": "è = open /ɛ/"
+  },
+  "mère": {
+    "ipa": "/mɛʁ/",
+    "en": "mother (ma mère)",
+    "zh": "母亲 / 妈妈",
+    "pos": "Noun (Fem.)",
+    "note": "è = open /ɛ/"
+  },
+  "frère": {
+    "ipa": "/fʁɛʁ/",
+    "en": "brother (mon frère)",
+    "zh": "兄弟",
+    "pos": "Noun (Masc.)",
+    "note": "è = open /ɛ/"
+  },
+  "sœur": {
+    "ipa": "/sœʁ/",
+    "en": "sister (ma sœur)",
+    "zh": "姐妹",
+    "pos": "Noun (Fem.)",
+    "note": "œu = /œ/"
+  },
+  "addition": {
+    "ipa": "/a.di.sjɔ̃/",
+    "en": "bill / check (l'addition)",
+    "zh": "账单（L'addition 买单）",
+    "pos": "Noun (Fem.)",
+    "note": "-tion = /sjɔ̃/"
+  },
+  "carte": {
+    "ipa": "/kaʁt/",
+    "en": "card / menu / map (par carte = by card)",
+    "zh": "银行卡 / 菜单 / 地图",
+    "pos": "Noun (Fem.)",
+    "note": "Par carte = by bank card"
+  },
+  "cours": {
+    "ipa": "/kuʁ/",
+    "en": "class / course (un cours)",
+    "zh": "课程 / 课堂",
+    "pos": "Noun (Masc.)",
+    "note": "ou = /u/, final -s silent"
+  },
+  "examen": {
+    "ipa": "/ɛɡ.za.mɛ̃/",
+    "en": "exam (un examen)",
+    "zh": "考试",
+    "pos": "Noun (Masc.)",
+    "note": "-en at end = nasal /ɛ̃/"
+  },
+  "félicitations": {
+    "ipa": "/fe.li.si.ta.sjɔ̃/",
+    "en": "congratulations!",
+    "zh": "恭喜 / 祝贺！",
+    "pos": "Noun (Plural)",
+    "note": "-tions = /sjɔ̃/"
+  }
+}

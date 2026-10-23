@@ -1,0 +1,5 @@
+export const auroraScenes=[
+ {src:'/images/aurora/tromso.jpg',place:'Tromsø, Norway',caption:'A winter sky above the Arctic circle.',author:'Andi Gentsch',authorUrl:'https://www.flickr.com/photos/75092131@N02/',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/',source:'https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Tromsø_Norway.jpg'},
+ {src:'/images/aurora/myvatn.jpg',place:'Mývatn, Iceland',caption:'Northern light over the lake country.',author:'Giles Laurent',authorUrl:'https://gileslaurent.com',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',source:'https://commons.wikimedia.org/wiki/File:037_Northern_lights_over_Mývatn_(Iceland)_Photo_by_Giles_Laurent.jpg'},
+ {src:'/images/aurora/thingvellir.jpg',place:'Þingvellir, Iceland',caption:'A green curtain over the national park.',author:'Carl Young',authorUrl:'https://commons.wikimedia.org/wiki/User:Riding_with_Carl',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',source:'https://commons.wikimedia.org/wiki/File:Iceland_Aurora_5.jpg'},
+];

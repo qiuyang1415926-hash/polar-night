@@ -1,0 +1,10 @@
+{
+  "photos": [
+    { "src": "/images/mountain.jpg", "title": "山川的来信", "english": "A LETTER FROM THE MOUNTAINS", "alt": "山峰、小屋与湖面倒影", "note": "湖水把山的轮廓，轻轻折叠。", "source": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e", "example": true },
+    { "src": "/images/forest.jpg", "title": "光的形状", "english": "THE SHAPE OF LIGHT", "alt": "阳光穿过葱郁的森林", "note": "在树木之间，看见光线的路径。", "source": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e", "example": true },
+    { "src": "/images/dawn.jpg", "title": "在黎明之前", "english": "BEFORE THE WORLD WAKES", "alt": "晨雾、山丘与柔和的日出", "note": "一天尚未展开，风景已先醒来。", "source": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8", "example": true }
+  ],
+  "videos": [
+    { "src": "/images/flower.mp4", "title": "花间，一次短暂的停留。", "description": "花朵与蜜蜂的无对白短片", "source": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", "sourceLabel": "MDN / CC0 来源", "example": true }
+  ]
+}

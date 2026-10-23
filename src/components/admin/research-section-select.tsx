@@ -1,0 +1,3 @@
+"use client";
+import type {ContentEntry,ResearchWork} from '@/lib/cms/documents';
+export function ResearchSectionSelect({entries,value,onChange}:{entries:ContentEntry[];value:string;onChange:(value:string)=>void}){const sections=entries.filter(entry=>entry.status!=='archived'&&(entry.document.data as ResearchWork).mode==='section');return <div className="topic-select"><select aria-label="所属趣味栏目" value={value} onChange={event=>onChange(event.target.value)}>{!sections.some(entry=>entry.slug===value)&&<option value={value}>{value?'原有栏目（当前不可用）':'请选择栏目'}</option>}{sections.map(entry=><option key={entry.id} value={entry.slug}>{entry.title}{entry.status==='draft'?'（草稿，须先发布）':''}</option>)}</select><small>栏目在“趣味”中添加、改名或排序。移除栏目会隐藏其下的前台内容，原内容仍保留在后台。</small></div>;}
