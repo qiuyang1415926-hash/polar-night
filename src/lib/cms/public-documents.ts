@@ -19,7 +19,7 @@ export const getPublicDocumentEntries=cache(async(kind:ContentKind)=>{
   return data.filter(row=>row.slug!==manifestSlug(kind)).flatMap(row=>{const document=parseDocument(kind,row.body);return document?[{slug:row.slug,document,addedAt:row.slug.includes("-default-")?null:row.created_at as string}]:[];}).sort((a,b)=>a.document.order-b.document.order);
  }catch{return fallback();}
 });
-export async function getPublishedResources(){const [topics,entries]=await Promise.all([getPublicTopics(),getPublicDocumentEntries("resource")]);return entries.map(entry=>({...entry.document.data as Resource,slug:entry.slug,category:topicLabel((entry.document.data as Resource).category,topics)}));}
+export async function getPublishedResources(){const [topics,entries]=await Promise.all([getPublicTopics(),getPublicDocumentEntries("resource")]);return entries.map(entry=>({...entry.document.data as Resource,slug:entry.slug,fileUrl:(entry.document.data as Resource).objectPath?`/api/resources/${entry.slug}`:undefined,category:topicLabel((entry.document.data as Resource).category,topics)}));}
 export async function getPublishedVideos(){return (await getPublicDocumentEntries("video")).map(entry=>entry.document.data as Video);}
 export async function getPublicProfile():Promise<Profile|null>{return (await getPublicDocumentEntries("profile"))[0]?.document.data as Profile??null;}
 export async function getPublishedAlbums():Promise<PublicAlbum[]>{return (await getPublicDocumentEntries("album")).map(entry=>({...entry.document.data as Album,slug:entry.slug,order:entry.document.order}));}

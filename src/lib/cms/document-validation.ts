@@ -1,3 +1,4 @@
+import {resourceFilePath} from "./resource-file";
 import {experimentSection,ideasSection} from "../research";
 import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
@@ -58,9 +59,11 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
  }else if(kind==="resource"){
   const url=field("url","资源网址",2000,false);if(url&&!safeExternalUrl(url))throw new InputError("资源网址请填写完整的 HTTPS 地址。");
   const body=data.body===undefined?"":field("body","资料正文",100000,false),title=field("title","资源名称",180);
-  if(!url&&!body)throw new InputError("请填写资源网址或资料正文，至少选择一种。");
+  const objectPath=data.objectPath===undefined?"":field("objectPath","PDF 文件",160,false);
+  if(objectPath&&!resourceFilePath.test(objectPath))throw new InputError("PDF 文件路径不正确。");
+  if(!url&&!body&&!objectPath)throw new InputError("请上传 PDF、填写资源网址或资料正文，至少选择一种。");
   const description=data.description===undefined?"":field("description","资源介绍",1000,false);
-  result={title,description:description||articleExcerpt(body,title),category:field("category","资源分类",60),label:data.label===undefined?"":field("label","语言或标签",100,false),url,...(body?{body}:{})};
+  result={title,description:description||articleExcerpt(body,title),category:field("category","资源分类",60),label:data.label===undefined?"":field("label","语言或标签",100,false),url,...(objectPath?{objectPath}:{}),...(body?{body}:{})};
  }else if(kind==="video"){
   const src=field("src","视频地址",2000);if(!safeMediaUrl(src,"video")&&!safeExternalUrl(src))throw new InputError("请填写 HTTPS 视频网址，或 /images/ 下的 MP4 / WebM 路径。");
   const poster=field("poster","封面地址",2000,false);if(poster&&!safeMediaUrl(poster,"image"))throw new InputError("封面请使用已发布照片地址或 HTTPS 图片直链。");

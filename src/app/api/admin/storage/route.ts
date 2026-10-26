@@ -5,7 +5,7 @@ export async function GET(){try{
  const {client,user}=await requireAdmin();
  const cloud=imageKitConfig();
  const imagekit=cloud?await imageKitUsage(user.id).catch(()=>({usedBytes:null,fileCount:null,error:"ImageKit 已启用，空间统计暂时不可用；请在控制台查看额度。"})):null;
- const buckets=await Promise.all(["site-media","site-audio","site-community"].map(async bucket=>{
+ const buckets=await Promise.all(["site-media","site-audio","site-community","site-resources"].map(async bucket=>{
   let usedBytes=0,fileCount=0;const folders=[""];
   while(folders.length){
    const prefix=folders.shift()!;

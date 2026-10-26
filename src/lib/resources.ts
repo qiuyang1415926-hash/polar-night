@@ -1,4 +1,4 @@
-export type Resource = { title: string; category: string; description: string; url: string; label: string; body?: string; slug?: string };
+export type Resource = { title: string; category: string; description: string; url: string; label: string; body?: string; slug?: string; objectPath?: string; fileUrl?: string };
 export const defaultResources: Resource[] = [
  { title: "MIT OpenCourseWare", category: "课程", description: "开放的大学课程资料，从数学、物理到计算机科学。适合沿着课程提纲系统学习。", url: "https://ocw.mit.edu/", label: "EN / 开放课程" },
  { title: "Quanta Magazine", category: "阅读", description: "关于数学、物理、生物与计算机科学的报道，为好奇心打开新的窗口。", url: "https://www.quantamagazine.org/", label: "EN / 科学阅读" },

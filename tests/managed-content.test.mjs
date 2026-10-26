@@ -115,3 +115,23 @@ test('resources publish rich Markdown without a URL and retain older link entrie
  assert.throws(()=>validateDocument('resource',{data:{title:'空白',category:'数学',url:'',body:''},order:0}));
  const old=validateDocument('resource',{data:defaultResources[0],order:0});assert.equal('body' in old.data,false);
 });
+
+
+test('PDF resources preserve attachments and remain compatible with link and text resources',()=>{
+ const objectPath='de80d2db-26c4-4899-a860-7dc211e0ffe2/ae80d2db-26c4-4899-a860-7dc211e0ffe2.pdf';
+ const data={title:'讲义',category:'物理',description:'',label:'PDF',url:'',objectPath};
+ const document=validateDocument('resource',{data,order:0});
+ assert.equal(document.data.objectPath,objectPath);
+ assert.deepEqual(parseDocument('resource',JSON.stringify(document)),document);
+ assert.equal(validateDocument('resource',{data:{...data,body:'说明',url:'https://example.com'},order:0}).data.body,'说明');
+ for(const path of ['../private.pdf',objectPath.replace('.pdf','.html'),'https://example.com/file.pdf'])assert.throws(()=>validateDocument('resource',{data:{...data,objectPath:path},order:0}));
+ assert.throws(()=>validateDocument('resource',{data:{...data,objectPath:''},order:0}));
+ assert.equal(validateDocument('resource',{data:{...data,objectPath:undefined,body:'正文'},order:0}).data.body,'正文');
+});
+
+test('PDF upload checks the actual file header',async()=>{
+ const {isPdf}=await import('../src/lib/cms/resource-file.ts');
+ const bytes=value=>new TextEncoder().encode(value);
+ for(const value of ['%PDF-1.4\n','%PDF-1.7\r\n','%PDF-2.0\n'])assert.equal(isPdf(bytes(value)),true);
+ for(const value of ['', '<html>fake.pdf</html>', '%PDF-broken', '%PDF-1.7junk', 'PK archive'])assert.equal(isPdf(bytes(value)),false);
+});

@@ -1,0 +1,5 @@
+import {requireAdmin,AccessError} from '@/lib/cms/admin';
+import {fail} from '@/lib/cms/http';
+import {validId} from '@/lib/cms/validation';
+import {parseDocument} from '@/lib/cms/document-validation';
+export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){try{const {client}=await requireAdmin();const {id}=await params;if(!validId(id))throw new AccessError(404,'PDF不存在。');const {data}=await client.from('site_posts').select('body').eq('id',id).eq('category','cms:resource').maybeSingle();const document=data?parseDocument('resource',data.body):null;if(!document||!('objectPath' in document.data)||!document.data.objectPath)throw new AccessError(404,'PDF文件不存在。');const signed=await client.storage.from('site-resources').createSignedUrl(document.data.objectPath,300);if(signed.error)throw new AccessError(503,'PDF暂时无法预览。');return new Response(null,{status:307,headers:{Location:signed.data.signedUrl,'Cache-Control':'private, no-store'}});}catch(error){return fail(error);}}
