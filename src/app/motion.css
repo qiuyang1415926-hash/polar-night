@@ -181,3 +181,41 @@ html[data-locale="en"] .closing-quotation blockquote { font-style: italic; }
 /* The rounded face draws ’ “ ” … at CJK full width; English text borrows Latin punctuation. */
 @font-face { font-family: PolarLatinPunct; src: local("Avenir Next"), local("Helvetica Neue"), local("Segoe UI"), local("Roboto"), local("Arial"); unicode-range: U+2018-201D, U+2026; }
 html[data-locale="en"] { --round: "PolarLatinPunct", "PolarRounded", "Yuanti SC", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "PingFang SC", sans-serif; --sans: var(--round); --heading: var(--round); --serif: var(--round); }
+
+/* ---- Navigation feel ---------------------------------------------------------- */
+html.smooth-scroll { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+/* Route progress: creeps toward the end while waiting, completes and fades when the page arrives. */
+.route-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 2px; pointer-events: none; transform-origin: 0 50%; scale: 0 1; opacity: 0; background: var(--foreground); }
+.route-progress[data-state="loading"] { opacity: .85; scale: .86 1; transition: scale 9s cubic-bezier(.08, .7, .1, 1), opacity .2s ease; }
+.route-progress[data-state="done"] { opacity: 0; scale: 1 1; transition: scale .3s ease, opacity .4s ease .25s; }
+
+/* View transitions: on navigation only named elements travel (a list title growing into its
+   article heading); everything else swaps and plays its own entrance. The circular reveal belongs
+   to theme switching alone. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+html[data-theme-switching]::view-transition-old(root) { animation: polar-out .5s ease both; }
+html[data-theme-switching]::view-transition-new(root) { animation: polar-in .8s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(.morph) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-image-pair(.morph) { animation-name: via-blur; }
+@keyframes via-blur { 35% { filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ---- Titles that arrive a character at a time -------------------------------------- */
+.split-word, .split-char { display: inline-block; }
+.split-word { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .split-char { animation: char-rise .95s var(--ease-out) both; animation-delay: calc(min(var(--i), 28) * 30ms + 60ms); }
+  .page-intro .title-dot { display: inline-block; animation: dot-drop .8s var(--ease-spring) .55s both; }
+  .page-intro .eyebrow, .page-intro .intro-description { animation: rise-in .9s var(--ease-out) .3s both; }
+}
+@keyframes char-rise { from { opacity: 0; translate: 0 .5em; } to { opacity: 1; translate: none; } }
+@keyframes dot-drop { from { opacity: 0; translate: 0 -.6em; } to { opacity: 1; translate: none; } }
+
+/* ---- Images develop as they scroll in ------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.media-tile-image, .album-story-cover, .elaina-cover) { animation: develop linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes develop { from { clip-path: inset(12% 7% 0 7% round 24px); opacity: .25; } to { clip-path: inset(0 round 0); opacity: 1; } }

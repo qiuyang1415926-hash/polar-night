@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getPublishedArticles } from "@/lib/cms/public";
 import { getTranslator } from "@/lib/i18n-server";
 import { readingLabel } from "@/lib/i18n";
+import { Morph, morphName } from "@/components/site/morph";
 export const dynamic="force-dynamic";
 import { ArticleBody } from "@/components/article-body";
 
@@ -23,7 +24,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   const next = articles.length>1 ? articles[(articles.indexOf(article)+1)%articles.length] : null;
   return <article className="reading-page">
     <Link href="/writing" className="text-link">{t("← 返回全部文字", "← All writing")}</Link>
-    <header><h1>{article.title}</h1><p className="article-date">{article.date} · {readingLabel(article.readingTime, locale)}</p></header>
+    <header><Morph name={morphName("article", article.slug)}><h1>{article.title}</h1></Morph><p className="article-date">{article.date} · {readingLabel(article.readingTime, locale)}</p></header>
     {locale==="en"&&/\p{Script=Han}/u.test(article.title+article.excerpt)&&<p className="language-note">This piece is written in Chinese.</p>}
     <p className="article-lead">{article.excerpt}</p>
     <ArticleBody body={article.body}/>

@@ -14,6 +14,7 @@ import {HeroInk} from "@/components/site/hero-ink";
 import {HeroSky} from "@/components/site/hero-sky";
 import {SectionSymbol} from "@/components/site/section-symbol";
 import {Term} from "@/components/site/term";
+import {Morph,morphName} from "@/components/site/morph";
 export const dynamic="force-dynamic";
 export default async function Home(){
  const [{locale,t},home,activity,allArticles]=await Promise.all([getTranslator(),getPublicHome(),getSiteIndex(),getPublishedArticles()]);
@@ -33,7 +34,7 @@ export default async function Home(){
    <div className="path-list">{sections.map(section=><article className="path-row" key={section.href}><span className="path-number">{section.number}</span><h3><Term name={section.title}/></h3><Link className="path-destination" href={section.href}><p>{locale==="en"?<><span className="path-kicker">{section.navEn}</span>{section.description}</>:section.description}</p><span className="path-arrow" aria-hidden="true">↗</span><span className="sr-only">{t(`进入${section.nav}`,`Go to ${section.navEn}`)}</span></Link></article>)}</div>
   </section>
   <section className="section-block selected"><div className="section-heading"><h2 className="section-title-symbol"><Term name="星轨"/><SectionSymbol kind="orbit"/></h2></div>
-   <div className="featured-grid">{articles[0]?<Link href={`/writing/${articles[0].slug}`} className="featured-writing"><span className="featured-kicker">{t("最新文字","Latest writing")} · {articles[0].date}</span><h3>{articles[0].title}</h3><p>{articles[0].excerpt}</p><span className="text-link home-action">Read <span aria-hidden="true">↗</span></span></Link>:<Link href="/writing" className="featured-writing"><h3>{t("在晨昏之间，留一页文字","A page, kept between dusk and dawn")}</h3><p>Some thoughts are best kept under a quiet sky.</p><span className="text-link home-action">Read <span aria-hidden="true">↗</span></span></Link>}
+   <div className="featured-grid">{articles[0]?<Link href={`/writing/${articles[0].slug}`} className="featured-writing"><span className="featured-kicker">{t("最新文字","Latest writing")} · {articles[0].date}</span><Morph name={morphName("article",articles[0].slug)}><h3>{articles[0].title}</h3></Morph><p>{articles[0].excerpt}</p><span className="text-link home-action">Read <span aria-hidden="true">↗</span></span></Link>:<Link href="/writing" className="featured-writing"><h3>{t("在晨昏之间，留一页文字","A page, kept between dusk and dawn")}</h3><p>Some thoughts are best kept under a quiet sky.</p><span className="text-link home-action">Read <span aria-hidden="true">↗</span></span></Link>}
     <Link href="/research#life" className="featured-research"><div className="pixel-art" aria-hidden="true">{Array.from({length:40},(_,i)=><span key={i} className={[4,10,12,18,19,20,27,28].includes(i)?'lit':''} style={{animationDelay:`${(i%8)*90+Math.floor(i/8)*60}ms`}}/>)}</div><h3>{t("简单规则，无限可能","Simple rules, endless possibilities")}</h3><span className="text-link home-action">Play <span aria-hidden="true">↗</span></span></Link>
    </div>
   </section>
