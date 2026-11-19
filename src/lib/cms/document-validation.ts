@@ -86,7 +86,7 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const extra:Record<string,string>={};for(const key of ["heroImage","heroAlt","heroCaption","photoGallery"]){extra[key]=typeof data[key]==="string"?field(key,key,key==="photoGallery"?20000:2000,false):"";}
   if(extra.heroImage&&!safeMediaUrl(extra.heroImage,"image"))throw new InputError("首页图片请使用照片库或 HTTPS 图片直链。");
   const gallery=extra.photoGallery.split(/\n/).map(line=>line.trim()).filter(Boolean);if(gallery.length>20||gallery.some(url=>!safeMediaUrl(url,"image")))throw new InputError("关于照片最多 20 张，每行一个照片地址。");
-  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website};
+  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website,story:typeof data.story==="string"?field("story","更多关于我",20000,false):"",timeline:typeof data.timeline==="string"?field("timeline","时间线",5000,false):""};
  }
  const document:DocumentBody={version:1,kind,data:result,order:Number(raw.order)};
  if(JSON.stringify(document).length>100000)throw new InputError("内容过大，请精简代码或文字后保存。");

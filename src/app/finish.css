@@ -481,3 +481,27 @@ html:is([data-theme="dark"], [data-theme="blue"]) .motif-prism i { mix-blend-mod
 @keyframes chart-turn { to { rotate: 360deg; } }
 @keyframes orbit-moon { to { rotate: 360deg; } }
 html[data-locale="en"] .story-stamp { width: 66px; height: 66px; font-size: 9px; letter-spacing: .02em; text-align: center; line-height: 1.2; padding: 4px; }
+
+/* ---- About: story, timeline, photo wall ------------------------------------------- */
+.about-story { max-width: 720px; margin: 40px 0 10px; }
+.about-timeline { margin: 50px 0 20px; }
+.about-timeline ol { position: relative; list-style: none; margin: 20px 0 0; padding: 0 0 0 4px; }
+.about-timeline ol::before { content: ""; position: absolute; left: 118px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--line), color-mix(in srgb, var(--foreground) 30%, transparent), var(--line)); }
+.about-timeline li { display: grid; grid-template-columns: 100px 36px 1fr; align-items: baseline; padding: 10px 0; }
+.about-timeline-when { font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.about-timeline-star { justify-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 0 4px var(--background), 0 0 14px color-mix(in srgb, var(--foreground) 40%, transparent); }
+.about-timeline-what { font-size: 15px; line-height: 1.8; }
+@media (prefers-reduced-motion: no-preference) { .about-timeline li { animation: rise-in .7s var(--ease-out) both; animation-delay: calc(var(--i) * 90ms); } }
+.about-gallery { margin: 50px 0 20px; }
+.about-masonry { columns: 3 240px; column-gap: 16px; margin-top: 20px; }
+.about-masonry button { display: block; width: 100%; margin: 0 0 16px; overflow: hidden; border-radius: 18px; break-inside: avoid; animation: rise-in .7s var(--ease-out) both; }
+.about-masonry img { width: 100%; height: auto; transition: scale .8s var(--ease-out); }
+.about-masonry button:hover img { scale: 1.04; }
+.about-lightbox { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 22px; background: #05070d; color: #fff; overflow: hidden; }
+.about-lightbox::backdrop { background: rgb(5 7 13 / .82); backdrop-filter: blur(6px); }
+.about-lightbox figure { margin: 0; animation: pop-in .3s var(--ease-out) both; }
+.about-lightbox img { width: 100%; height: auto; max-height: 84vh; object-fit: contain; }
+.about-lightbox figcaption { padding: 10px; text-align: center; font-size: 12px; opacity: .7; }
+.about-lightbox-prev, .about-lightbox-next { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .12); color: #fff; font-size: 18px; }
+.about-lightbox-prev { left: 14px; } .about-lightbox-next { right: 14px; }
+@media (max-width: 600px) { .about-timeline ol::before { left: 76px; } .about-timeline li { grid-template-columns: 60px 32px 1fr; } }
