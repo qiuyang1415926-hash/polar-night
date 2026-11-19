@@ -132,3 +132,13 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .owner-edit:hover { color: var(--background); translate: 0 -2px; }
 .studio-editor:has(.studio-split) { max-width: min(1280px, 100%); }
 .studio-fields select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: var(--panel) var(--chevron) right 16px center / 10px 6px no-repeat; }
+
+/* ---- Aurora theme: a drawn sky ------------------------------------------------- */
+/* Without WebGL this gradient is the sky; with it, the canvas covers it completely. */
+.aurora-scene { background: radial-gradient(120% 70% at 40% 62%, rgb(40 190 130 / .22), transparent 60%), radial-gradient(90% 50% at 70% 40%, rgb(150 90 190 / .14), transparent 60%), linear-gradient(#03101a, #072029 70%, #04141a); }
+.aurora-canvas { mix-blend-mode: normal; filter: none; opacity: 1; image-rendering: auto; }
+/* Only a light veil toward the bottom, where reading happens; the sky above stays clear. */
+.aurora-shade { background: linear-gradient(180deg, transparent 0 45%, rgb(3 14 18 / .35) 100%); }
+html[data-theme="aurora"] .site-header { background: rgb(5 20 26 / .62); backdrop-filter: blur(18px) saturate(1.2); }
+html[data-theme="aurora"] :is(.home-introduction, .featured-writing, .featured-research, .letter, .home-mailbox, .content-entry, .life-experiment) { background: rgb(8 30 37 / .5); border-color: rgb(160 230 210 / .14); }
+html[data-theme="aurora"] .hero-sky { display: none; }
