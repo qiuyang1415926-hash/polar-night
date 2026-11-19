@@ -29,7 +29,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
     {locale==="en"&&/\p{Script=Han}/u.test(article.title+article.excerpt)&&<p className="language-note">This piece is written in Chinese.</p>}
     <p className="article-lead">{article.excerpt}</p>
     <ArticleBody body={article.body}/><OwnerEdit slug={article.slug}/>
-    <div className="article-end"><span>{t("— 全文完 —", "— fin —")}</span><p>{article.example ? t("本文为网站示例创作，供展示阅读体验。", "A sample piece, written to show the reading experience.") : t("谢谢你在这里，停留了一会儿。", "Thank you for staying a while.")}</p></div>
+    <div className="article-end"><span>{t("全文完", "fin")}</span><p>{article.example ? t("本文为网站示例创作，供展示阅读体验。", "A sample piece, written to show the reading experience.") : t("谢谢你在这里，停留了一会儿。", "Thank you for staying a while.")}</p></div>
     {next && <Link className="next-article" href={`/writing/${next.slug}`}><span className="eyebrow">{t("继续阅读", "Keep reading")}</span><h2>{next.title} ↗</h2></Link>}
   </article>;
 }

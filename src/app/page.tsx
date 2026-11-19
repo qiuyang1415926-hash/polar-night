@@ -15,16 +15,18 @@ import {HeroSky} from "@/components/site/hero-sky";
 import {SectionSymbol} from "@/components/site/section-symbol";
 import {Term} from "@/components/site/term";
 import {Morph,morphName} from "@/components/site/morph";
+import {SkyPanel} from "@/components/home/sky-panel";
+import {Latest} from "@/components/home/latest";
 export const dynamic="force-dynamic";
 export default async function Home(){
  const [{locale,t},home,activity,allArticles]=await Promise.all([getTranslator(),getPublicHome(),getSiteIndex(),getPublishedArticles()]);
- const content=localizeHome(home,locale);
+ const content=localizeHome(home,locale),today=shanghaiDate(new Date().toISOString());
  const articles=allArticles.filter(post=>!isElainaPost(post));
  const lines=content.title.split('\n');
  return <>
   <section className="home-hero">
    <HeroSky/>
-   <HomeTools today={shanghaiDate(new Date().toISOString())} items={activity.filter(item=>item.date).map(item=>({...item,description:item.description.slice(0,item.kind==="随记"?10000:400)}))}/>
+   <HomeTools today={today} items={activity.filter(item=>item.date).map(item=>({...item,description:item.description.slice(0,item.kind==="随记"?10000:400)}))}/>
    <div className="hero-title-wrap"><h1>{lines.map((line,index)=><span className={index?'hero-title-line hero-emphasis':'hero-title-line'} key={index}>{line}</span>)}</h1><HeroInk/></div>
    <div className="hero-bottom"><p className="hero-english">{content.intro}</p><Link href="#explore" className="text-link hero-explore">Explore <span aria-hidden="true">↓</span></Link></div>
   </section>
@@ -38,6 +40,7 @@ export default async function Home(){
     <Link href="/research#life" className="featured-research"><div className="pixel-art" aria-hidden="true">{Array.from({length:40},(_,i)=><span key={i} className={[4,10,12,18,19,20,27,28].includes(i)?'lit':''} style={{animationDelay:`${(i%8)*90+Math.floor(i/8)*60}ms`}}/>)}</div><h3>{t("简单规则，无限可能","Simple rules, endless possibilities")}</h3><span className="text-link home-action">Play <span aria-hidden="true">↗</span></span></Link>
    </div>
   </section>
+  <section className="section-block home-now" aria-labelledby="home-now-title"><div className="section-heading"><h2 id="home-now-title">{t("此刻","Right now")}</h2><p className="section-aside">{t("天上与这里，最近发生的事","What's happening above, and here")}</p></div><div className="home-now-grid"><SkyPanel locale={locale}/><Latest items={activity} locale={locale} today={today}/></div></section>
   <section className="home-mailbox"><div><h2>{t("把一束微光，寄到这里。","Send a little light this way.")}</h2><p>A letter, a photograph, a small hello.</p></div><Link href="/mailbox" className="text-link home-action" aria-label={t("Write — 打开信箱","Write — open the mailbox")}>Write <span aria-hidden="true">↗</span></Link></section>
   <figure className="closing-quotation"><span className="quote-rule" aria-hidden="true"/><blockquote>{content.quote}</blockquote>{content.quoteBy&&<figcaption>— {content.quoteBy}</figcaption>}</figure>
  </>;
