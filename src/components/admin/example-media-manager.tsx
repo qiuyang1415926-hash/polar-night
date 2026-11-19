@@ -13,7 +13,7 @@ export function ExampleMediaManager({kind,onChange}:{kind:'photo'|'video';onChan
   const status=item.status==='archived'?'published':'archived';
   try{
    const result=await studioFetch<{items:LibraryItem[]}>('/api/admin/media/examples',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status})});
-   setItems(result.items);setNotice(status==='archived'?'已移入回收站，刷新影像页即可看到变化。':'已恢复到影像页。');await onChange?.();
+   setItems(result.items);setNotice(status==='archived'?'已移入回收站，影像页已同步更新。':'已恢复到影像页。');await onChange?.();
   }catch(error){setError(error instanceof Error?error.message:'操作失败，请重试。');}finally{setBusy(false);}
  }
  const visible=items.filter(item=>item.kind===kind&&item.status===filter);

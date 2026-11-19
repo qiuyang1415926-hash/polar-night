@@ -26,7 +26,7 @@ export function ExampleArticleManager() {
     try {
       const result = await studioFetch<{ items: ExampleArticleSummary[] }>("/api/admin/posts/examples", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: item.slug, status }) });
       setItems(result.items);
-      setNotice(status === "archived" ? "已移入回收站，刷新网站后不再展示；原文保留，可随时恢复。" : "已恢复显示，刷新网站即可看到。");
+      setNotice(status === "archived" ? "已移入回收站，网站已不再展示；原文保留，可随时恢复。" : "已恢复显示，网站已同步更新。");
     } catch (error) { setError(error instanceof Error ? error.message : "操作失败，请重试。"); }
     finally { setBusy(false); }
   }

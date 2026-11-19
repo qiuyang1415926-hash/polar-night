@@ -7,6 +7,7 @@ import { readingLabel } from "@/lib/i18n";
 import { Morph, morphName } from "@/components/site/morph";
 export const dynamic="force-dynamic";
 import { ArticleBody } from "@/components/article-body";
+import { OwnerEdit } from "@/components/owner-edit";
 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,7 +28,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
     <header><Morph name={morphName("article", article.slug)}><h1>{article.title}</h1></Morph><p className="article-date">{article.date} · {readingLabel(article.readingTime, locale)}</p></header>
     {locale==="en"&&/\p{Script=Han}/u.test(article.title+article.excerpt)&&<p className="language-note">This piece is written in Chinese.</p>}
     <p className="article-lead">{article.excerpt}</p>
-    <ArticleBody body={article.body}/>
+    <ArticleBody body={article.body}/><OwnerEdit slug={article.slug}/>
     <div className="article-end"><span>{t("— 全文完 —", "— fin —")}</span><p>{article.example ? t("本文为网站示例创作，供展示阅读体验。", "A sample piece, written to show the reading experience.") : t("谢谢你在这里，停留了一会儿。", "Thank you for staying a while.")}</p></div>
     {next && <Link className="next-article" href={`/writing/${next.slug}`}><span className="eyebrow">{t("继续阅读", "Keep reading")}</span><h2>{next.title} ↗</h2></Link>}
   </article>;

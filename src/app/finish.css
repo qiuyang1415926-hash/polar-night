@@ -82,3 +82,53 @@ html[data-theme="dark"] body::after { opacity: .07; filter: invert(1); }
 html[data-theme="aurora"] body::after { display: none; }
 @media print { body::after { display: none; } }
 .search-field { border: 0; }
+
+/* ==========================================================================
+   Studio — faster everyday management
+   ========================================================================== */
+.studio-shortcut-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 26px; font-size: 12px; color: var(--muted); }
+.studio-save-actions .studio-shortcut-hint { margin: 0 0 0 auto; }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; margin-left: 8px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--panel); font: 500 11px/1 var(--sans); color: var(--foreground); }
+.studio-shortcut-hint kbd:first-child { margin-left: 0; }
+.filter-count { margin-left: 7px; font-size: 11px; opacity: .55; }
+.studio-search { margin-left: auto; min-width: min(260px, 100%); }
+.studio-search input { width: 100%; }
+/* Confirmations float near the bottom of the screen, so they're seen wherever you are. */
+.studio .journey-notice[role="status"], .studio-editor .journey-notice[role="status"] { position: sticky; bottom: 22px; z-index: 5; width: fit-content; max-width: min(640px, 100%); margin: 18px auto; padding: 12px 20px; border-radius: var(--pill); background: var(--foreground); color: var(--background); border: 0; box-shadow: 0 18px 40px -20px rgb(0 0 0 / .55); animation: rise-in .45s var(--ease-out) both; }
+
+/* Drag photos anywhere onto the studio. */
+.studio { position: relative; }
+.studio-drop-hint { position: absolute; inset: -12px; z-index: 6; display: grid; place-items: center; border: 2px dashed color-mix(in srgb, var(--foreground) 45%, transparent); border-radius: var(--card); background: color-mix(in srgb, var(--background) 82%, transparent); backdrop-filter: blur(4px); font-size: 20px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.studio.is-dropping .studio-drop-hint { opacity: 1; }
+
+/* Editor: restore banner, preview modes, side-by-side writing. */
+.studio-restore { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.studio-restore p { margin: 0 auto 0 0; font-size: 14px; }
+.studio-preview-modes { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); }
+.studio-preview-modes button { padding: 7px 14px; border-radius: var(--pill); font-size: 12px; color: var(--muted); }
+.studio-preview-modes button[aria-pressed="true"] { background: var(--panel); color: var(--foreground); box-shadow: 0 2px 8px rgb(0 0 0 / .06); }
+.studio-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.studio-split-preview { position: sticky; top: 100px; max-height: calc(100vh - 130px); overflow: auto; padding: 4px 6px 30px; border-left: 1px solid var(--line); padding-left: 30px; }
+.studio-split-preview .studio-preview { margin: 0; }
+@media (max-width: 1000px) { .studio-split { grid-template-columns: 1fr; } .studio-split-preview { position: static; max-height: none; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; } }
+.studio-save-actions { flex-wrap: wrap; }
+
+/* Command palette (⌘K). */
+.command-palette { width: min(620px, calc(100vw - 32px)); max-height: min(560px, 80vh); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); color: var(--foreground); box-shadow: 0 40px 90px -30px rgb(0 0 0 / .5); overflow: hidden; }
+.command-palette[open] { display: flex; flex-direction: column; animation: pop-in .28s var(--ease-out) both; }
+.command-palette::backdrop { background: rgb(10 12 14 / .3); backdrop-filter: blur(6px); }
+.command-palette input { width: 100%; padding: 20px 22px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: 17px; color: inherit; outline: none; }
+.command-palette ul { list-style: none; margin: 0; padding: 8px; overflow: auto; }
+.command-palette li button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: 14px; }
+.command-palette li button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.command-palette li button small { flex: none; font-size: 12px; color: var(--muted); }
+.command-palette li[aria-selected="true"] button { background: var(--surface); }
+.command-empty { padding: 18px 14px; color: var(--muted); font-size: 14px; }
+.command-footer { margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.command-footer kbd { margin: 0 2px; }
+
+/* The owner's shortcut from a public article into its editor. */
+.owner-edit { position: fixed; right: 26px; bottom: 26px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: var(--pill); background: var(--foreground); color: var(--background); font-size: 13px; font-weight: 500; box-shadow: 0 16px 34px -18px rgb(0 0 0 / .6); transition: translate .35s var(--ease-out); animation: rise-in .5s var(--ease-out) .4s both; }
+.owner-edit:hover { color: var(--background); translate: 0 -2px; }
+.studio-editor:has(.studio-split) { max-width: min(1280px, 100%); }
+.studio-fields select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: var(--panel) var(--chevron) right 16px center / 10px 6px no-repeat; }
