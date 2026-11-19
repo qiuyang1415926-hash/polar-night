@@ -31,6 +31,7 @@ export async function getPublishedAlbums():Promise<PublicAlbum[]>{return (await 
 
 export async function getPublicTopics():Promise<PublicTopic[]>{return (await getPublicDocumentEntries("topic")).map(entry=>({...entry.document.data as PublicTopic,key:topicKey(entry.slug)}));}
 export async function getPublishedMusic():Promise<PublicTrack[]>{return (await getPublicDocumentEntries("music")).map(entry=>{const track=entry.document.data as MusicTrack;return {...track,slug:entry.slug,url:track.objectPath?`/api/music/${entry.slug}`:track.src};});}
+export async function getReadingList(){return (await getPublicDocumentEntries("reading")).map(entry=>({...entry.document.data as import("./documents").Reading,slug:entry.slug,addedAt:entry.addedAt})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));}
 export async function getDailyNotes(){return (await getPublicDocumentEntries("journal")).map(entry=>({...entry.document.data as DailyNote,slug:entry.slug})).sort((a,b)=>b.date.localeCompare(a.date));}
 
 export async function getPublicHome(){return (await getPublicDocumentEntries("home"))[0]?.document.data as import("@/lib/home").HomeContent??(await import("@/lib/home")).defaultHome;}

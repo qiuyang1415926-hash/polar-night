@@ -2,7 +2,7 @@ import {resourceFilePath} from "./resource-file";
 import {experimentSection,ideasSection} from "../research";
 import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
-import { type ContentKind, type DocumentBody, type ContentData } from "./documents";
+import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes } from "./documents";
 import { InputError,articleExcerpt } from "./validation";
 export function safeExternalUrl(value:string){
  try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password;}catch{return false;}
@@ -47,6 +47,14 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   if(src&&objectPath)throw new InputError("上传文件与外部直链请选择一种。");
   if(cover&&!safeMediaUrl(cover,"image"))throw new InputError("请使用已发布照片地址或图片直链作为封面。");
   result={title:field("title","音乐名称",180),artist:field("artist","音乐人",180,false),description:field("description","音乐手记",5000,false),src,objectPath,cover};
+ }else if(kind==="reading"){
+  const type=(readingTypes as string[]).includes(String(data.type))?data.type as ReadingType:"book";
+  const status=["done","ongoing","plan"].includes(String(data.status))?String(data.status):"done";
+  const date=data.date===undefined?"":field("date","读完日期",10,false);if(date&&!validDate(date))throw new InputError("请填写有效的日期。");
+  const link=data.link===undefined?"":field("link","链接",2000,false);if(link&&!safeExternalUrl(link))throw new InputError("链接须为 HTTPS。");
+  const cover=data.cover===undefined?"":field("cover","封面",2000,false);if(cover&&!safeMediaUrl(cover,"image"))throw new InputError("封面请使用已发布照片地址或 HTTPS 图片直链。");
+  const rating=["1","2","3","4","5"].includes(String(data.rating))?String(data.rating):"";
+  result={title:field("title","书名或篇名",180),author:data.author===undefined?"":field("author","作者",180,false),type,date,link,cover,rating,note:data.note===undefined?"":field("note","推荐语",3000,false),quote:data.quote===undefined?"":field("quote","台词 / 金句",300,false),status};
  }else if(kind==="journal"){
   const date=field("date","随记日期",10);if(!validDate(date))throw new InputError("请填写有效的随记日期。");
   result={title:field("title","随记标题",180),date,body:field("body","随记内容",10000)};

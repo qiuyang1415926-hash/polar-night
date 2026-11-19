@@ -36,7 +36,7 @@ export function preferredLocale(acceptLanguage: string | null | undefined): Loca
 
 const kinds: Record<string, string> = {
   文章: "Writing", 照片: "Photo", 视频: "Film", 资料: "Resource", 随记: "Journal",
-  相册: "Album", 音乐: "Music", 页面: "Page", 趣味: "Curiosity",
+  相册: "Album", 音乐: "Music", 页面: "Page", 趣味: "Curiosity", 书单: "Reading",
 };
 /** Activity/search kinds are stored as Chinese labels. */
 export const kindLabel = (kind: string, locale: Locale) => (locale === "en" ? kinds[kind] ?? kind : kind);

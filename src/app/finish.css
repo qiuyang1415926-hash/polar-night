@@ -297,3 +297,187 @@ html:is([data-theme="dark"], [data-theme="blue"]) .atlas-night { fill: rgb(0 8 3
 /* Opening a place shows just the photo, not the whole grid underneath the map. */
 .atlas-viewer > .collection-toolbar, .atlas-viewer > .media-masonry, .atlas-viewer > .media-list-view, .atlas-viewer > .orbit-instructions, .atlas-viewer > .orbit-scroll, .atlas-viewer > .collection-load-more { display: none; }
 @media (max-width: 700px) { .atlas-card { display: none; } }
+
+/* ==========================================================================
+   Wander the sky — every published thing as a star
+   ========================================================================== */
+.night-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; }
+.night-tools .filter-tabs { flex: 1 1 auto; }
+.night-tools .search-field { flex: 0 1 240px; }
+.night-tools .search-field input { width: 100%; }
+.night-sky { position: relative; aspect-ratio: 1000 / 560; overflow: hidden; border-radius: var(--card); color: #eef3ff; background: radial-gradient(60% 40% at 30% 30%, rgb(110 140 255 / .14), transparent 70%), radial-gradient(70% 50% at 75% 70%, rgb(200 120 200 / .1), transparent 70%), linear-gradient(115deg, transparent 30%, rgb(170 190 255 / .06) 48%, transparent 66%), linear-gradient(170deg, #0b1330, #060a1c 70%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.night-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.night-field { fill: #fff; }
+@media (prefers-reduced-motion: no-preference) { .night-field { animation: field-twinkle 5s ease-in-out infinite alternate; } }
+@keyframes field-twinkle { to { opacity: .1; } }
+.night-line { fill: none; stroke: rgb(190 205 255 / .28); stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; transition: stroke .4s ease, opacity .4s ease; }
+.night-line.is-dim { opacity: .2; }
+.night-line.is-bright { stroke: rgb(220 230 255 / .7); stroke-dasharray: none; }
+.night-label { position: absolute; translate: -50% -50%; font-size: 12px; letter-spacing: .3em; color: rgb(200 215 255 / .45); pointer-events: none; transition: opacity .4s ease; }
+.night-label.is-dim { opacity: .2; }
+.night-star { position: absolute; z-index: 1; width: 26px; height: 26px; margin: -13px 0 0 -13px; display: grid; place-items: center; border-radius: 50%; }
+.night-star span { width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 calc(var(--s) * 2.5) rgb(200 215 255 / .8); transition: scale .45s var(--ease-spring), opacity .4s ease, box-shadow .4s ease; }
+@media (prefers-reduced-motion: no-preference) { .night-star span { animation: star-breathe 3.6s ease-in-out var(--d) infinite; } }
+@keyframes star-breathe { 50% { opacity: .65; } }
+.night-star:hover span, .night-star:focus-visible span, .night-star.is-focus span { scale: 1.9; box-shadow: 0 0 22px 4px rgb(220 230 255 / .9); }
+.night-star.is-dim span { opacity: .18; box-shadow: none; animation: none; }
+.night-star.is-focus::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(220 230 255 / .7); animation: pin-pulse 1.8s ease-out infinite; }
+.night-card { position: absolute; z-index: 3; width: min(280px, 70%); margin: 18px 0 0 18px; padding: 14px 16px 15px; border: 1px solid rgb(200 215 255 / .2); border-radius: 18px; background: rgb(12 18 44 / .82); backdrop-filter: blur(12px); color: #eef3ff; box-shadow: 0 24px 50px -24px rgb(0 0 0 / .7); animation: pop-in .3s var(--ease-out) both; }
+.night-card.is-left { translate: calc(-100% - 36px) 0; }
+.night-card.is-up { translate: 0 calc(-100% - 36px); }
+.night-card.is-left.is-up { translate: calc(-100% - 36px) calc(-100% - 36px); }
+.night-card .eyebrow { color: rgb(200 215 255 / .6); }
+.night-card strong { display: block; margin: 4px 0 6px; font-size: 16px; line-height: 1.5; }
+.night-card p { margin: 0 0 10px; font-size: 12px; line-height: 1.7; color: rgb(220 228 250 / .7); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.night-card .text-link { color: #fff; font-size: 12px; }
+.night-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; color: rgb(220 228 250 / .7); }
+.night-count { margin-top: 14px; }
+@media (max-width: 700px) { .night-sky { aspect-ratio: 1 / 1.05; } .night-label { font-size: 10px; letter-spacing: .15em; } }
+.footer-links { display: flex; gap: 18px; font-size: 12px; }
+.footer-links a { color: var(--muted); transition: color .3s ease; }
+.footer-links a:hover { color: var(--foreground); }
+.search-elsewhere { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+.search-elsewhere a { padding: 7px 14px; border: 1px solid var(--line); border-radius: var(--pill); font-size: 13px; color: var(--muted); transition: color .3s ease, border-color .3s ease; }
+.search-elsewhere a:hover { color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 35%, transparent); }
+@media (max-width: 600px) { .minimal-footer { flex-wrap: wrap; } }
+
+/* ==========================================================================
+   Reading — covers, shelf, library
+   ========================================================================== */
+.book-cover { position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 3px 8px 8px 3px; background: var(--surface); box-shadow: inset 4px 0 6px -3px rgb(0 0 0 / .35), 0 14px 28px -16px rgb(0 0 0 / .45); }
+.book-cover img { object-fit: cover; }
+.book-cover::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 9%; background: linear-gradient(90deg, rgb(0 0 0 / .22), rgb(255 255 255 / .08) 60%, transparent); pointer-events: none; }
+.book-cover.is-generated { display: flex; flex-direction: column; justify-content: space-between; padding: 14% 12% 12% 16%; color: hsl(var(--hue) 40% 94%); background: linear-gradient(160deg, hsl(var(--hue) 34% 38%), hsl(calc(var(--hue) + 25) 38% 24%)); }
+.book-cover.is-anime, .book-cover.is-manga { color: hsl(var(--hue) 50% 18%); background: radial-gradient(80% 60% at 70% 20%, hsl(calc(var(--hue) + 40) 90% 92%), transparent 70%), linear-gradient(165deg, hsl(var(--hue) 70% 86%), hsl(calc(var(--hue) + 50) 60% 74%)); }
+.book-cover-band { position: absolute; left: 16%; right: 12%; top: 9%; height: 1px; background: currentColor; opacity: .5; }
+.book-cover-title { font-size: clamp(14px, 1.5vw, 19px); font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance; }
+.book-cover-author { margin-top: auto; font-size: 11px; opacity: .8; }
+.book-cover-mark { position: absolute; right: 10%; bottom: 7%; font-size: 13px; opacity: .55; }
+
+.reading-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 210px); gap: 26px; overflow-x: auto; padding: 8px 4px 26px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.reading-card { scroll-snap-align: start; }
+.reading-card > a, .reading-card > div { display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.reading-book { display: block; margin-bottom: 10px; perspective: 900px; }
+.reading-book .book-cover { transform-origin: 0 50%; transition: transform .6s var(--ease-out), box-shadow .6s ease; }
+@media (hover: hover) { .reading-card a:hover .book-cover { transform: rotateY(-14deg) translateX(4px); box-shadow: inset 4px 0 6px -3px rgb(0 0 0 / .35), 18px 22px 30px -18px rgb(0 0 0 / .5); } }
+.reading-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.reading-stars { color: #d9a441; letter-spacing: .08em; font-size: 11px; }
+.reading-title { font-size: 16px; line-height: 1.45; }
+.reading-author { font-size: 12px; color: var(--muted); }
+.reading-note { font-size: 13px; line-height: 1.8; color: color-mix(in srgb, var(--foreground) 78%, transparent); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.reading-note.is-full { -webkit-line-clamp: unset; display: block; }
+.reading-quote { display: block; margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--line); font-size: 13px; color: var(--muted); quotes: "“" "”"; }
+.reading-pull { margin: 6px 0 0; padding: 26px 30px; border-radius: var(--card); background: var(--surface); }
+.reading-pull blockquote { margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.8; }
+.reading-pull figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.reading-filters { flex-wrap: wrap; gap: 12px; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 28px; margin: 18px 0 60px; }
+
+/* ==========================================================================
+   elaina's space — a travelling witch's journal
+   ========================================================================== */
+.elaina-page { --dawn: #f6eefc; --peach: #fde8df; --ink: #3b2f55; --tape: rgb(196 170 240 / .55); position: relative; isolation: isolate; margin: 0 -50px; padding: 30px 50px 40px; border-radius: 0 0 48px 48px; background: radial-gradient(70% 50% at 85% 0%, rgb(255 214 200 / .55), transparent 70%), radial-gradient(60% 40% at 0% 20%, rgb(214 196 255 / .5), transparent 70%), linear-gradient(180deg, var(--dawn), var(--background) 75%); }
+html:is([data-theme="dark"], [data-theme="blue"]) .elaina-page { --dawn: #241b38; --peach: #3a2633; --ink: #efe6ff; --tape: rgb(150 120 210 / .45); background: radial-gradient(70% 50% at 85% 0%, rgb(160 90 120 / .28), transparent 70%), radial-gradient(60% 40% at 0% 20%, rgb(110 80 190 / .32), transparent 70%), linear-gradient(180deg, var(--dawn), transparent 80%); }
+@media (max-width: 700px) { .elaina-page { margin: 0 -22px; padding: 20px 22px 30px; } }
+.elaina-sparkles { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.elaina-sparkles i { position: absolute; width: 10px; height: 10px; opacity: .55; background: conic-gradient(from 45deg, transparent 0 20%, #c7a6ff 20% 30%, transparent 30% 45%, #ffc8b4 45% 55%, transparent 55% 70%, #c7a6ff 70% 80%, transparent 80%); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.elaina-sparkles i:nth-child(odd) { width: 6px; height: 6px; }
+.elaina-sparkles i:nth-child(1) { left: 8%; top: 9%; } .elaina-sparkles i:nth-child(2) { left: 22%; top: 30%; } .elaina-sparkles i:nth-child(3) { left: 41%; top: 6%; } .elaina-sparkles i:nth-child(4) { left: 63%; top: 18%; } .elaina-sparkles i:nth-child(5) { left: 84%; top: 8%; } .elaina-sparkles i:nth-child(6) { left: 92%; top: 34%; } .elaina-sparkles i:nth-child(7) { left: 74%; top: 46%; } .elaina-sparkles i:nth-child(8) { left: 12%; top: 52%; } .elaina-sparkles i:nth-child(9) { left: 52%; top: 40%; } .elaina-sparkles i:nth-child(10) { left: 31%; top: 70%; } .elaina-sparkles i:nth-child(11) { left: 88%; top: 66%; } .elaina-sparkles i:nth-child(12) { left: 5%; top: 80%; } .elaina-sparkles i:nth-child(13) { left: 58%; top: 84%; } .elaina-sparkles i:nth-child(14) { left: 44%; top: 94%; }
+@media (prefers-reduced-motion: no-preference) {
+  .elaina-sparkles i { animation: sparkle 5.5s ease-in-out infinite; }
+  .elaina-sparkles i:nth-child(3n) { animation-delay: -1.8s; } .elaina-sparkles i:nth-child(3n + 1) { animation-delay: -3.6s; }
+}
+@keyframes sparkle { 0%, 100% { opacity: .15; scale: .6; rotate: 0deg; } 50% { opacity: .8; scale: 1.15; rotate: 45deg; } }
+
+.elaina-hero { padding: 26px 0 40px; }
+.elaina-hero > .eyebrow { margin-top: 50px; }
+.elaina-hero h1 { margin: 18px 0 22px; font-size: clamp(54px, 9vw, 112px); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
+.elaina-hero h1 em { font-weight: 400; font-style: italic; background: linear-gradient(100deg, #9c7ae0, #f29b8d); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+@media (prefers-reduced-motion: no-preference) { .elaina-hero h1 em { display: inline-block; animation: char-rise 1s var(--ease-out) .35s both; } }
+.elaina-lede { max-width: 60ch; font-size: 16px; line-height: 2; color: color-mix(in srgb, var(--foreground) 76%, transparent); }
+.elaina-passport { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 0; }
+.elaina-passport > div { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; height: 96px; border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 50%; rotate: -6deg; color: var(--ink); background: color-mix(in srgb, var(--background) 55%, transparent); }
+.elaina-passport > div:nth-child(even) { rotate: 5deg; }
+.elaina-passport dd { margin: 0; font-size: 28px; font-weight: 600; line-height: 1; }
+.elaina-passport dt { margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+.story-quote { position: relative; max-width: 760px; margin: 10px auto 60px; padding: 34px 40px 28px; text-align: center; border-radius: 24px; background: color-mix(in srgb, var(--background) 70%, transparent); box-shadow: 0 30px 60px -40px rgb(80 50 140 / .45); }
+.story-quote::before { content: ""; position: absolute; top: -14px; left: 50%; width: 30px; height: 30px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4a3a0, #b5536e); box-shadow: 0 4px 10px rgb(150 50 80 / .35); }
+.story-quote blockquote { margin: 12px 0 10px; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.75; color: var(--ink); quotes: "「" "」"; }
+.story-quote blockquote::before { content: open-quote; } .story-quote blockquote::after { content: close-quote; }
+.story-quote figcaption { font-size: 13px; color: var(--muted); }
+.story-quote .text-link { margin-top: 14px; font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) { .story-quote blockquote { animation: rise-in .6s var(--ease-out) both; } }
+
+.elaina-section { padding: 30px 0 20px; }
+.elaina-section .section-heading h2 { color: var(--ink); }
+.story-filters { flex-wrap: wrap; gap: 12px; }
+.story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 44px 30px; margin: 22px 0 36px; }
+.story-card { rotate: var(--tilt); transition: rotate .5s var(--ease-out), translate .5s var(--ease-out); }
+.story-card:hover { rotate: 0deg; translate: 0 -4px; }
+.story-card > a, .story-card > div { display: flex; flex-direction: column; gap: 6px; }
+.story-poster { position: relative; display: block; margin-bottom: 10px; }
+/* Washi tape holding each poster to the page. */
+.story-poster::before { content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 74px; height: 22px; translate: -50% 0; rotate: -4deg; background: var(--tape); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.story-card:nth-child(even) .story-poster::before { rotate: 5deg; left: 30%; }
+.story-poster .book-cover { border-radius: 10px; }
+.story-stamp { position: absolute; z-index: 2; right: -8px; bottom: -10px; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid currentColor; border-radius: 50%; rotate: -14deg; font-size: 12px; font-weight: 700; letter-spacing: .1em; background: color-mix(in srgb, var(--background) 82%, transparent); }
+.story-stamp.is-ongoing { color: #d05a7a; } .story-stamp.is-done { color: #6a5bc4; }
+.story-meta { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.story-card strong { font-size: 17px; line-height: 1.45; color: var(--ink); }
+.story-note { font-size: 13px; line-height: 1.8; color: color-mix(in srgb, var(--foreground) 76%, transparent); }
+.elaina-wishlist { max-width: 460px; margin: 0 0 20px; padding: 22px 26px; border-radius: 20px; background: color-mix(in srgb, var(--background) 65%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.elaina-wishlist h3 { margin: 0 0 10px; font-size: 18px; color: var(--ink); }
+.elaina-wishlist ul { list-style: none; margin: 0; padding: 0; }
+.elaina-wishlist li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.elaina-wishlist li small { margin-left: auto; font-size: 11px; color: var(--muted); }
+.elaina-page .elaina-posts { gap: 40px 34px; }
+.elaina-page .elaina-post { position: relative; padding: 18px 18px 26px; border: 0; border-radius: 18px; background: color-mix(in srgb, var(--background) 72%, transparent); box-shadow: 0 24px 50px -36px rgb(80 50 140 / .5); rotate: -.6deg; transition: rotate .5s var(--ease-out), translate .5s var(--ease-out); }
+.elaina-page .elaina-post:nth-child(even) { rotate: .7deg; }
+.elaina-page .elaina-post:hover { rotate: 0deg; translate: 0 -4px; }
+.elaina-page .elaina-post::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 24px; width: 80px; height: 22px; rotate: -6deg; background: var(--tape); }
+.elaina-page .elaina-cover { border-radius: 12px; }
+.elaina-page .elaina-post-copy h2 { color: var(--ink); }
+.elaina-rights { margin-top: 30px; }
+html[data-theme="blue"] .elaina-page { background: linear-gradient(180deg, rgb(40 28 70 / .55), transparent 80%); }
+
+/* ==========================================================================
+   Section openings: a quiet moving picture beside each title
+   ========================================================================== */
+.page-intro { position: relative; isolation: isolate; }
+.intro-motif { position: absolute; z-index: -1; right: 0; top: 8%; bottom: 10%; width: min(36%, 400px); color: var(--foreground); opacity: .5; pointer-events: none; animation: rise-in 1.2s var(--ease-out) .5s both; }
+@media (max-width: 760px) { .intro-motif { display: none; } }
+.intro-motif svg, .intro-motif canvas { width: 100%; height: 100%; display: block; }
+.motif-ink path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; opacity: .7; }
+.motif-ink path:nth-child(2) { opacity: .45; } .motif-ink path:nth-child(3) { opacity: .25; }
+.motif-prism { position: relative; width: 100%; height: 100%; filter: blur(26px); }
+.motif-prism i { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; opacity: .5; }
+html:is([data-theme="dark"], [data-theme="blue"]) .motif-prism i { mix-blend-mode: screen; opacity: .35; }
+.motif-prism i:nth-child(1) { left: 12%; top: 18%; background: #ff9aa8; } .motif-prism i:nth-child(2) { left: 36%; top: 6%; background: #8fd9a8; } .motif-prism i:nth-child(3) { left: 50%; top: 30%; background: #8fb2ff; }
+.motif-letters { position: relative; width: 100%; height: 100%; }
+.motif-letters i { position: absolute; font-style: normal; font-size: clamp(28px, 4vw, 54px); opacity: .35; }
+.motif-letters i:nth-child(1) { left: 6%; top: 20%; } .motif-letters i:nth-child(2) { left: 30%; top: 58%; font-size: 34px; } .motif-letters i:nth-child(3) { left: 50%; top: 8%; } .motif-letters i:nth-child(4) { left: 68%; top: 52%; } .motif-letters i:nth-child(5) { left: 84%; top: 14%; font-size: 30px; } .motif-letters i:nth-child(6) { left: 18%; top: 78%; font-size: 26px; }
+.motif-life { color: var(--foreground); opacity: .7; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+.motif-chart polyline { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 4; opacity: .5; }
+.motif-chart circle { fill: currentColor; }
+.motif-chart g { transform-origin: 150px 100px; }
+.motif-orbit ellipse { fill: none; stroke: currentColor; stroke-width: 1; opacity: .35; }
+.motif-orbit-planet { fill: currentColor; opacity: .55; }
+.motif-orbit-moon { transform-origin: 120px 120px; transform-box: view-box; }
+.motif-orbit-moon circle { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .motif-ink path { animation: ink-draw 3.2s var(--ease-out) forwards, ink-sway 9s ease-in-out 3.2s infinite alternate; }
+  .motif-prism i { animation: prism-drift 14s ease-in-out infinite alternate; }
+  .motif-prism i:nth-child(2) { animation-duration: 18s; animation-direction: alternate-reverse; } .motif-prism i:nth-child(3) { animation-duration: 16s; }
+  .motif-letters i { animation: letter-float 7s ease-in-out infinite alternate; }
+  .motif-chart g { animation: chart-turn 60s linear infinite; }
+  .motif-chart circle { animation: field-twinkle 2.8s ease-in-out infinite alternate; }
+  .motif-orbit-moon { animation: orbit-moon 14s linear infinite; }
+}
+@keyframes ink-draw { to { stroke-dashoffset: 0; } }
+@keyframes ink-sway { to { translate: 0 8px; } }
+@keyframes prism-drift { 50% { translate: 18% 10%; scale: 1.15; } 100% { translate: -10% 14%; scale: .9; } }
+@keyframes letter-float { to { translate: 0 -16px; rotate: 6deg; opacity: .55; } }
+@keyframes chart-turn { to { rotate: 360deg; } }
+@keyframes orbit-moon { to { rotate: 360deg; } }
+html[data-locale="en"] .story-stamp { width: 66px; height: 66px; font-size: 9px; letter-spacing: .02em; text-align: center; line-height: 1.2; padding: 4px; }

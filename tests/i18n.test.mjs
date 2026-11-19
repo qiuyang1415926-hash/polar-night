@@ -30,3 +30,12 @@ test('home documents accept optional English fields and still validate older doc
  assert.equal(validateDocument('home',{order:0,data:{...defaultHome,titleEn:'Hello'}}).data.titleEn,'Hello');
  assert.throws(()=>validateDocument('home',{order:0,data:{...defaultHome,quoteEn:'x'.repeat(1001)}}));
 });
+test('reading entries validate types, ratings, links and keep anime apart for elaina',async()=>{
+ const {isStory}=await import('../src/lib/cms/documents.ts');
+ const entry=validateDocument('reading',{order:0,data:{title:'魔女之旅',author:'白石定规',type:'anime',status:'ongoing',rating:'5',date:'2026-11-01',note:'每一站都是寓言。',quote:'旅途中遇到的一切',link:'https://example.com/a',cover:''}});
+ assert.equal(entry.data.type,'anime');assert.equal(entry.data.status,'ongoing');assert.ok(isStory(entry.data.type));
+ assert.equal(validateDocument('reading',{order:0,data:{title:'书',type:'scroll',rating:'9'}}).data.type,'book');
+ assert.equal(validateDocument('reading',{order:0,data:{title:'书',rating:'9'}}).data.rating,'');
+ assert.throws(()=>validateDocument('reading',{order:0,data:{title:'书',link:'javascript:alert(1)'}}));
+ assert.throws(()=>validateDocument('reading',{order:0,data:{title:''}}));
+});
