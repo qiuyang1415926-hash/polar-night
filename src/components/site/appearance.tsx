@@ -2,8 +2,9 @@
 import {useEffect,useRef} from "react";
 import {usePathname} from "next/navigation";
 import {usePreference} from "./preferences";
+import {useT} from "@/components/locale-provider";
 export function Appearance(){
- const menu=useRef<HTMLDetailsElement>(null),path=usePathname();
+ const menu=useRef<HTMLDetailsElement>(null),path=usePathname(),t=useT();
  const [font,setFont]=usePreference("polar-night.font",["rounded","airy","full"] as const,"rounded");
  const [theme,setTheme]=usePreference("polar-night.theme",["light","dark","system","aurora"] as const,"system");
  const [pulse,setPulse]=usePreference("polar-night.pulse",["on","off"] as const,"off");
@@ -14,5 +15,5 @@ export function Appearance(){
  useEffect(()=>{const outside=(event:PointerEvent)=>{if(!menu.current?.contains(event.target as Node))close();};const key=(event:KeyboardEvent)=>{if(event.key==='Escape')close();};window.addEventListener('pointerdown',outside);window.addEventListener('keydown',key);return()=>{window.removeEventListener('pointerdown',outside);window.removeEventListener('keydown',key);};},[]);
  useEffect(()=>{if(menu.current)menu.current.open=false;},[path]);
  function changeTheme(next:typeof theme){close();const update=()=>{document.documentElement.dataset.theme=next==="system"?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):next;setTheme(next);};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(update);else update();}
- return <details ref={menu} className="appearance-menu"><summary>外观</summary><div className="appearance-panel"><button className="window-x" onClick={close} aria-label="关闭外观">×</button><div role="group" aria-label="圆体风格">{([{id:"rounded",label:"温柔圆体"},{id:"airy",label:"微光轻圆"},{id:"full",label:"星体饱圆"}] as const).map(item=><button key={item.id} aria-pressed={font===item.id} onClick={()=>{setFont(item.id);close();}}>{item.label}</button>)}</div><div role="group" aria-label="背景模式">{([{id:"light",label:"极昼"},{id:"dark",label:"极夜"},{id:"aurora",label:"极光"},{id:"system",label:"跟随系统"}] as const).map(item=><button key={item.id} aria-pressed={theme===item.id} onClick={()=>changeTheme(item.id)}>{item.label}</button>)}</div><button aria-pressed={pulse==="on"} onClick={()=>{setPulse(pulse==="on"?"off":"on");close();}}>跃动 · {pulse==="on"?"开启":"关闭"}</button></div></details>;
+ return <details ref={menu} className="appearance-menu"><summary>{t("外观","Theme")}</summary><div className="appearance-panel"><button className="window-x" onClick={close} aria-label={t("关闭外观","Close theme menu")}>×</button><div role="group" aria-label={t("圆体风格","Type style")}>{([{id:"rounded",label:t("温柔圆体","Soft rounded")},{id:"airy",label:t("微光轻圆","Light & airy")},{id:"full",label:t("星体饱圆","Full & bold")}] as const).map(item=><button key={item.id} aria-pressed={font===item.id} onClick={()=>{setFont(item.id);close();}}>{item.label}</button>)}</div><div role="group" aria-label={t("背景模式","Background")}>{([{id:"light",label:t("极昼","Polar day")},{id:"dark",label:t("极夜","Polar night")},{id:"aurora",label:t("极光","Aurora")},{id:"system",label:t("跟随系统","Match system")}] as const).map(item=><button key={item.id} aria-pressed={theme===item.id} onClick={()=>changeTheme(item.id)}>{item.label}</button>)}</div><button aria-pressed={pulse==="on"} onClick={()=>{setPulse(pulse==="on"?"off":"on");close();}}>{t("跃动","Pulse")} · {pulse==="on"?t("开启","on"):t("关闭","off")}</button></div></details>;
 }

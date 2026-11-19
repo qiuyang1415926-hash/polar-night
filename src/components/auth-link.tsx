@@ -2,8 +2,10 @@
 import { NavigationLink as Link } from "@/components/navigation-link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useT } from "@/components/locale-provider";
 
 export function AuthLink() {
+  const t = useT();
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
     const client = createClient();
@@ -20,5 +22,5 @@ export function AuthLink() {
     });
     return () => { active = false; data.subscription.unsubscribe(); };
   }, []);
-  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>{signedIn ? "博主管理" : "博主登录"}</Link>;
+  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>{signedIn ? t("博主管理", "Studio") : t("博主登录", "Sign in")}</Link>;
 }

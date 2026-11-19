@@ -2,8 +2,22 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import {ownerPath} from "@/lib/auth/paths";
 import { getSupabaseConfig } from "@/lib/supabase/config";
+import { LOCALE_COOKIE, LOCALE_MAX_AGE } from "@/lib/i18n";
+
+/** /en/... and /zh/... are shareable language links: remember the choice, keep one set of URLs. */
+function languageLink(request: NextRequest) {
+  const match = /^\/(en|zh)(?=\/|$)/.exec(request.nextUrl.pathname);
+  if (!match) return null;
+  const target = request.nextUrl.clone();
+  target.pathname = request.nextUrl.pathname.slice(match[0].length) || "/";
+  const response = NextResponse.redirect(target);
+  response.cookies.set(LOCALE_COOKIE, match[1], { path: "/", maxAge: LOCALE_MAX_AGE, sameSite: "lax" });
+  return response;
+}
 
 export async function proxy(request: NextRequest) {
+  const language = languageLink(request);
+  if (language) return language;
   const config = getSupabaseConfig();
   if (!config) {if(ownerPath(request.nextUrl.pathname))return NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(request.nextUrl.pathname+request.nextUrl.search)}`,request.url));return NextResponse.next();}
   let response = NextResponse.next({ request });
@@ -24,4 +38,4 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
-export const config = { matcher: ["/mailbox/:path*", "/sign-in", "/api/account/:path*", "/api/mailbox/:path*", "/account/:path*", "/auth/:path*", "/admin/:path*", "/api/admin/:path*"] };
+export const config = { matcher: ["/en", "/en/:path*", "/zh", "/zh/:path*", "/mailbox/:path*", "/sign-in", "/api/account/:path*", "/api/mailbox/:path*", "/account/:path*", "/auth/:path*", "/admin/:path*", "/api/admin/:path*"] };

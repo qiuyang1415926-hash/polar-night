@@ -2,12 +2,43 @@
 import { NavigationLink as Link } from "@/components/navigation-link";
 import { AuthLink } from "@/components/auth-link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { SiteSearch } from "./site/search";
 import { Appearance } from "./site/appearance";
+import { LanguageToggle } from "./site/language-toggle";
+import { useLocale, useT } from "./locale-provider";
+import { wordmark } from "@/lib/i18n";
 import { sections } from "@/lib/content";
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const locale = useLocale();
+  const t = useT();
   const [open, setOpen] = useState(false);
-  return <header className="site-header"><div className="header-inner"><Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label="星球的极夜首页">星球的极夜</Link><nav className="desktop-nav" aria-label="主导航">{sections.map(s => <Link key={s.href} href={s.href} aria-current={pathname.startsWith(s.href) ? "page" : undefined}>{({"/writing":"写作","/aesthetics":"影像","/french":"法语","/research":"趣味","/resources":"资料"})[s.href]}</Link>)}<Link href="/mailbox" aria-current={pathname==="/mailbox"?"page":undefined}>信箱</Link><Link href="/about" aria-current={pathname==="/about"?"page":undefined}>了解</Link></nav><div className="header-actions"><SiteSearch/><Appearance/><AuthLink /><button className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? "关闭 −" : "菜单 +"}</button></div></div>{open && <nav id="mobile-navigation" className="mobile-nav" aria-label="移动端主导航">{sections.map(s => <Link key={s.href} href={s.href} onClick={() => setOpen(false)} aria-current={pathname.startsWith(s.href) ? "page" : undefined}>{({"/writing":"写作","/aesthetics":"影像","/french":"法语","/research":"趣味","/resources":"资料"})[s.href]}</Link>)}<Link href="/mailbox" onClick={()=>setOpen(false)}>信箱</Link><Link href="/about" onClick={()=>setOpen(false)}>了解</Link></nav>}</header>;
+  const nav = useRef<HTMLElement>(null);
+  const [glider, setGlider] = useState({ left: 0, top: 0, width: 0, height: 0, visible: false, glide: false });
+  const links = [
+    ...sections.map(s => ({ href: s.href, label: t(s.nav, s.navEn), current: pathname.startsWith(s.href) })),
+    { href: "/mailbox", label: t("信箱", "Mailbox"), current: pathname === "/mailbox" },
+    { href: "/about", label: t("了解", "About"), current: pathname === "/about" },
+  ];
+  /** A soft pill follows the pointer across the menu; it appears in place, then glides between items. */
+  function follow(event: PointerEvent<HTMLElement>) {
+    const link = (event.target as Element).closest("a");
+    if (!link || !nav.current?.contains(link)) return;
+    const box = nav.current.getBoundingClientRect(), item = link.getBoundingClientRect();
+    setGlider(value => ({ left: item.left - box.left, top: item.top - box.top, width: item.width, height: item.height, visible: true, glide: value.visible }));
+  }
+  return <header className="site-header"><div className="header-inner">
+    <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label={t("星球的极夜首页", "Polar Night — home")}><span className="wordmark-star" aria-hidden="true" />{wordmark[locale]}</Link>
+    <nav ref={nav} className="desktop-nav" aria-label={t("主导航", "Main navigation")} onPointerMove={follow} onPointerLeave={() => setGlider(value => ({ ...value, visible: false }))}>
+      <span className="nav-glider" data-glide={glider.glide || undefined} aria-hidden="true" style={{ transform: `translate(${glider.left}px, ${glider.top}px)`, width: glider.width, height: glider.height, opacity: glider.visible ? 1 : 0 }} />
+      {links.map(link => <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
+    </nav>
+    <div className="header-actions"><SiteSearch /><Appearance /><LanguageToggle /><AuthLink />
+      <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? t("关闭 −", "Close −") : t("菜单 +", "Menu +")}</button>
+    </div>
+  </div>
+  {open && <nav id="mobile-navigation" className="mobile-nav" aria-label={t("移动端主导航", "Mobile navigation")}>{links.map((link, index) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={link.current ? "page" : undefined} style={{ animationDelay: `${index * 35}ms` }}>{link.label}</Link>)}</nav>}
+  </header>;
 }

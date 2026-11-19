@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { getPublishedArticles } from "@/lib/cms/public";
 import { isElainaPost } from "@/lib/elaina";
 import { ArticleBody } from "@/components/article-body";
+import { getTranslator } from "@/lib/i18n-server";
+import { readingLabel } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 async function findPost(slug: string) { return (await getPublishedArticles()).find(post=>isElainaPost(post)&&post.slug===slug); }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
-  const post=await findPost((await params).slug);
-  return {title:post?.title??"笔记未找到",description:post?.excerpt};
+  const [post,{t}]=await Promise.all([findPost((await params).slug),getTranslator()]);
+  return {title:post?.title??t("笔记未找到","Note not found"),description:post?.excerpt};
 }
 export default async function ElainaPost({params}:{params:Promise<{slug:string}>}) {
-  const post=await findPost((await params).slug);if(!post)notFound();
-  return <article className="reading-page"><Link href="/aesthetics/elaina" className="text-link">← 返回 elaina&apos;s space</Link><header><p className="eyebrow">ELAINA&apos;S SPACE / VIEWING NOTES</p><h1>{post.title}</h1><p className="article-date">{post.date} · {post.readingTime}阅读</p></header><p className="article-lead">{post.excerpt}</p><ArticleBody body={post.body}/><div className="article-end"><span>— 暂时合上这一页 —</span><p>故事之外，仍有余温。</p></div></article>;
+  const [post,{locale,t}]=await Promise.all([findPost((await params).slug),getTranslator()]);if(!post)notFound();
+  return <article className="reading-page"><Link href="/aesthetics/elaina" className="text-link">{t("← 返回 elaina's space","← Back to elaina's space")}</Link><header><p className="eyebrow">ELAINA&apos;S SPACE / VIEWING NOTES</p><h1>{post.title}</h1><p className="article-date">{post.date} · {readingLabel(post.readingTime,locale)}</p></header><p className="article-lead">{post.excerpt}</p><ArticleBody body={post.body}/><div className="article-end"><span>{t("— 暂时合上这一页 —","— closing this page, for now —")}</span><p>{t("故事之外，仍有余温。","Outside the story, some warmth remains.")}</p></div></article>;
 }

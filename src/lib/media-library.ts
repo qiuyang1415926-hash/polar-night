@@ -22,4 +22,4 @@ export function sortByAdded(items:LibraryItem[],direction:"newest"|"oldest"){
     return (direction==="newest"?-1:1)*(Date.parse(a.addedAt)-Date.parse(b.addedAt))||a.id.localeCompare(b.id);
   });
 }
-export function formatAdded(value:string|null){return value?new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Shanghai"}).format(new Date(value)):"示例素材";}
+export function formatAdded(value:string|null,locale:"zh"|"en"="zh"){return value?new Intl.DateTimeFormat(locale==="en"?"en-GB":"zh-CN",{year:"numeric",month:locale==="en"?"short":"2-digit",day:"2-digit",timeZone:"Asia/Shanghai"}).format(new Date(value)):locale==="en"?"Sample":"示例素材";}
