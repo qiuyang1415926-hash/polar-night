@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import {researchLayoutSlug} from "@/lib/research";
 import type { NextRequest } from "next/server";
 import { requireAdmin,AccessError } from "@/lib/cms/admin";
@@ -6,7 +7,7 @@ import { isContentKind,contentCategory,manifestSlug } from "@/lib/cms/documents"
 import { validateDocument } from "@/lib/cms/document-validation";
 import { checkResearchSection,documentRow,toContentEntry } from "@/lib/cms/document-store";
 import { validId } from "@/lib/cms/validation";
-export async function PATCH(request:NextRequest,{params}:{params:Promise<{kind:string;id:string}>}){
+async function handlePATCH(request:NextRequest,{params}:{params:Promise<{kind:string;id:string}>}){
  try{
   checkOrigin(request);const {client}=await requireAdmin();const {kind,id}=await params;
   if(!isContentKind(kind)||!validId(id))throw new AccessError(404,"内容不存在。");
@@ -20,3 +21,4 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{kind:s
   return json({entry:toContentEntry(kind,data)});
  }catch(error){return fail(error);}
 }
+export const PATCH=revalidating(handlePATCH);

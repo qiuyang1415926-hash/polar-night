@@ -2,22 +2,27 @@ import {researchGroups,researchLayoutSlug} from "@/lib/research";
 import type {ResearchWork} from "./documents";
 import { topicKey,topicLabel,type MusicTrack,type DailyNote,type PublicTrack,type PublicTopic } from "@/lib/site-content";
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { publicClient } from "./public-client";
+import { cachedPublic } from "./public-cache";
 import { contentCategory,manifestSlug,defaultDocuments,type ContentKind,type Profile } from "./documents";
 import { parseDocument } from "./document-validation";
 import { videos as localVideos,type Video } from "@/lib/media";
 import type { Resource } from "@/lib/resources";
 import type { Album,PublicAlbum } from "@/lib/media-library";
-export const getPublicDocumentEntries=cache(async(kind:ContentKind)=>{
- const fallback=()=>defaultDocuments(kind,localVideos).map(item=>({slug:item.slug,document:item.document,addedAt:null as string|null}));
- const client=await createClient();if(!client)return fallback();
- try{
-  const {data,error}=await client.from("site_posts").select("slug,body,created_at").eq("category",contentCategory(kind)).eq("status","published");
-  if(error||!data.some(row=>row.slug===manifestSlug(kind)))return fallback();
-  const rows=kind==="research"&&!data.some(row=>row.slug===researchLayoutSlug)?[...fallback(),...data.flatMap(row=>{const document=parseDocument(kind,row.body);return document?[{slug:row.slug,document,addedAt:row.created_at as string}]:[];})]:null;
-  if(rows)return [...new Map(rows.map(entry=>[entry.slug,entry])).values()].sort((a,b)=>a.document.order-b.document.order);
-  return data.filter(row=>row.slug!==manifestSlug(kind)).flatMap(row=>{const document=parseDocument(kind,row.body);return document?[{slug:row.slug,document,addedAt:row.slug.includes("-default-")?null:row.created_at as string}]:[];}).sort((a,b)=>a.document.order-b.document.order);
- }catch{return fallback();}
+type Entry={slug:string;document:NonNullable<ReturnType<typeof parseDocument>>;addedAt:string|null};
+/** null means "use the built-in documents": no service configured, or the studio has not taken this kind over yet. */
+const loadEntries=cachedPublic("documents",async(kind:ContentKind):Promise<Entry[]|null>=>{
+ const client=publicClient();if(!client)return null;
+ const {data,error}=await client.from("site_posts").select("slug,body,created_at").eq("category",contentCategory(kind)).eq("status","published");
+ if(error)throw Error(error.message);
+ if(!data.some(row=>row.slug===manifestSlug(kind)))return null;
+ const parsed=(rows:typeof data)=>rows.flatMap(row=>{const document=parseDocument(kind,row.body);return document?[{slug:row.slug as string,document,addedAt:row.slug.includes("-default-")?null:row.created_at as string}]:[];});
+ if(kind==="research"&&!data.some(row=>row.slug===researchLayoutSlug)){const rows=[...builtIn(kind),...parsed(data).map(entry=>({...entry,addedAt:data.find(row=>row.slug===entry.slug)?.created_at as string}))];return [...new Map(rows.map(entry=>[entry.slug,entry])).values()].sort((a,b)=>a.document.order-b.document.order);}
+ return parsed(data.filter(row=>row.slug!==manifestSlug(kind))).sort((a,b)=>a.document.order-b.document.order);
+});
+function builtIn(kind:ContentKind):Entry[]{return defaultDocuments(kind,localVideos).map(item=>({slug:item.slug,document:item.document,addedAt:null}));}
+export const getPublicDocumentEntries=cache(async(kind:ContentKind):Promise<Entry[]>=>{
+ try{return (await loadEntries(kind))??builtIn(kind);}catch{return builtIn(kind);}
 });
 export async function getPublishedResources(){const [topics,entries]=await Promise.all([getPublicTopics(),getPublicDocumentEntries("resource")]);return entries.map(entry=>({...entry.document.data as Resource,slug:entry.slug,fileUrl:(entry.document.data as Resource).objectPath?`/api/resources/${entry.slug}`:undefined,category:topicLabel((entry.document.data as Resource).category,topics)}));}
 export async function getPublishedVideos(){return (await getPublicDocumentEntries("video")).map(entry=>entry.document.data as Video);}

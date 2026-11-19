@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import type { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { requireAdmin,AccessError } from "@/lib/cms/admin";
@@ -8,7 +9,7 @@ import { checkResearchSection, readContent, initializeContent, documentRow, toCo
 export async function GET(_request:Request,{params}:{params:Promise<{kind:string}>}){
  try{const {client}=await requireAdmin();const {kind}=await params;if(!isContentKind(kind))throw new AccessError(404,"栏目不存在。");return json(await readContent(client,kind));}catch(error){return fail(error);}
 }
-export async function POST(request:NextRequest,{params}:{params:Promise<{kind:string}>}){
+async function handlePOST(request:NextRequest,{params}:{params:Promise<{kind:string}>}){
  try{
   checkOrigin(request);const {client}=await requireAdmin();const {kind}=await params;if(!isContentKind(kind))throw new AccessError(404,"栏目不存在。");
   if(Number(request.headers.get("content-length"))>400000)throw new AccessError(413,"内容过大。");
@@ -24,3 +25,4 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{kind:st
   if(error)databaseError(error.code);return json({entry:toContentEntry(kind,data)},201);
  }catch(error){return fail(error);}
 }
+export const POST=revalidating(handlePOST);

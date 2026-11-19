@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import { managedCategoryFilter, isManagedCategory, isManagedSlug } from "@/lib/cms/documents";
 import type { NextRequest } from "next/server";
 import { requireAdmin, AccessError } from "@/lib/cms/admin";
@@ -7,7 +8,7 @@ import { articles } from "@/lib/articles";
 export async function GET() {
   try { const {client}=await requireAdmin(); const {data,error}=await client.from("site_posts").select("*").not("category","in",managedCategoryFilter()).order("updated_at",{ascending:false}); if(error) databaseError(error.code);return json({posts:data}); } catch(error) {return fail(error);}
 }
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
   try {
     checkOrigin(request);const {client}=await requireAdmin();
     if(Number(request.headers.get("content-length"))>450000) throw new AccessError(413,"文章内容过大。");
@@ -17,3 +18,4 @@ export async function POST(request: NextRequest) {
     const {data,error}=await client.from("site_posts").insert(input).select().single();if(error) databaseError(error.code);return json({post:data},201);
   } catch(error) {return fail(error);}
 }
+export const POST=revalidating(handlePOST);

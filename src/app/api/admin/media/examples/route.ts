@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import type {NextRequest} from 'next/server';
 import {requireAdmin,AccessError} from '@/lib/cms/admin';
 import {checkOrigin,json,fail,databaseError} from '@/lib/cms/http';
@@ -18,7 +19,7 @@ export async function GET(){try{
  return json({items:await readExamples(client)});
 }catch(error){return fail(error);}}
 
-export async function PATCH(request:NextRequest){try{
+async function handlePATCH(request:NextRequest){try{
  checkOrigin(request);const {client}=await requireAdmin();
  if(Number(request.headers.get('content-length'))>2000)throw new AccessError(413,'提交内容过大。');
  const input=await request.json();
@@ -41,3 +42,4 @@ export async function PATCH(request:NextRequest){try{
  if(error)databaseError(error.code);
  return json({items:await readExamples(client)});
 }catch(error){return fail(error);}}
+export const PATCH=revalidating(handlePATCH);

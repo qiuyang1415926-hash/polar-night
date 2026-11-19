@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import type { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { requireAdmin, AccessError } from "@/lib/cms/admin";
@@ -12,7 +13,7 @@ export async function GET() {
     return json({photos:await photoPreviews(client,await readPhotos(client))});
   } catch(error) {return fail(error);}
 }
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
   try {
     checkOrigin(request);const {client,user}=await requireAdmin();
     if(Number(request.headers.get("content-length"))>11*1024*1024) throw new AccessError(413,"照片请控制在 10 MB 以内。");
@@ -29,3 +30,4 @@ export async function POST(request: NextRequest) {
     return json({photo:data},201);
   } catch(error) {return fail(error);}
 }
+export const POST=revalidating(handlePOST);

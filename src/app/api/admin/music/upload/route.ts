@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import {randomUUID} from 'node:crypto';
 import type {NextRequest} from 'next/server';
 import {requireAdmin,AccessError} from '@/lib/cms/admin';
@@ -5,7 +6,7 @@ import {checkOrigin,json,fail,databaseError} from '@/lib/cms/http';
 import {AUDIO_LIMIT,audioExtension} from '@/lib/cms/audio';
 import {initializeContent,documentRow,toContentEntry} from '@/lib/cms/document-store';
 import {validateDocument} from '@/lib/cms/document-validation';
-export async function POST(request:NextRequest){try{
+async function handlePOST(request:NextRequest){try{
  checkOrigin(request);const {client,user}=await requireAdmin();const raw=await request.json();
  if(raw.action==='prepare'){
   if(typeof raw.name!=='string'||raw.name.length>300||!Number.isInteger(raw.size)||raw.size<=0||raw.size>AUDIO_LIMIT)throw new AccessError(400,'请选择 20 MB 以内的音乐文件。');
@@ -25,3 +26,4 @@ export async function POST(request:NextRequest){try{
  const row=inserted.data??(await client.from('site_posts').select('*').eq('slug',slug).single()).data;
  return json({entry:toContentEntry('music',row)},201);
 }catch(error){return fail(error);}}
+export const POST=revalidating(handlePOST);

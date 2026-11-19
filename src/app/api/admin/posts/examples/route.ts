@@ -1,3 +1,4 @@
+import {revalidating} from "@/lib/cms/public-cache";
 import type { NextRequest } from "next/server";
 import { articles } from "@/lib/articles";
 import { requireAdmin, AccessError } from "@/lib/cms/admin";
@@ -13,7 +14,7 @@ export async function GET() {
   } catch (error) { return fail(error); }
 }
 
-export async function PATCH(request: NextRequest) {
+async function handlePATCH(request: NextRequest) {
   try {
     checkOrigin(request);
     const { client } = await requireAdmin();
@@ -27,3 +28,4 @@ export async function PATCH(request: NextRequest) {
     return json({ items: items.map(({ slug, title, status }) => ({ slug, title, status })) });
   } catch (error) { return fail(error); }
 }
+export const PATCH=revalidating(handlePATCH);
