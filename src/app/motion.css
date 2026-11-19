@@ -12,7 +12,7 @@
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   --glow: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
-html:is([data-theme="dark"], [data-theme="aurora"]) { --glow: color-mix(in srgb, var(--foreground) 10%, transparent); }
+html:is([data-theme="dark"], [data-theme="blue"]) { --glow: color-mix(in srgb, var(--foreground) 10%, transparent); }
 html { scroll-padding-top: 110px; }
 ::selection { background: color-mix(in srgb, var(--foreground) 16%, transparent); }
 
@@ -32,7 +32,7 @@ html[data-switching-language] .site-main { opacity: .35; filter: blur(3px); }
 /* ---- Header -------------------------------------------------------------- */
 .header-inner { transition: padding .45s var(--ease-out); }
 .site-header { transition: box-shadow .45s ease, background-color .45s ease; }
-html:is([data-theme="dark"], [data-theme="aurora"]) .site-header { border-bottom-color: var(--line); }
+html:is([data-theme="dark"], [data-theme="blue"]) .site-header { border-bottom-color: var(--line); }
 html[data-scrolled] .header-inner { padding-top: 12px; padding-bottom: 12px; }
 html[data-scrolled] .site-header { box-shadow: 0 14px 34px -26px rgb(0 0 0 / .28); }
 /* A hairline that fills as you read. */
@@ -56,7 +56,7 @@ html[data-scrolled] .site-header { box-shadow: 0 14px 34px -26px rgb(0 0 0 / .28
 .nav-glider { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 18px; background: var(--surface); pointer-events: none; transition: opacity .25s ease; }
 .nav-glider[data-glide] { transition: transform .42s var(--ease-out), width .42s var(--ease-out), height .42s var(--ease-out), opacity .25s ease; }
 .desktop-nav a:not([aria-current="page"]):hover,
-html:is([data-theme="dark"], [data-theme="aurora"]) .desktop-nav a:not([aria-current="page"]):hover { background: transparent; }
+html:is([data-theme="dark"], [data-theme="blue"]) .desktop-nav a:not([aria-current="page"]):hover { background: transparent; }
 html[data-locale="en"] .desktop-nav { font-size: 19px; }
 html[data-locale="en"] .desktop-nav a { padding-left: 13px; padding-right: 13px; }
 @media (max-width: 1180px) { html[data-locale="en"] .desktop-nav { font-size: 17px; } html[data-locale="en"] .desktop-nav a { padding-left: 10px; padding-right: 10px; } }

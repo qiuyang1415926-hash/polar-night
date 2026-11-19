@@ -18,7 +18,7 @@
 .desktop-nav a { position: relative; font-weight: 500; padding: 9px 15px; border-radius: var(--pill); color: color-mix(in srgb, var(--foreground) 68%, transparent); transition: color .3s ease; }
 .desktop-nav a:hover, .desktop-nav a:active { color: var(--foreground); transform: none; background: transparent; }
 .desktop-nav a[aria-current="page"],
-html:is([data-theme="dark"], [data-theme="aurora"]) .desktop-nav a[aria-current="page"] { background: transparent; color: var(--foreground); box-shadow: none; }
+html:is([data-theme="dark"], [data-theme="blue"]) .desktop-nav a[aria-current="page"] { background: transparent; color: var(--foreground); box-shadow: none; }
 /* The current section is marked by a small dot, not a filled block. */
 .desktop-nav a[aria-current="page"]:after { content: ""; display: block; position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; translate: -50% 0; }
 html[data-locale="en"] .desktop-nav { font-size: 15px; }
@@ -79,7 +79,7 @@ p { text-wrap: pretty; }
 /* ---- Paper: a barely-there grain that keeps flat colour from looking digital --- */
 body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .04; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 html[data-theme="dark"] body::after { opacity: .07; filter: invert(1); }
-html[data-theme="aurora"] body::after { display: none; }
+html[data-theme="blue"] body::after { display: none; }
 @media print { body::after { display: none; } }
 .search-field { border: 0; }
 
@@ -133,15 +133,20 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .studio-editor:has(.studio-split) { max-width: min(1280px, 100%); }
 .studio-fields select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: var(--panel) var(--chevron) right 16px center / 10px 6px no-repeat; }
 
-/* ---- Aurora theme: a drawn sky ------------------------------------------------- */
-/* Without WebGL this gradient is the sky; with it, the canvas covers it completely. */
-.aurora-scene { background: radial-gradient(120% 70% at 40% 62%, rgb(40 190 130 / .22), transparent 60%), radial-gradient(90% 50% at 70% 40%, rgb(150 90 190 / .14), transparent 60%), linear-gradient(#03101a, #072029 70%, #04141a); }
-.aurora-canvas { mix-blend-mode: normal; filter: none; opacity: 1; image-rendering: auto; }
-/* Only a light veil toward the bottom, where reading happens; the sky above stays clear. */
-.aurora-shade { background: linear-gradient(180deg, transparent 0 45%, rgb(3 14 18 / .35) 100%); }
-html[data-theme="aurora"] .site-header { background: rgb(5 20 26 / .62); backdrop-filter: blur(18px) saturate(1.2); }
-html[data-theme="aurora"] :is(.home-introduction, .featured-writing, .featured-research, .letter, .home-mailbox, .content-entry, .life-experiment) { background: rgb(8 30 37 / .5); border-color: rgb(160 230 210 / .14); }
-html[data-theme="aurora"] .hero-sky { display: none; }
+/* ---- Blue hour theme --------------------------------------------------------------- */
+/* Deep indigo above, dusk-blue panels; text stays crisp over the drawn sky. */
+html[data-theme="blue"] { --background: #0b1630; --panel: rgb(16 30 62 / .78); --surface: rgb(36 58 104 / .42); --foreground: #edf1fb; --muted: #aebbd6; --line: rgb(170 190 235 / .2); --accent: #f2c4a8; color-scheme: dark; }
+.blue-hour-scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: linear-gradient(#080f26 0%, #16295a 48%, #3c5a96 70%, #e3a594 79%, #1a2d58 80%, #070f22 100%); animation: aurora-arrive 1.6s ease both; }
+.blue-hour-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* A light veil where reading happens; the sky and its glow stay clear. */
+.blue-hour-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 12 30 / .12), transparent 30%, transparent 55%, rgb(4 9 24 / .35)); }
+html[data-theme="blue"] .site-main { background: transparent; }
+html[data-theme="blue"] .site-header { background: rgb(10 20 46 / .58); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.3); }
+html[data-theme="blue"] :is(.home-introduction, .featured-writing, .featured-research, .letter, .home-mailbox, .content-entry, .life-experiment, .letter-compose, .mailbox-invite, .resource-directory, .french-masthead, .lesson-reader, .exercise-sheet) { background: rgb(14 28 60 / .55); border-color: rgb(170 190 235 / .16); backdrop-filter: blur(14px); }
+html[data-theme="blue"] .hero-image { opacity: .92; }
+html[data-theme="blue"] :is(.solid-button, .filter-tabs button[aria-pressed="true"], .journey-nav button[aria-pressed="true"]) { background: var(--foreground); color: #0b1630; }
+html[data-theme="blue"] .title-dot { color: var(--accent); }
+html[data-theme="blue"] .hero-sky { display: none; }
 
 /* ==========================================================================
    Home · Right now — tonight's sky and the latest traces
@@ -203,7 +208,7 @@ html[data-theme="aurora"] .hero-sky { display: none; }
 .latest-kind { font-size: 11px; letter-spacing: .06em; color: var(--muted); min-width: 34px; }
 .latest-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
 .latest-list time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-html[data-theme="aurora"] .site-stats > div { background: rgb(8 30 37 / .6); }
+html[data-theme="blue"] .site-stats > div { background: rgb(14 28 60 / .6); }
 
 /* ==========================================================================
    Reading & images
@@ -229,3 +234,66 @@ html[data-locale="en"] .reading-page h1 { letter-spacing: -.02em; }
 .media-layout-toolbar { margin: 4px 0 26px; padding-top: 18px; border-top: 1px solid var(--line); }
 .media-tile figcaption { margin-top: 12px; letter-spacing: .06em; }
 .media-view-tabs button > span { font-size: 12px; vertical-align: super; margin-left: 2px; opacity: .55; }
+
+/* ==========================================================================
+   Memory map — a dotted atlas under today's real day and night
+   ========================================================================== */
+.atlas { --pin: #2f6fd6; --pin-glow: rgb(47 111 214 / .28); padding: 30px 0 10px; }
+html:is([data-theme="dark"], [data-theme="blue"]) .atlas { --pin: #8fbaff; --pin-glow: rgb(143 186 255 / .3); }
+.atlas-heading { align-items: flex-end; flex-wrap: wrap; }
+.atlas-sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.atlas-controls { display: flex; gap: 6px; padding: 4px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); }
+.atlas-controls button { min-width: 36px; height: 34px; padding: 0 12px; border-radius: var(--pill); font-size: 13px; color: var(--muted); }
+.atlas-controls button:not(:disabled):hover { color: var(--foreground); background: var(--panel); }
+.atlas-controls button[aria-pressed="true"] { color: var(--foreground); background: var(--panel); box-shadow: 0 2px 8px rgb(0 0 0 / .06); }
+.atlas-stage { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--card); border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--surface) 70%, var(--background)), var(--surface)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.atlas-stage.is-zoomed { touch-action: none; }
+.atlas-stage:active { cursor: grabbing; }
+.atlas-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.atlas-sea { fill: transparent; }
+.atlas-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.atlas-equator { stroke: color-mix(in srgb, var(--foreground) 18%, transparent); stroke-width: 1; stroke-dasharray: 4 6; }
+.atlas-dots { fill: none; stroke: color-mix(in srgb, var(--foreground) 52%, transparent); stroke-linecap: round; }
+.atlas-dots.is-night { stroke: color-mix(in srgb, #4a6fb0 55%, color-mix(in srgb, var(--foreground) 30%, transparent)); }
+.atlas-night { fill: rgb(20 40 90 / .16); }
+html:is([data-theme="dark"], [data-theme="blue"]) .atlas-night { fill: rgb(0 8 30 / .45); }
+.atlas-trail { fill: none; stroke: var(--pin); stroke-width: 1.4; stroke-dasharray: 3 7; stroke-linecap: round; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) { .atlas-trail { animation: trail-flow 2.4s linear infinite; } }
+@keyframes trail-flow { to { stroke-dashoffset: -20; } }
+.atlas-sun-label { position: absolute; translate: -50% 26px; font-size: 11px; letter-spacing: .08em; color: #b8862e; pointer-events: none; white-space: nowrap; }
+
+.atlas-pin { position: absolute; z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%; }
+.atlas-pin-dot { position: relative; display: grid; place-items: center; min-width: 12px; height: 12px; border-radius: var(--pill); background: var(--pin); box-shadow: 0 0 0 3px var(--background), 0 0 0 4px var(--pin-glow); color: #fff; font-size: 10px; font-weight: 600; transition: scale .4s var(--ease-spring); }
+.atlas-pin.is-cluster .atlas-pin-dot { min-width: 24px; height: 24px; padding: 0 6px; }
+.atlas-pin-dot::before { content: ""; position: absolute; inset: -8px; border-radius: inherit; border: 1.5px solid var(--pin); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-pin-dot::before { animation: pin-pulse 2.8s ease-out infinite; animation-delay: calc(var(--i, 0) * 280ms); }
+  .atlas-pin { animation: pin-drop .6s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 70ms + .2s); }
+}
+@keyframes pin-pulse { 0% { opacity: .7; scale: .6; } 100% { opacity: 0; scale: 1.6; } }
+@keyframes pin-drop { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: none; } }
+.atlas-pin:hover .atlas-pin-dot, .atlas-pin:focus-visible .atlas-pin-dot, .atlas-pin.is-active .atlas-pin-dot { scale: 1.25; }
+.atlas-card { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; width: max-content; max-width: 220px; padding: 10px 12px 11px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 20px 40px -22px rgb(0 0 0 / .45); text-align: left; opacity: 0; translate: -50% 6px; pointer-events: none; transition: opacity .25s ease, translate .35s var(--ease-out); }
+.atlas-pin:hover .atlas-card, .atlas-pin:focus-visible .atlas-card, .atlas-pin.is-active .atlas-card { opacity: 1; translate: -50% 0; }
+.atlas-card-images { display: flex; margin-bottom: 8px; }
+.atlas-card-images img, .atlas-card-images i { width: 64px; height: 48px; object-fit: cover; border-radius: 9px; border: 2px solid var(--panel); background: var(--surface); }
+.atlas-card-images > * + * { margin-left: -18px; }
+.atlas-card strong { display: block; font-size: 13px; }
+.atlas-card small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.atlas-hint { position: absolute; left: 50%; bottom: 16px; translate: -50% 8px; margin: 0; padding: 7px 14px; border-radius: var(--pill); background: rgb(10 14 24 / .72); color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .3s ease, translate .3s var(--ease-out); }
+.atlas-hint.is-visible { opacity: 1; translate: -50% 0; }
+.atlas-empty { margin-top: 18px; }
+.atlas-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 20px; }
+.atlas-place { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 8px; border: 1px solid var(--line); border-radius: 20px; transition: border-color .3s ease, background-color .3s ease; }
+.atlas-place.is-active { border-color: var(--pin); background: color-mix(in srgb, var(--pin) 6%, transparent); }
+.atlas-place-main { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12px; text-align: left; }
+.atlas-place-main > span:last-child { min-width: 0; }
+.atlas-place strong { display: block; font-size: 14px; }
+.atlas-place small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
+.atlas-place-thumb { flex: none; width: 48px; height: 48px; border-radius: 13px; overflow: hidden; background: var(--surface); }
+.atlas-place-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.atlas-open { flex: none; padding: 7px 12px; border-radius: var(--pill); font-size: 12px; color: var(--muted); }
+.atlas-open:hover { color: var(--foreground); background: var(--surface); }
+/* Opening a place shows just the photo, not the whole grid underneath the map. */
+.atlas-viewer > .collection-toolbar, .atlas-viewer > .media-masonry, .atlas-viewer > .media-list-view, .atlas-viewer > .orbit-instructions, .atlas-viewer > .orbit-scroll, .atlas-viewer > .collection-load-more { display: none; }
+@media (max-width: 700px) { .atlas-card { display: none; } }

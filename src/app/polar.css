@@ -23,18 +23,18 @@ h1,h2,h3,h4,.wordmark {font-weight:var(--title-weight)}
 ::view-transition-new(root) {animation:polar-in .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes polar-out {to{opacity:0;filter:blur(8px)}}
 @keyframes polar-in {from{opacity:0;filter:blur(8px);clip-path:circle(12% at 85% 5%)}to{opacity:1;filter:none;clip-path:circle(150% at 85% 5%)}}
-html[data-theme="aurora"] {--background:#07191e;--panel:#10282dd9;--surface:#133136ba;--foreground:#eff6f2;--muted:#c0d2cd;--line:#95bdb638;--accent:#a8eed1;color-scheme:dark}
+html[data-theme="blue"] {--background:#07191e;--panel:#10282dd9;--surface:#133136ba;--foreground:#eff6f2;--muted:#c0d2cd;--line:#95bdb638;--accent:#a8eed1;color-scheme:dark}
 body {isolation:isolate}
 .aurora-scene {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#04151c;animation:aurora-arrive 1.8s ease both}
 .aurora-scene>img {object-fit:cover;opacity:0;filter:brightness(.5) saturate(.7);transition:opacity 6s ease;transform:scale(1.05);animation:aurora-drift 42s ease-in-out infinite alternate}
 .aurora-scene>img.is-current {opacity:.72}
 .aurora-shade {position:absolute;inset:0;background:linear-gradient(180deg,#0418204a,#0313164d 55%,#021015aa)}
 .aurora-canvas {position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:1;filter:blur(1.5px)}
-html[data-theme="aurora"] .site-header {background:#071e25c9;border-color:var(--line)}
-html[data-theme="aurora"] .site-main {background:transparent}
-html[data-theme="aurora"] :is(.home-introduction,.content-entry,.letter-compose,.letter,.home-mailbox,.member-profile,.featured-grid) {backdrop-filter:blur(13px)}
-html[data-theme="aurora"] :is(.home-introduction,.featured-writing,.featured-research,.letter) {background:#0b242c85}
-html[data-theme="aurora"] .hero-image {opacity:.9}
+html[data-theme="blue"] .site-header {background:#071e25c9;border-color:var(--line)}
+html[data-theme="blue"] .site-main {background:transparent}
+html[data-theme="blue"] :is(.home-introduction,.content-entry,.letter-compose,.letter,.home-mailbox,.member-profile,.featured-grid) {backdrop-filter:blur(13px)}
+html[data-theme="blue"] :is(.home-introduction,.featured-writing,.featured-research,.letter) {background:#0b242c85}
+html[data-theme="blue"] .hero-image {opacity:.9}
 @keyframes aurora-drift {from{transform:scale(1.05) translateX(-1%)}to{transform:scale(1.13) translateX(1%)}}
 @keyframes aurora-arrive {from{opacity:0}to{opacity:1}}
 .hero-title-wrap {position:relative;isolation:isolate}
