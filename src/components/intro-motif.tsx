@@ -32,7 +32,7 @@ const motifs: Record<string, () => React.ReactNode> = {
   resources: () => <svg viewBox="0 0 300 200" className="motif-chart"><g><polyline points="40,150 90,110 130,128 170,70 220,92 260,40" /><polyline points="130,128 150,175 205,160" />{[[40, 150], [90, 110], [130, 128], [170, 70], [220, 92], [260, 40], [150, 175], [205, 160], [70, 50], [240, 150], [190, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i < 8 ? 3.2 : 1.6} style={{ animationDelay: `${i * .45}s` }} />)}</g></svg>,
   orbit: () => <svg viewBox="0 0 240 240" className="motif-orbit"><ellipse cx="120" cy="120" rx="100" ry="38" /><ellipse cx="120" cy="120" rx="70" ry="26" /><circle cx="120" cy="120" r="16" className="motif-orbit-planet" /><g className="motif-orbit-moon"><circle cx="220" cy="120" r="5" /></g></svg>,
 };
-const byEnglish: Record<string, string> = { WRITING: "writing", AESTHETICS: "aesthetics", FRENCH: "french", RESEARCH: "research", Research: "research", RESOURCES: "resources", EXPLORE: "orbit", READING: "orbit" };
+const byEnglish: Record<string, string> = { WRITING: "writing", AESTHETICS: "aesthetics", FRENCH: "french", RESEARCH: "research", Research: "research", RESOURCES: "resources", EXPLORE: "orbit", READING: "orbit", COSMOS: "orbit" };
 
 /** Each section opens with its own quiet, moving picture beside the title. */
 export function IntroMotif({ section }: { section: string }) {

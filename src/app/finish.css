@@ -657,3 +657,69 @@ html[data-cover] .site-header { --foreground: #f4f6ff; --background: #0b1630; --
 html[data-cover] .site-header .wordmark-star { box-shadow: 0 0 0 3px transparent, 0 0 0 4px rgb(255 255 255 / .5); }
 .site-header { transition: background-color .5s ease, border-color .5s ease, box-shadow .5s ease, color .5s ease; }
 @media (max-width: 700px) { .title-cycler h1 { font-size: clamp(30px, 8.6vw, 44px); line-height: 1.32; } }
+
+/* ---- Blue hour: smooth scrolling ---------------------------------------------------- */
+/* Live blur over a changing photo forces a re-blur of every card on every frame. In this theme
+   cards use a deeper translucent fill instead, the header a light blur, and the background only
+   cross-fades (no push-in), on its own compositor layer. */
+html[data-theme="blue"] :is(.home-introduction, .featured-writing, .featured-research, .letter, .home-mailbox, .content-entry, .life-experiment, .letter-compose, .mailbox-invite, .resource-directory, .french-masthead, .lesson-reader, .exercise-sheet, .member-profile, .featured-grid, .site-stats > div, .atlas-place, .next-article, .shelf-open) { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgb(12 24 54 / .72); }
+html[data-theme="blue"] .featured-grid { background-color: transparent; }
+html[data-theme="blue"] .site-header { backdrop-filter: blur(8px); background: rgb(10 20 46 / .78); }
+html[data-theme="blue"][data-cover] .site-header { backdrop-filter: none; background: transparent; }
+.blue-hour-scene { contain: strict; transform: translateZ(0); }
+.blue-hour-scene .blue-photos img { animation: none !important; transition-duration: 3.2s; will-change: opacity; }
+
+/* ==========================================================================
+   Your place in the cosmos
+   ========================================================================== */
+.cosmos-block { padding: 50px 0 20px; }
+.motion-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 40px; align-items: center; }
+@media (max-width: 800px) { .motion-grid { grid-template-columns: 1fr; } .motion-orbits { max-width: 240px; margin: 0 auto; } }
+.motion-orbits { width: 100%; overflow: visible; }
+.motion-ring circle:first-child { fill: none; stroke: var(--line); stroke-dasharray: 2 4; }
+.motion-body { fill: var(--foreground); }
+.motion-ring:nth-child(2) .motion-body { fill: #5b8fe0; } .motion-ring:nth-child(3) .motion-body { fill: #f2b65e; } .motion-ring:nth-child(4) .motion-body { fill: #b48cf0; }
+.motion-you { fill: #f2b65e; filter: drop-shadow(0 0 10px rgb(242 182 94 / .8)); }
+@media (prefers-reduced-motion: no-preference) { .motion-ring { animation: orbit-moon var(--d) linear infinite; transform-origin: 0 0; } }
+.motion-list { list-style: none; margin: 0; padding: 0; }
+.motion-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.motion-label { font-size: 15px; }
+.motion-distance { grid-row: span 2; align-self: center; font-size: clamp(24px, 3vw, 34px); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.motion-distance small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.motion-speed { font-size: 12px; color: var(--muted); }
+
+.light-ruler { position: relative; height: 150px; margin: 30px 0 10px; }
+.light-ruler-track { position: absolute; left: 0; right: 0; top: 74px; height: 1px; background: linear-gradient(90deg, var(--line), color-mix(in srgb, var(--foreground) 40%, transparent), var(--line)); }
+.light-ruler-tick { position: absolute; top: 84px; translate: -50% 0; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.light-ruler-tick::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 8px; background: var(--line); }
+.light-star { position: absolute; top: calc(10px + var(--row) * 18px); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.light-star-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--foreground); box-shadow: 0 0 10px color-mix(in srgb, var(--foreground) 50%, transparent); transition: scale .4s var(--ease-spring); }
+.light-star-name { font-size: 11px; white-space: nowrap; color: var(--muted); transition: color .3s ease; }
+.light-star::after { content: ""; position: absolute; top: 14px; width: 1px; height: calc(60px - var(--row) * 18px); background: var(--line); }
+.light-star:hover .light-star-dot, .light-star.is-chosen .light-star-dot { scale: 1.6; background: #f2b65e; box-shadow: 0 0 16px #f2b65e; }
+.light-star.is-chosen .light-star-name { color: var(--foreground); font-weight: 600; }
+@media (max-width: 800px) { .light-ruler { overflow-x: auto; } .light-star-name { display: none; } .light-star.is-chosen .light-star-name { display: block; } }
+.light-card { max-width: 720px; margin: 10px 0 0; padding: 26px 30px; border: 1px solid var(--line); border-radius: var(--card); animation: pop-in .35s var(--ease-out) both; }
+.light-card h3 { margin: 4px 0 10px; font-size: 26px; }
+.light-departure { margin: 0; font-size: 16px; }
+.light-departure strong { font-size: 22px; color: #e3a24a; }
+.light-event { margin: 10px 0 0; font-size: 14px; line-height: 1.9; color: color-mix(in srgb, var(--foreground) 80%, transparent); }
+
+.age-input { display: inline-flex; align-items: center; gap: 14px; margin: 6px 0 24px; font-size: 14px; }
+.age-input input { padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--panel); color: var(--foreground); font: inherit; }
+.age-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin: 0 0 22px; border: 1px solid var(--line); border-radius: var(--card); overflow: hidden; background: var(--line); }
+.age-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 20px 22px; background: var(--background); }
+.age-stats dt { font-size: 12px; color: var(--muted); }
+.age-stats dd { margin: 0; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.age-stats small { font-size: 13px; font-weight: 400; }
+.age-star { max-width: 760px; font-size: 17px; line-height: 2; }
+.age-star strong { color: #e3a24a; }
+html[data-theme="blue"] .age-stats > div { background: rgb(12 24 54 / .72); }
+/* Names appear on hover or when chosen; the chips below are the easy way to pick. */
+.light-star-name { opacity: 0; transition: opacity .25s ease, color .3s ease; }
+.light-star:hover .light-star-name, .light-star.is-chosen .light-star-name { opacity: 1; }
+.light-star:hover, .light-star.is-chosen { z-index: 2; }
+.light-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.light-chips button { padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--pill); font-size: 12px; color: var(--muted); transition: color .3s ease, border-color .3s ease, background-color .3s ease; }
+.light-chips button:hover { color: var(--foreground); }
+.light-chips button[aria-pressed="true"] { color: var(--background); background: var(--foreground); border-color: var(--foreground); }
