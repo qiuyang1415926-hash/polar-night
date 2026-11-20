@@ -742,3 +742,22 @@ html[data-theme="blue"] .age-stats > div { background: rgb(12 24 54 / .72); }
 .cosmic-ornament.is-open html[data-theme="blue"] @media (max-width: 700px) { .cosmic-ornament { left: 14px; bottom: 14px; } .ornament-orrery { width: 48px; height: 48px; } .ornament-orrery svg { width: 38px; height: 38px; } }
 @media print { .cosmic-ornament { display: none; } }
 @media (max-width: 700px) { .minimal-footer { padding-bottom: 90px; } }
+
+/* ==========================================================================
+   Polar day: black text. Light grey labels and faded body text washed out on
+   the pale background, so in this theme text is near-black and secondary
+   text a dark grey. (The photo cover keeps its own white text.)
+   ========================================================================== */
+html[data-theme="light"] { --foreground: #111; --muted: #4a4a4a; --line: #d8d8d8; --accent: #111; }
+html[data-theme="light"] :is(.desktop-nav a, .header-tool, .appearance-menu > summary, .signin) { color: #111; }
+html[data-theme="light"] :is(.prose, .reading-note, .story-note, .shelf-note, .light-event, .elaina-lede, .intro-description, .hero-english, .home-introduction p, .media-note-text, .content-entry p, .featured-writing p, .identity-bio, .article-lead, .page-intro .intro-description, .motion-speed, .reading-quote, .shelf-quote, .lab-controls span) { color: #1f1f1f; }
+html[data-theme="light"] :is(.eyebrow, .quiet-note, .result-count, .section-aside, .collection-item-subtitle, .article-date, .reading-meta, .reading-author, .story-meta, .latest-kind, .latest-list time, .site-stats dt, .age-stats dt, .media-tile figcaption, .atlas-sub, .footer-links a, .minimal-footer, .orbit-clock small, .filter-tabs button, .layout-switch button, .atlas-controls button, .lab-tabs button, .night-count, .light-star-name, .light-ruler-tick, .shelf-empty, .sky-muted, .home-greeting, .credit-note) { color: #3d3d3d; }
+html[data-theme="light"] .filter-tabs button[aria-pressed="true"] { color: #fff; }
+html[data-theme="light"] .lab-tabs button[aria-selected="true"] { color: #eef3ff; }
+html[data-theme="light"] .layout-switch button[aria-pressed="true"] { color: #111; }
+html[data-theme="light"] .atlas-controls button[aria-pressed="true"] { color: #111; }
+/* Back to white wherever text sits on a dark or photographic surface. */
+html[data-theme="light"] :is(.home-cover, .sky-panel, .night-sky, .lab-stage) :is(.eyebrow, .quiet-note, .sky-muted, .home-greeting, .lab-controls span, .hero-english) { color: inherit; }
+html[data-theme="light"] .home-cover :is(.home-greeting, .hero-english) { color: rgb(236 241 255 / .86); }
+html[data-theme="light"] .sky-panel :is(.eyebrow, .sky-muted) { color: rgb(234 244 239 / .7); }
+html[data-theme="light"] .lab-stage .lab-controls span { color: rgb(220 228 255 / .8); }

@@ -42,7 +42,6 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
   const [trail, setTrail] = useState(true);
   const [active, setActive] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-  const [hint, setHint] = useState(false);
   const box = useRef<HTMLDivElement>(null), viewRef = useRef(view), animation = useRef(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>()), gesture = useRef<{ view: View; distance: number; cx: number; cy: number } | null>(null);
   /** State for rendering, ref for gestures that must read the latest view between renders. */
@@ -54,7 +53,7 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
     const observer = new ResizeObserver(() => setWidth(node.clientWidth)); observer.observe(node);
     // Zoom only on pinch (ctrlKey) or ⌘/Ctrl + wheel, so the page never gets stuck under the map.
     const wheel = (event: WheelEvent) => {
-      if (!event.ctrlKey && !event.metaKey) { setHint(true); return; }
+      if (!event.ctrlKey && !event.metaKey) return;
       event.preventDefault(); cancelAnimationFrame(animation.current);
       const next = zoomView(viewRef.current, node.getBoundingClientRect(), event.clientX, event.clientY, Math.exp(event.deltaY * .0025));
       viewRef.current = next; setView(next);
@@ -62,7 +61,6 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
     node.addEventListener("wheel", wheel, { passive: false });
     return () => { observer.disconnect(); node.removeEventListener("wheel", wheel); };
   }, []);
-  useEffect(() => { if (!hint) return; const timer = setTimeout(() => setHint(false), 1600); return () => clearTimeout(timer); }, [hint]);
 
   function zoomAt(clientX: number, clientY: number, factor: number) {
     cancelAnimationFrame(animation.current);
@@ -150,7 +148,6 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
         </button>;
       })}
       <span className="atlas-sun-label" style={position(sunPoint.x, sunPoint.y)}>{t("太阳直射", "Sun overhead")}</span>
-      <p className={`atlas-hint${hint ? " is-visible" : ""}`} aria-hidden="true">{t("按住 ⌘ / Ctrl 滚动缩放，或双指捏合", "Hold ⌘ / Ctrl and scroll, or pinch, to zoom")}</p>
     </div>
     {!located.length ? <p className="quiet-note atlas-empty">{t("还没有带地点的公开照片。在后台为照片添加地点后，它们会亮在这张地图上。", "No photos with places yet. Add a place to a photo in the studio and it will light up here.")}</p> :
       <div className="atlas-places">{located.map(item => <div key={item.id} className={`atlas-place${focused?.items.some(entry => entry.id === item.id) ? " is-active" : ""}`}><button className="atlas-place-main" onClick={() => { if (!mapped(item)) return; const point = projectLocation(item.location!.latitude, item.location!.longitude); setActive(item.id); flyTo({ w: W / 3.2, x: point.x - W / 6.4, y: point.y - W / 12.8 }); }}>
