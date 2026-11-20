@@ -1,11 +1,14 @@
+import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { getAuroraActivity } from "@/lib/aurora-activity";
 import { kpLevel, moonPath, moonPhase, polarStatus } from "@/lib/sky";
+import { shanghaiEvening } from "@/lib/planets";
 import { translator, type Locale } from "@/lib/i18n";
 
 /** Tonight's sky: the moon, the Arctic's polar night, and live aurora activity. */
 export function SkyPanel({ locale }: { locale: Locale }) {
   const t = translator(locale), now = new Date(), moon = moonPhase(now), polar = polarStatus(now);
+  const evening = shanghaiEvening(now), names = evening.planets.map(p => ({ mercury: ["水星", "Mercury"], venus: ["金星", "Venus"], mars: ["火星", "Mars"], jupiter: ["木星", "Jupiter"], saturn: ["土星", "Saturn"] } as Record<string, string[]>)[p.id]?.[locale === "en" ? 1 : 0]).filter(Boolean);
   const total = polar.day - 1 + polar.daysLeft;
   const polarLine = polar.state === "night"
     ? t(`极夜第 ${polar.day} 天 · 再过 ${polar.daysLeft} 天，太阳回来`, `Polar night, day ${polar.day} · the sun returns in ${polar.daysLeft} days`)
@@ -22,6 +25,7 @@ export function SkyPanel({ locale }: { locale: Locale }) {
     <div className="sky-polar">
       <p className="eyebrow">{t("特罗姆瑟 · 北纬 69.6°", "Tromsø · 69.6° N")}</p>
       <p className="sky-polar-line">{polarLine}</p>
+      <p className="sky-planets"><Link href="/cosmos#planets">{names.length ? t(`今晚上海抬头可见：${names.join("、")}`, `Over Shanghai tonight: ${names.join(", ")}`) : t("今晚上海没有明亮的行星", "No bright planets over Shanghai tonight")} →</Link></p>
       {polar.state !== "normal" && <div className="sky-progress" role="img" aria-label={polarLine}><span style={{ "--p": `${Math.round((polar.day / Math.max(1, total)) * 100)}%` } as CSSProperties} /></div>}
     </div>
     <Suspense fallback={<div className="sky-aurora is-loading" aria-hidden="true"><p className="eyebrow">{t("极光活动", "Aurora activity")}</p><div className="kp-bars">{Array.from({ length: 8 }, (_, i) => <span key={i} />)}</div></div>}>

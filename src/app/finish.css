@@ -780,3 +780,88 @@ html[data-theme="blue"] .home-cover dialog { --foreground: #edf1fb; --muted: #ae
 .footer-credit { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; color: var(--muted); transition: color .3s ease, background-color .3s ease; }
 .footer-credit:hover { color: var(--foreground); background: var(--surface); }
 .home-cover dialog :is(.text-link, .window-x, button) { color: var(--foreground); } .home-cover dialog :is(h1, h2, h3, .hero-title-line) { text-shadow: none; }
+
+/* ==========================================================================
+   The planets tonight — a sky dome you hold overhead, and today's orrery
+   ========================================================================== */
+.planet-controls { display: grid; gap: 12px; margin: 0 0 26px; }
+.planet-controls .light-chips { margin: 0; }
+.planet-controls .light-chips button:disabled { opacity: .5; }
+.planet-time { display: grid; grid-template-columns: minmax(150px, auto) 1fr; align-items: center; gap: 18px; max-width: 720px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.planet-time input { width: 100%; accent-color: #e3a24a; }
+.planet-place { margin: 0; font-size: 12px; color: var(--muted); }
+.planet-grid { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 44px; align-items: start; }
+@media (max-width: 820px) { .planet-grid { grid-template-columns: 1fr; } .planet-dome { max-width: 380px; margin-inline: auto; } }
+.planet-dome, .planet-orrery { margin: 0; }
+.planet-dome svg, .planet-orrery svg { width: 100%; overflow: visible; }
+.planet-dome figcaption, .planet-orrery figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+.dome-sky { fill: #050a1c; stroke: color-mix(in srgb, var(--foreground) 30%, transparent); transition: fill .8s ease; }
+.planet-dome.is-twilight .dome-sky { fill: #1d3266; }
+.planet-dome.is-day .dome-sky { fill: #8fb8ea; }
+.dome-ring { fill: none; stroke: rgb(255 255 255 / .14); stroke-dasharray: 2 3; }
+.planet-dome.is-day .dome-ring { stroke: rgb(255 255 255 / .45); }
+.dome-cardinal { font-size: 9px; fill: var(--muted); text-anchor: middle; dominant-baseline: middle; }
+.dome-sun circle { fill: #ffd27a; filter: drop-shadow(0 0 8px #ffcf6e); }
+.dome-sun text, .dome-planet text { font-size: 7.5px; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / .35); stroke-width: 2px; }
+.dome-planet circle { fill: var(--c); filter: drop-shadow(0 0 4px var(--c)); }
+.dome-planet:is(.is-daylight, .is-glare, .is-faint) { opacity: .5; }
+.dome-planet, .dome-sun { transition: transform .35s var(--ease-out); }
+.planet-list { list-style: none; margin: 0; padding: 0; }
+.planet-list li { display: grid; grid-template-columns: 12px auto 1fr; align-items: baseline; gap: 2px 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.planet-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); align-self: center; }
+.planet-list strong { font-size: 15px; }
+.planet-status { font-size: 13px; text-align: right; color: var(--muted); }
+.planet-list li.is-visible .planet-status { color: var(--foreground); font-weight: 600; }
+.planet-list li:not(.is-visible) .planet-dot { opacity: .45; box-shadow: none; }
+.planet-light { grid-column: 2 / -1; font-size: 11px; color: var(--muted); }
+.planet-orrery { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 32px; align-items: center; margin-top: 44px; }
+.planet-orrery figcaption { text-align: left; max-width: 34ch; line-height: 1.9; }
+@media (max-width: 820px) { .planet-orrery { grid-template-columns: 1fr; justify-items: center; } .planet-orrery svg { max-width: 320px; } .planet-orrery figcaption { text-align: center; } }
+.orrery-orbit { fill: none; stroke: var(--line); }
+.orrery-body { fill: var(--c); filter: drop-shadow(0 0 3px var(--c)); transition: cx .5s var(--ease-out), cy .5s var(--ease-out); }
+.orrery-label { font-size: 6.5px; text-anchor: middle; fill: var(--muted); }
+.is-earth .orrery-label { fill: var(--foreground); font-weight: 600; }
+.orrery-sun { fill: #ffd27a; filter: drop-shadow(0 0 6px #ffcf6e); }
+
+/* ==========================================================================
+   Ride a beam of light — a log ruler from the Sun to Proxima
+   ========================================================================== */
+.photon-panel { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 18px; }
+.photon-readout p { margin: 0; }
+.photon-time { font-size: clamp(34px, 5vw, 54px); font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.photon-km { margin-top: 4px !important; font-size: 15px; color: #e3a24a; font-variant-numeric: tabular-nums; }
+.photon-next { margin-top: 6px !important; font-size: 13px; color: var(--muted); }
+.photon-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.photon-buttons .light-chips { margin: 0; }
+.photon-track { position: relative; height: 128px; margin: 10px 0; }
+.photon-track::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 1px; background: var(--line); }
+.photon-trail { position: absolute; left: 0; top: 59px; width: var(--p); height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgb(255 210 122 / .1), #ffd27a); }
+.photon { position: absolute; left: var(--p); top: 61px; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 10px 3px #ffd27a, 0 0 30px 8px rgb(255 190 90 / .45); }
+.photon-sun { position: absolute; left: 0; top: 61px; width: 22px; height: 22px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fff3c4, #ffb84d 60%, transparent 72%); }
+.photon-stop { position: absolute; top: calc(4px + var(--row) * 22px); translate: -50% 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
+.photon-stop::after { content: ""; position: absolute; top: 18px; width: 1px; height: calc(38px - var(--row) * 22px); background: var(--line); }
+.photon-stop-dot { position: absolute; top: calc(52px - var(--row) * 22px); width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: var(--background); transition: background-color .3s ease, border-color .3s ease; }
+.photon-stop.is-passed .photon-stop-dot { background: #ffd27a; border-color: #ffd27a; }
+.photon-stop-name { font-size: 11px; white-space: nowrap; color: var(--muted); }
+.photon-stop.is-passed .photon-stop-name { color: var(--foreground); }
+.photon-tick { position: absolute; top: 74px; translate: -50% 0; font-size: 10px; color: var(--muted); }
+.photon-tick::before { content: ""; position: absolute; left: 50%; top: -9px; width: 1px; height: 6px; background: var(--line); }
+.photon-note { max-width: 720px; animation: pop-in .35s var(--ease-out) both; }
+@media (max-width: 800px) { .photon-stop-name { display: none; } .photon-stop.is-passed:has(+ .photon-stop:not(.is-passed)) .photon-stop-name, .photon-stop:not(.is-passed):hover .photon-stop-name { display: block; } }
+/* Only where you are and where you're heading are named; the rest name themselves on hover. */
+.photon-stop { top: 4px; }
+.photon-stop::after { height: 38px; }
+.photon-stop-dot { top: 52px; }
+.photon-stop-name { opacity: 0; transition: opacity .25s ease; }
+.photon-stop:is(.is-current, .is-next, :hover, :focus-visible) .photon-stop-name { opacity: 1; display: block; }
+.photon-stop:is(.is-current, .is-next) { z-index: 2; }
+.photon-stop.is-next .photon-stop-name { color: var(--muted); }
+.photon-stop.is-current .photon-stop-name { font-weight: 600; color: #e3a24a; }
+.photon-stop.is-next + .photon-stop:hover .photon-stop-name { display: block; }
+@media (max-width: 800px) { .photon-stop-name { display: block; } }
+.photon-stop.is-current .photon-stop-name { translate: 0 -20px; }
+.photon-track { margin-top: 30px; }
+.dome-planet.is-faint text { display: none; }
+.sky-planets { margin: 10px 0 0; font-size: 13px; }
+.sky-planets a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 4px; transition: text-decoration-color .3s ease; }
+.sky-planets a:hover { text-decoration-color: currentColor; }

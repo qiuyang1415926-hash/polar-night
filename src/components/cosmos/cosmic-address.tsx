@@ -2,6 +2,8 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useLocale } from "@/components/locale-provider";
 import { translator } from "@/lib/i18n";
+import { PlanetsTonight } from "@/components/cosmos/planets-tonight";
+import { PhotonRide } from "@/components/cosmos/photon-ride";
 import { departure, formatYear, lifeInSpace, motions, stars, type Star } from "@/lib/cosmos";
 
 const BIRTH_KEY = "polar-night.birthday";
@@ -34,12 +36,13 @@ function TimeMachine() {
   const locale = useLocale(), t = translator(locale), year = new Date().getFullYear();
   const [chosen, setChosen] = useState<Star>(stars.find(star => star.id === "polaris")!);
   const position = (ly: number) => (Math.log10(ly) - Math.log10(3)) / (Math.log10(4e6) - Math.log10(3)) * 100;
+  const pct = (ly: number) => `${position(ly).toFixed(3)}%`;
   return <section className="cosmos-block" aria-labelledby="time-title">
     <div className="section-heading"><div><h2 id="time-title">{t("星光时间机器", "The starlight time machine")}</h2><p className="section-aside">{t("你看到的每颗星，都是它很久以前的样子。点一颗，看看它的光是哪一年出发的。", "Every star you see is how it looked long ago. Pick one to see when its light set out.")}</p></div></div>
     <div className="light-ruler" role="group" aria-label={t("按距离排列的恒星", "Stars by distance")}>
       <div className="light-ruler-track" />
-      {[10, 100, 1000, 1e4, 1e5, 1e6].map(tick => <span key={tick} className="light-ruler-tick" style={{ left: `${position(tick)}%` }}>{tick >= 1e4 ? (locale === "en" ? `${tick / 1000}k` : `${tick / 1e4} 万`) : tick}{t(" 光年", " ly")}</span>)}
-      {stars.map((star, i) => <button key={star.id} className={`light-star${star.id === chosen.id ? " is-chosen" : ""}`} style={{ left: `${position(star.ly)}%`, "--row": i % 3 } as CSSProperties} onClick={() => setChosen(star)} aria-pressed={star.id === chosen.id}><span className="light-star-dot" /><span className="light-star-name">{t(star.zh, star.en)}</span></button>)}
+      {[10, 100, 1000, 1e4, 1e5, 1e6].map(tick => <span key={tick} className="light-ruler-tick" style={{ left: pct(tick) }}>{tick >= 1e4 ? (locale === "en" ? `${tick / 1000}k` : `${tick / 1e4} 万`) : tick}{t(" 光年", " ly")}</span>)}
+      {stars.map((star, i) => <button key={star.id} className={`light-star${star.id === chosen.id ? " is-chosen" : ""}`} style={{ left: pct(star.ly), "--row": String(i % 3) } as CSSProperties} onClick={() => setChosen(star)} aria-pressed={star.id === chosen.id}><span className="light-star-dot" /><span className="light-star-name">{t(star.zh, star.en)}</span></button>)}
     </div>
     <div className="light-chips" role="group" aria-label={t("选择一颗星", "Choose a star")}>{stars.map(star => <button key={star.id} aria-pressed={star.id === chosen.id} onClick={() => setChosen(star)}>{t(star.zh, star.en)}</button>)}</div>
     <article className="light-card" key={chosen.id} aria-live="polite">
@@ -75,5 +78,5 @@ function SameAge() {
 
 /** Where you are, and when: your motion through space, how old starlight is, and starlight your age. */
 export function CosmicAddress() {
-  return <><Motion /><TimeMachine /><SameAge /></>;
+  return <><Motion /><PlanetsTonight /><PhotonRide /><TimeMachine /><SameAge /></>;
 }
