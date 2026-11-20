@@ -18,6 +18,7 @@ import {Morph,morphName} from "@/components/site/morph";
 import {SkyPanel} from "@/components/home/sky-panel";
 import {Latest} from "@/components/home/latest";
 import {ReadingShelf} from "@/components/reading/reading-shelf";
+import {Greeting} from "@/components/home/greeting";
 export const dynamic="force-dynamic";
 export default async function Home(){
  const [{locale,t},home,activity,allArticles]=await Promise.all([getTranslator(),getPublicHome(),getSiteIndex(),getPublishedArticles()]);
@@ -28,7 +29,7 @@ export default async function Home(){
   <section className="home-hero">
    <HeroSky/>
    <HomeTools today={today} items={activity.filter(item=>item.date).map(item=>({...item,description:item.description.slice(0,item.kind==="随记"?10000:400)}))}/>
-   <div className="hero-title-wrap"><h1>{lines.map((line,index)=><span className={index?'hero-title-line hero-emphasis':'hero-title-line'} key={index}>{line}</span>)}</h1><HeroInk/></div>
+   <Greeting/><div className="hero-title-wrap"><h1>{lines.map((line,index)=><span className={index?'hero-title-line hero-emphasis':'hero-title-line'} key={index}>{line}</span>)}</h1><HeroInk/></div>
    <div className="hero-bottom"><p className="hero-english">{content.intro}</p><Link href="#explore" className="text-link hero-explore">Explore <span aria-hidden="true">↓</span></Link></div>
   </section>
   <HomeIntroduction content={content}/>
