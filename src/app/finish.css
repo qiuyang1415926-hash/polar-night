@@ -653,8 +653,19 @@ html[data-locale="en"] .title-cycler h1 { letter-spacing: -.02em; line-height: 1
 @media (max-width: 700px) { .title-cycler-hint { position: static; display: block; opacity: .8; translate: none; margin-top: -12px; } }
 
 /* The header floats transparent over the cover until it has been scrolled past. */
-html[data-cover] .site-header { --foreground: #f4f6ff; --background: #0b1630; --surface: rgb(255 255 255 / .14); --line: rgb(255 255 255 / .24); background: transparent; border-bottom-color: transparent; box-shadow: none; backdrop-filter: none; color: #f4f6ff; }
-html[data-cover] .site-header .wordmark-star { box-shadow: 0 0 0 3px transparent, 0 0 0 4px rgb(255 255 255 / .5); }
+/* Only the header's own bar turns light; its menus and dialogs keep the page's colours (they sit
+   inside the header in the DOM, so variables must not be overridden on the header itself). An
+   open mobile menu brings the solid header back. */
+html[data-cover] .site-header:not(:has(.mobile-nav)) { background: transparent; border-bottom-color: transparent; box-shadow: none; backdrop-filter: none; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) :is(.wordmark, .desktop-nav a, .header-tool, .appearance-menu > summary, .signin, .menu-toggle) { color: #f4f6ff; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a[aria-current="page"]::after { background: #f4f6ff; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .nav-glider { background: rgb(255 255 255 / .14); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .menu-toggle { background: rgb(255 255 255 / .14); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .language-toggle { border-color: rgb(255 255 255 / .35); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .language-thumb { background: #f4f6ff; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .language-toggle > span[lang] { color: rgb(244 246 255 / .75); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .language-toggle[data-locale="zh"] > span[lang="zh-CN"], html[data-cover] .site-header:not(:has(.mobile-nav)) .language-toggle[data-locale="en"] > span[lang="en"] { color: #0b1630; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .wordmark-star { box-shadow: 0 0 0 3px transparent, 0 0 0 4px rgb(255 255 255 / .5); }
 .site-header { transition: background-color .5s ease, border-color .5s ease, box-shadow .5s ease, color .5s ease; }
 @media (max-width: 700px) { .title-cycler h1 { font-size: clamp(30px, 8.6vw, 44px); line-height: 1.32; } }
 
@@ -665,7 +676,7 @@ html[data-cover] .site-header .wordmark-star { box-shadow: 0 0 0 3px transparent
 html[data-theme="blue"] :is(.home-introduction, .featured-writing, .featured-research, .letter, .home-mailbox, .content-entry, .life-experiment, .letter-compose, .mailbox-invite, .resource-directory, .french-masthead, .lesson-reader, .exercise-sheet, .member-profile, .featured-grid, .site-stats > div, .atlas-place, .next-article, .shelf-open) { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgb(12 24 54 / .72); }
 html[data-theme="blue"] .featured-grid { background-color: transparent; }
 html[data-theme="blue"] .site-header { backdrop-filter: blur(8px); background: rgb(10 20 46 / .78); }
-html[data-theme="blue"][data-cover] .site-header { backdrop-filter: none; background: transparent; }
+html[data-theme="blue"][data-cover] .site-header:not(:has(.mobile-nav)) { backdrop-filter: none; background: transparent; }
 .blue-hour-scene { contain: strict; transform: translateZ(0); }
 .blue-hour-scene .blue-photos img { animation: none !important; transition-duration: 3.2s; will-change: opacity; }
 
@@ -761,3 +772,11 @@ html[data-theme="light"] :is(.home-cover, .sky-panel, .night-sky, .lab-stage) :i
 html[data-theme="light"] .home-cover :is(.home-greeting, .hero-english) { color: rgb(236 241 255 / .86); }
 html[data-theme="light"] .sky-panel :is(.eyebrow, .sky-muted) { color: rgb(234 244 239 / .7); }
 html[data-theme="light"] .lab-stage .lab-controls span { color: rgb(220 228 255 / .8); }
+/* Windows opened from the cover (calendar, music) are dialogs inside it: give them back the
+   theme's own colours instead of the cover's white-on-photo ones. */
+.home-cover dialog { --foreground: #111; --muted: #4a4a4a; --line: #d8d8d8; --surface: #f6f6f4; --panel: #fff; --accent: #111; color: var(--foreground); }
+html[data-theme="dark"] .home-cover dialog { --foreground: #e9e7e2; --muted: #aaa9a4; --line: #3d4143; --surface: #25282b; --panel: #24272a; --accent: #d6dfcd; }
+html[data-theme="blue"] .home-cover dialog { --foreground: #edf1fb; --muted: #aebbd6; --line: rgb(170 190 235 / .2); --surface: rgb(36 58 104 / .42); --panel: rgb(16 30 62 / .96); --accent: #f2c4a8; }
+.footer-credit { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; color: var(--muted); transition: color .3s ease, background-color .3s ease; }
+.footer-credit:hover { color: var(--foreground); background: var(--surface); }
+.home-cover dialog :is(.text-link, .window-x, button) { color: var(--foreground); } .home-cover dialog :is(h1, h2, h3, .hero-title-line) { text-shadow: none; }
