@@ -30,6 +30,7 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   result={title:field("title","首页大标题",180),intro:field("intro","首页英文介绍",1500),heroImage,heroAlt:field("heroAlt","首页图片描述",500,false),heroCaption:field("heroCaption","首页图片附注",500,false),spaceTitle:field("spaceTitle","空间介绍标题",180),spaceBody:field("spaceBody","极夜与极光介绍",10000),quote:field("quote","页尾引言",1000),quoteBy:field("quoteBy","引言署名",180,false)};
   // English reading of the home page is optional; older saved documents simply lack these keys.
   const english=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);
+  result={...result,altTitles:english("altTitles","更多标语",2000),altTitlesEn:english("altTitlesEn","英文版 · 更多标语",2000)};
   result={...result,titleEn:english("titleEn","英文版 · 首页大标题",180),heroAltEn:english("heroAltEn","英文版 · 图片画面描述",500),spaceTitleEn:english("spaceTitleEn","英文版 · 介绍标题",180),spaceBodyEn:english("spaceBodyEn","英文版 · 介绍正文",10000),quoteEn:english("quoteEn","英文版 · 页尾引言",1000),quoteByEn:english("quoteByEn","英文版 · 引言署名",180)};
  }else if(kind==="research"){
   if(!["code","game","note","life","section"].includes(String(data.mode)))throw new InputError("请选择栏目、笔记、内置生命游戏、代码或 HTML 小游戏。");

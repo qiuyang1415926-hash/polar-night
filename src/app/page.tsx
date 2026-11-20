@@ -6,11 +6,13 @@ import {getPublishedArticles} from "@/lib/cms/public";
 import {isElainaPost} from "@/lib/elaina";
 import {shanghaiDate} from "@/lib/site-content";
 import {sections} from "@/lib/content";
-import {localizeHome} from "@/lib/home";
+import {homeTitles,localizeHome} from "@/lib/home";
+import {TitleCycler} from "@/components/home/title-cycler";
+import {CoverWatcher} from "@/components/home/cover-watcher";
+import {BlueHourPhotos} from "@/components/site/blue-hour";
 import {getTranslator} from "@/lib/i18n-server";
 import {HomeTools} from "@/components/site/home-tools";
 import {HomeIntroduction} from "@/components/home-introduction";
-import {HeroInk} from "@/components/site/hero-ink";
 import {HeroSky} from "@/components/site/hero-sky";
 import {SectionSymbol} from "@/components/site/section-symbol";
 import {Term} from "@/components/site/term";
@@ -24,13 +26,17 @@ export default async function Home(){
  const [{locale,t},home,activity,allArticles]=await Promise.all([getTranslator(),getPublicHome(),getSiteIndex(),getPublishedArticles()]);
  const content=localizeHome(home,locale),today=shanghaiDate(new Date().toISOString());
  const articles=allArticles.filter(post=>!isElainaPost(post));
- const lines=content.title.split('\n');
  return <>
-  <section className="home-hero">
+  <section className="home-hero home-cover">
+   <BlueHourPhotos className="cover-photos" interval={12000}/>
+   <div className="cover-shade" aria-hidden="true"/>
    <HeroSky/>
+   <CoverWatcher/>
    <HomeTools today={today} items={activity.filter(item=>item.date).map(item=>({...item,description:item.description.slice(0,item.kind==="随记"?10000:400)}))}/>
-   <Greeting/><div className="hero-title-wrap"><h1>{lines.map((line,index)=><span className={index?'hero-title-line hero-emphasis':'hero-title-line'} key={index}>{line}</span>)}</h1><HeroInk/></div>
+   <Greeting/>
+   <div className="hero-title-wrap"><TitleCycler titles={homeTitles(content,locale)}/></div>
    <div className="hero-bottom"><p className="hero-english">{content.intro}</p><Link href="#explore" className="text-link hero-explore">Explore <span aria-hidden="true">↓</span></Link></div>
+   <Link href="/credits" className="cover-credit">{t("实拍蓝调 · 影像鸣谢","Real blue-hour photographs · credits")} ↗</Link>
   </section>
   <HomeIntroduction content={content}/>
   <section className="hero-image"><Image src={content.heroImage||"/images/mountain.jpg"} alt={content.heroAlt||t("山与湖","Mountain and lake")} unoptimized fill priority sizes="(max-width:800px) 100vw,1200px"/>{content.heroCaption&&<div className="image-overlay"><span>{content.heroCaption}</span></div>}</section>

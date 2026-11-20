@@ -22,10 +22,10 @@ export function HeroSky() {
     const pointer = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, px: 0, py: 0, active: false };
 
     function readColor() {
-      const value = getComputedStyle(document.documentElement).getPropertyValue("--foreground").trim();
-      const hex = /^#([0-9a-f]{6})/i.exec(value)?.[1];
-      color = hex ? [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(",") : "32,32,32";
-      dark = document.documentElement.dataset.theme !== "light";
+      // The canvas's own text colour: white over the photo cover, ink on plain pages.
+      const rgb = (getComputedStyle(el!).color.match(/\d+(\.\d+)?/g) ?? ["32", "32", "32"]).slice(0, 3).map(Number);
+      color = rgb.join(",");
+      dark = (rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11) > 128;
     }
     function resize() {
       const box = hero!.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 2);

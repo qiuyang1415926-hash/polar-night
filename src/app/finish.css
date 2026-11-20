@@ -137,7 +137,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 /* Deep indigo above, dusk-blue panels; text stays crisp over the drawn sky. */
 html[data-theme="blue"] { --background: #0b1630; --panel: rgb(16 30 62 / .78); --surface: rgb(36 58 104 / .42); --foreground: #edf1fb; --muted: #aebbd6; --line: rgb(170 190 235 / .2); --accent: #f2c4a8; color-scheme: dark; }
 .blue-hour-scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: linear-gradient(#080f26 0%, #16295a 48%, #3c5a96 70%, #e3a594 79%, #1a2d58 80%, #070f22 100%); animation: aurora-arrive 1.6s ease both; }
-.blue-hour-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* A light veil where reading happens; the sky and its glow stay clear. */
 .blue-hour-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 12 30 / .12), transparent 30%, transparent 55%, rgb(4 9 24 / .35)); }
 html[data-theme="blue"] .site-main { background: transparent; }
@@ -613,3 +612,48 @@ html[data-locale="en"] .story-stamp { width: 66px; height: 66px; font-size: 9px;
 }
 @keyframes heading-spark { from { opacity: 0; scale: .2; rotate: -90deg; } to { opacity: .85; scale: 1; rotate: 0deg; } }
 @media (max-width: 760px) { .section-block > .section-heading h2::before { display: none; } }
+
+/* ==========================================================================
+   Home cover — a full-bleed blue-hour photograph under the title
+   ========================================================================== */
+html { overflow-x: clip; }
+.home-cover { --foreground: #f4f6ff; --muted: rgb(232 238 255 / .8); --line: rgb(255 255 255 / .3); --surface: rgb(255 255 255 / .12); --panel: rgb(14 24 54 / .55); --accent: #ffd9b8;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh;
+  margin: calc(-1 * var(--header-h, 92px)) calc(50% - 50vw) 0; padding: calc(var(--header-h, 92px) + 12vh) max(50px, calc(50vw - 550px)) 10vh; color: var(--foreground); }
+@media (max-width: 700px) { .home-cover { min-height: 88svh; padding-left: 22px; padding-right: 22px; padding-bottom: 8vh; } }
+.blue-photos { position: absolute; inset: 0; overflow: hidden; background: #0c1734; }
+.blue-photos img { object-fit: cover; opacity: 0; transition: opacity 2.6s ease; }
+.blue-photos img.is-current { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .blue-photos img.is-current { animation: ken-burns 22s ease-out both; } }
+@keyframes ken-burns { from { scale: 1.04; } to { scale: 1.14; translate: -1.5% -1%; } }
+.cover-photos { z-index: -3; }
+.cover-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgb(6 12 30 / .55) 0, rgb(6 12 30 / .08) 28%, rgb(6 12 30 / .05) 50%, rgb(6 12 30 / .62) 100%); }
+.home-cover .hero-sky { color: #fff; z-index: -1; -webkit-mask-image: linear-gradient(#000 0 55%, transparent 85%); mask-image: linear-gradient(#000 0 55%, transparent 85%); }
+.home-cover .home-tools { top: calc(var(--header-h, 92px) + 24px); right: max(50px, calc(50vw - 550px)); background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .22); backdrop-filter: blur(14px); color: #fff; }
+.home-cover .hero-title-wrap { padding: 0; }
+.home-cover .hero-bottom p { color: var(--muted); }
+.home-cover .home-greeting { margin: 0 0 6px; color: var(--muted); }
+.home-cover .text-link { color: #fff; }
+.home-cover h1, .home-cover .hero-title-line { text-shadow: 0 2px 30px rgb(0 10 40 / .35); }
+.home-cover .hero-emphasis { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; }
+.cover-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; font-size: 11px; letter-spacing: .04em; color: rgb(232 238 255 / .6); }
+.cover-credit:hover { color: #fff; }
+@media (max-width: 700px) { .home-cover .home-tools { right: 22px; } .cover-credit { right: 22px; bottom: 12px; } }
+
+/* The title answers a click with another line. */
+.title-cycler { display: block; width: 100%; padding: 0; margin: 0; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; }
+.title-cycler h1 { margin: 0; padding: 16px 0 26px; font-size: clamp(46px, 7vw, 96px); line-height: 1.28; letter-spacing: .01em; }
+.title-cycler .hero-title-line { display: block; animation: none; }
+.cycle-char { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) { .cycle-char { animation: char-rise .9s var(--ease-out) both; animation-delay: calc(var(--i) * 34ms); } }
+.title-cycler-hint { position: absolute; right: 0; bottom: 30px; font-size: 12px; letter-spacing: .06em; color: var(--muted); opacity: 0; translate: 0 6px; transition: opacity .35s ease, translate .35s var(--ease-out); }
+.title-cycler:hover .title-cycler-hint, .title-cycler:focus-visible .title-cycler-hint { opacity: 1; translate: none; }
+.title-cycler:focus-visible { outline-offset: 10px; border-radius: 12px; }
+html[data-locale="en"] .title-cycler h1 { letter-spacing: -.02em; line-height: 1.12; }
+@media (max-width: 700px) { .title-cycler-hint { position: static; display: block; opacity: .8; translate: none; margin-top: -12px; } }
+
+/* The header floats transparent over the cover until it has been scrolled past. */
+html[data-cover] .site-header { --foreground: #f4f6ff; --background: #0b1630; --surface: rgb(255 255 255 / .14); --line: rgb(255 255 255 / .24); background: transparent; border-bottom-color: transparent; box-shadow: none; backdrop-filter: none; color: #f4f6ff; }
+html[data-cover] .site-header .wordmark-star { box-shadow: 0 0 0 3px transparent, 0 0 0 4px rgb(255 255 255 / .5); }
+.site-header { transition: background-color .5s ease, border-color .5s ease, box-shadow .5s ease, color .5s ease; }
+@media (max-width: 700px) { .title-cycler h1 { font-size: clamp(30px, 8.6vw, 44px); line-height: 1.32; } }

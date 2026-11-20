@@ -1,0 +1,9 @@
+/** Real blue-hour photographs (Wikimedia Commons), resized to 1920 px wide. Each keeps its own licence. */
+export type Scene = { src: string; place: string; placeEn: string; author: string; license: string; licenseUrl: string; source: string };
+export const blueHourScenes: Scene[] = [
+  { src: "/images/bluehour/lake-geneva.jpg", place: "日内瓦湖畔的法国阿尔卑斯", placeEn: "French Alps at Lake Geneva", author: "Deralpinbergsteiger", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:French_alps_at_Lake_Geneva_during_the_blue_hour_with_reflections.jpg" },
+  { src: "/images/bluehour/brofjorden-moon.jpg", place: "布罗峡湾上空的上弦月，瑞典", placeEn: "Half moon over Brofjorden, Sweden", author: "W.carter", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Waxing_half_moon_over_Brofjorden_1.jpg" },
+  { src: "/images/bluehour/piggtinden.jpg", place: "暮色中的 Piggtinden，挪威北极圈", placeEn: "Piggtinden at twilight, Arctic Norway", author: "Ximonic (Simo Räsänen)", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/wiki/File:Piggtinden_from_the_west_in_twilight,_2012_March.jpg" },
+  { src: "/images/bluehour/pyrenees.jpg", place: "安道尔的比利牛斯山", placeEn: "The Pyrenees in Andorra", author: "Krzysztof Golik", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/wiki/File:Pyrenees_in_Andorra_(10).jpg" },
+  { src: "/images/bluehour/paranal.jpg", place: "帕瑞纳天文台的蓝调时刻，智利", placeEn: "Blue hour at Paranal Observatory, Chile", author: "G. Tremblay/ESO", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", source: "https://commons.wikimedia.org/wiki/File:Blue_hour_at_Paranal_(img_5285-cc).jpg" },
+];
