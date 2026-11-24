@@ -9,10 +9,24 @@ export function imageKitReference(value:string):ImageKitReference|null{
 export function imageKitEndpoint(value:string){
  return /^https:\/\/ik\.imagekit\.io\/[a-zA-Z0-9_-]+\/?$/.test(value)?value.replace(/\/$/,""):null;
 }
-/** ImageKit's documented signature: HMAC-SHA1(path without leading slash + expiry). */
-export function signedImageKitUrl(reference:ImageKitReference,endpoint:string,privateKey:string,expiresAt:number){
+/** Thumbnail widths ImageKit resizes to; anything else is refused so the signer stays a closed set. */
+export const thumbnailWidths=[480,960] as const;
+export type ThumbnailWidth=typeof thumbnailWidths[number];
+export function thumbnailWidth(value:unknown):ThumbnailWidth|null{const width=Number(value);return (thumbnailWidths as readonly number[]).includes(width)?width as ThumbnailWidth:null;}
+/**
+ * ImageKit's documented signature: HMAC-SHA1(URL after the endpoint + expiry). A resized copy puts
+ * its transformation in the path ("tr:w-480,q-75,f-webp/…"), which is then part of what is signed.
+ */
+export function signedImageKitUrl(reference:ImageKitReference,endpoint:string,privateKey:string,expiresAt:number,width?:ThumbnailWidth){
  const base=imageKitEndpoint(endpoint);
- if(!base||!idPattern.test(reference.fileId)||!pathPattern.test(reference.path)||!Number.isSafeInteger(expiresAt))throw Error("ImageKit 图片地址不正确。");
- const signature=createHmac("sha1",privateKey).update(reference.path.slice(1)+expiresAt).digest("hex");
- return `${base}${reference.path}?ik-t=${expiresAt}&ik-s=${signature}`;
+ if(!base||!idPattern.test(reference.fileId)||!pathPattern.test(reference.path)||!Number.isSafeInteger(expiresAt)||(width!==undefined&&!thumbnailWidth(width)))throw Error("ImageKit 图片地址不正确。");
+ const path=`${width?`/tr:w-${width},q-75,f-webp`:""}${reference.path}`;
+ const signature=createHmac("sha1",privateKey).update(path.slice(1)+expiresAt).digest("hex");
+ return `${base}${path}?ik-t=${expiresAt}&ik-s=${signature}`;
 }
+/**
+ * Expiry rounded up to a half-hour step and then one more step: every link signed in the same
+ * half hour is byte-identical, so the browser reuses what it already downloaded instead of
+ * fetching each photo again whenever the studio reloads. Links stay valid 30–60 minutes.
+ */
+export function stableExpiry(now=Date.now(),step=1800){return (Math.floor(now/1000/step)+2)*step;}

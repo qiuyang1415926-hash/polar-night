@@ -1,0 +1,55 @@
+/* Loading, places and the stories behind them. */
+
+/* While a photo is on its way, its frame breathes softly instead of sitting blank. The layer sits
+   under the image, and stops after a few passes so nothing keeps repainting behind loaded photos. */
+:is(.studio-thumb, .media-tile-image, .album-picker-thumb, .studio-album-cover, .album-selected-thumb, .album-story-cover, .atlas-place-thumb, .media-viewer-stage) { isolation: isolate; }
+.atlas-place-thumb { position: relative; }
+:is(.studio-thumb, .media-tile-image, .album-picker-thumb, .studio-album-cover, .album-selected-thumb, .album-story-cover, .atlas-place-thumb, .media-viewer-stage)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--foreground) 7%, transparent) 50%, transparent 70%) 120% 0 / 250% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.studio-thumb, .media-tile-image, .album-picker-thumb, .studio-album-cover, .album-selected-thumb, .album-story-cover, .atlas-place-thumb, .media-viewer-stage)::before { animation: frame-breathe 1.6s ease-in-out 4; }
+}
+@keyframes frame-breathe { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* The viewer shows the small copy, softened, until the full one paints on top. */
+.media-viewer-stage .media-viewer-placeholder { filter: blur(10px); scale: 1.02; opacity: .9; }
+
+/* Studio · location picker */
+.location-picker { display: grid; gap: 12px; margin-top: 12px; }
+.location-search { position: relative; }
+.location-search .search-field { width: 100%; }
+.location-results { position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto; margin: 0; padding: 6px; list-style: none; max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .4); }
+.location-results button { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px; width: 100%; padding: 9px 12px; border-radius: 12px; text-align: left; }
+.location-results [aria-selected="true"] button { background: var(--surface); }
+.location-results strong { font-size: 14px; }
+.location-results span { align-self: center; font-size: 12px; color: var(--muted); }
+.location-results small { grid-column: 1 / -1; font-size: 11px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.location-map { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(120% 90% at 50% 10%, color-mix(in srgb, var(--pin, #4a6fb0) 7%, var(--panel)), var(--panel)); }
+.location-picker .location-map svg { margin: 0; border-radius: 0; aspect-ratio: 2 / 1; }
+.location-sea { fill: transparent; }
+.location-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.location-dots { fill: none; stroke: color-mix(in srgb, var(--foreground) 45%, transparent); stroke-linecap: round; }
+.location-point { fill: var(--pin, #c2563a); pointer-events: none; }
+.location-halo { fill: none; stroke: var(--pin, #c2563a); stroke-width: 1.5; opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { .location-halo { animation: pin-pulse 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; } }
+.location-map-bar { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.location-near { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; font-size: 13px; color: var(--muted); }
+.location-near strong { color: var(--foreground); }
+
+/* Memory map · names of places when zoomed in, and their stories */
+.atlas-label { position: absolute; z-index: 1; translate: -50% 10px; font-size: 10px; letter-spacing: .06em; white-space: nowrap; color: color-mix(in srgb, var(--foreground) 55%, transparent); pointer-events: none; text-shadow: 0 0 6px var(--panel); }
+.atlas-label::before { content: ""; position: absolute; left: 50%; top: -9px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: currentColor; }
+.atlas-card-lore { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); font-size: 11px; font-style: normal; line-height: 1.6; color: var(--muted); white-space: normal; }
+.atlas-lore { margin-top: 36px; }
+.atlas-lore-heading { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.atlas-lore-heading p { margin: 0; }
+.atlas-lore-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.atlas-lore-card { display: grid; gap: 10px; align-content: start; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 20px; text-align: left; background: var(--panel); transition: border-color .3s ease, translate .3s ease, box-shadow .3s ease; }
+.atlas-lore-card:hover, .atlas-lore-card:focus-visible { border-color: color-mix(in srgb, var(--foreground) 30%, var(--line)); translate: 0 -2px; box-shadow: 0 18px 36px -26px rgb(0 0 0 / .45); }
+.atlas-lore-name { display: flex; align-items: baseline; gap: 8px; }
+.atlas-lore-name strong { font-family: var(--heading); font-size: 18px; }
+.atlas-lore-name small { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.atlas-lore-note { font-size: 13px; line-height: 1.75; }
+.atlas-lore-count { font-size: 11px; letter-spacing: .06em; color: var(--muted); }

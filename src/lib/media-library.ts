@@ -1,5 +1,5 @@
 export type LibraryItem = {
-  location?:import("./locations").MemoryLocation; id:string; kind:"photo"|"video"; src:string; previewSrc?:string; poster?:string;
+  location?:import("./locations").MemoryLocation; id:string; kind:"photo"|"video"; src:string; previewSrc?:string; /** A small copy for grids and maps; the viewer still opens src (or previewSrc in the studio). */ thumbSrc?:string; adminThumbSrc?:string; poster?:string;
   title:string; alt:string; note:string; english?:string; addedAt:string|null;
   source?:string; sourceLabel?:string; example?:boolean; status?:"draft"|"published"|"archived";
 };
@@ -23,3 +23,6 @@ export function sortByAdded(items:LibraryItem[],direction:"newest"|"oldest"){
   });
 }
 export function formatAdded(value:string|null,locale:"zh"|"en"="zh"){return value?new Intl.DateTimeFormat(locale==="en"?"en-GB":"zh-CN",{year:"numeric",month:locale==="en"?"short":"2-digit",day:"2-digit",timeZone:"Asia/Shanghai"}).format(new Date(value)):locale==="en"?"Sample":"示例素材";}
+
+/** A site photo link (/api/media/<id>) asks for its grid-sized copy; any other address is returned as it is. */
+export function gridSrc(url:string){return /^\/api\/media\/[0-9a-f-]{36}$/i.test(url)?`${url}?w=960`:url;}

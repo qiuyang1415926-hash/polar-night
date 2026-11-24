@@ -7,6 +7,7 @@ import "./globals.css";
 import "./polar.css";
 import "./motion.css";
 import "./finish.css";
+import "./places.css";
 import {BlueHourScene} from "@/components/site/blue-hour";
 import {Pulse} from "@/components/site/pulse";
 import {Ambient} from "@/components/site/ambient";

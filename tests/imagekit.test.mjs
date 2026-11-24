@@ -46,3 +46,15 @@ test('ImageKit usage counts beyond one page and stays scoped to the owner photo 
   assert.deepEqual(await imageKitUsage(user),{usedBytes:1053*300000,fileCount:1053});
  }finally{globalThis.fetch=prior.fetch;for(const [name,value] of [['IMAGEKIT_PRIVATE_KEY',prior.key],['IMAGEKIT_URL_ENDPOINT',prior.endpoint]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}}
 });
+test('thumbnails sign the transformation path, refuse other widths, and links stay stable within a half hour',async()=>{
+ const {stableExpiry,thumbnailWidth}=await import('../src/lib/imagekit-reference.ts');
+ const reference={fileId:'file123',path};
+ const signature=createHmac('sha1','test-key').update(`tr:w-480,q-75,f-webp${path}`+'2000000000').digest('hex');
+ assert.equal(signedImageKitUrl(reference,'https://ik.imagekit.io/demo','test-key',2000000000,480),`https://ik.imagekit.io/demo/tr:w-480,q-75,f-webp${path}?ik-t=2000000000&ik-s=${signature}`);
+ assert.throws(()=>signedImageKitUrl(reference,'https://ik.imagekit.io/demo','test-key',2000000000,123));
+ for(const value of ['480','960'])assert.ok(thumbnailWidth(value));
+ for(const value of [null,'','100','480;tr:w-9999','4800'])assert.equal(thumbnailWidth(value),null);
+ const start=Date.UTC(2026,10,24,10,0,0);
+ assert.equal(stableExpiry(start),stableExpiry(start+29*60*1000));
+ for(const offset of [0,29*60*1000+59000]){const remaining=stableExpiry(start+offset)-(start+offset)/1000;assert.ok(remaining>=30*60&&remaining<=60*60,String(remaining));}
+});

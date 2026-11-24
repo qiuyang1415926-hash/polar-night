@@ -1,7 +1,7 @@
 import "server-only";
 import {randomUUID} from "node:crypto";
 import {AccessError} from "./admin";
-import {imageKitEndpoint,imageKitReference,signedImageKitUrl} from "../imagekit-reference";
+import {imageKitEndpoint,imageKitReference,signedImageKitUrl,stableExpiry,type ThumbnailWidth} from "../imagekit-reference";
 import {readPages} from "./read-pages";
 export function imageKitConfig(){
  if(process.env.PHOTO_STORAGE!=="imagekit")return null;
@@ -18,9 +18,9 @@ function serviceError(status:number):never{
  if(status===429)throw new AccessError(429,"ImageKit 请求较多，请稍后继续上传。");
  throw new AccessError(503,"ImageKit 暂时无法完成操作，请检查免费额度和网络后重试。");
 }
-export function imageKitPreview(value:string){
+export function imageKitPreview(value:string,width?:ThumbnailWidth){
  const reference=imageKitReference(value);if(!reference)throw new AccessError(503,"云端照片记录不正确。");
- const {key,endpoint}=credentials();return signedImageKitUrl(reference,endpoint,key,Math.floor(Date.now()/1000)+900);
+ const {key,endpoint}=credentials();return signedImageKitUrl(reference,endpoint,key,stableExpiry(),width);
 }
 export async function uploadImageKit(file:File,userId:string,extension:string):Promise<string>{
  const {key}=credentials();
@@ -40,8 +40,8 @@ export async function rollbackImageKit(value:string){
  const {key}=credentials();
  await fetch(`https://api.imagekit.io/v1/files/${encodeURIComponent(reference.fileId)}`,{method:"DELETE",headers:{Authorization:authorization(key)},cache:"no-store",signal:AbortSignal.timeout(10000)});
 }
-export async function downloadImageKit(value:string){
- const response=await fetch(imageKitPreview(value),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});
+export async function downloadImageKit(value:string,width?:ThumbnailWidth){
+ const response=await fetch(imageKitPreview(value,width),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});
  if(!response.ok)throw new AccessError(503,"云端照片暂时无法显示。");
  return response;
 }

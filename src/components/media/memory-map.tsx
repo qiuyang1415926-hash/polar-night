@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { projectLocation } from "@/lib/locations";
 import { worldDots } from "@/lib/world-dots";
+import { gazetteer, nearestPlace, type GazetteerPlace } from "@/lib/gazetteer";
 import { nightPath, subsolarPoint, sunAltitude } from "@/lib/terminator";
 import { formatAdded, type LibraryItem } from "@/lib/media-library";
 import { useLocale } from "@/components/locale-provider";
@@ -19,13 +20,15 @@ const clampView = (view: View): View => {
 };
 /** 0°, 0° is the empty default, not a real place in the Gulf of Guinea. */
 const mapped = (item: LibraryItem) => Boolean(item.location && !(item.location.latitude === 0 && item.location.longitude === 0));
-const thumb = (item: LibraryItem) => item.kind === "photo" ? item.previewSrc ?? item.src : item.poster;
+const thumb = (item: LibraryItem) => item.kind === "photo" ? item.adminThumbSrc ?? item.previewSrc ?? item.thumbSrc ?? item.src : item.poster;
 /** Zoom by `factor` keeping the point under the cursor fixed. */
 function zoomView(current: View, rect: DOMRect, clientX: number, clientY: number, factor: number): View {
   const px = current.x + (clientX - rect.left) / rect.width * current.w, py = current.y + (clientY - rect.top) / rect.height * current.w / 2;
   const w = Math.min(W, Math.max(MIN_W, current.w * factor));
   return clampView({ w, x: px - (px - current.x) * w / current.w, y: py - (py - current.y) * w / current.w });
 }
+/** The gazetteer place a photograph was taken near, if any: what the map can say about it. */
+const lore = (item: LibraryItem) => mapped(item) ? nearestPlace(item.location!.latitude, item.location!.longitude) : null;
 const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 /**
@@ -105,6 +108,13 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
   const focused = places.find(place => place.id === active) ?? places.find(place => place.items.some(item => item.id === active));
   const clock = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" }).format(now);
   const zoomed = view.w < W - 1;
+  // Zoomed in, the atlas names the historic places in view, so a photo sits among known cities.
+  const labels = view.w < 420 ? gazetteer.map(place => ({ place, ...projectLocation(place.lat, place.lon) })).filter(({ x, y }) => x > view.x && x < view.x + view.w && y > view.y && y < view.y + view.w / 2) : [];
+  const notes = useMemo(() => {
+    const seen = new Map<string, { place: GazetteerPlace; items: LibraryItem[] }>();
+    for (const item of located) { const place = lore(item); if (!place) continue; const entry = seen.get(place.id); if (entry) entry.items.push(item); else seen.set(place.id, { place, items: [item] }); }
+    return [...seen.values()];
+  }, [located]);
 
   return <section className="memory-map atlas">
     <div className="section-heading atlas-heading"><div><h2>{t("记忆地图", "Memory map")}</h2><p className="atlas-sub">{t(`北京时间 ${clock} · 白昼与黑夜此刻的分界`, `${clock} in Shanghai · where day meets night right now`)}</p></div>
@@ -144,9 +154,11 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
           <span className="atlas-card" aria-hidden="true">
             <span className="atlas-card-images">{place.items.slice(0, 3).map(item => thumb(item) ? <Image key={item.id} unoptimized src={thumb(item)!} alt="" width={120} height={90} /> : <i key={item.id} />)}</span>
             <strong>{label}</strong><small>{place.items.length > 1 ? t(`${place.items.length} 张影像 · 点击靠近`, `${place.items.length} images · click to zoom`) : `${cover.title}${cover.addedAt ? ` · ${formatAdded(cover.addedAt, locale)}` : ""}`}</small>
+            {(() => { const place = lore(cover); return place && <em className="atlas-card-lore">{locale === "en" ? place.noteEn : place.note}</em>; })()}
           </span>
         </button>;
       })}
+      {labels.map(({ place, x, y }) => <span key={place.id} className="atlas-label" style={position(x, y)} aria-hidden="true">{locale === "en" ? place.en : place.zh}</span>)}
       <span className="atlas-sun-label" style={position(sunPoint.x, sunPoint.y)}>{t("太阳直射", "Sun overhead")}</span>
     </div>
     {!located.length ? <p className="quiet-note atlas-empty">{t("还没有带地点的公开照片。在后台为照片添加地点后，它们会亮在这张地图上。", "No photos with places yet. Add a place to a photo in the studio and it will light up here.")}</p> :
@@ -154,6 +166,14 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
         <span className="atlas-place-thumb">{thumb(item) && <Image unoptimized src={thumb(item)!} alt="" width={96} height={96} />}</span>
         <span><strong>{item.location!.label || t("未命名地点", "Unnamed place")}</strong><small>{mapped(item) ? `${item.title}${item.addedAt ? ` · ${formatAdded(item.addedAt, locale)}` : ""}` : t("还没有坐标 · 可在后台补上", "No coordinates yet · add them in the studio")}</small></span>
       </button><button className="atlas-open" onClick={() => setOpened(item.id)}>{t("看照片", "View")} ↗</button></div>)}</div>}
+    {notes.length > 0 && <div className="atlas-lore">
+      <div className="atlas-lore-heading"><span className="eyebrow">{t("此地往事", "Field notes on places")}</span><p className="quiet-note">{t("照片停留过的地方，曾经发生过的事。", "What happened, long ago, where these photographs were taken.")}</p></div>
+      <div className="atlas-lore-list">{notes.map(({ place, items: shots }) => <button key={place.id} className="atlas-lore-card" onClick={() => { const point = projectLocation(place.lat, place.lon); setActive(shots[0].id); flyTo({ w: W / 3.2, x: point.x - W / 6.4, y: point.y - W / 12.8 }); box.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
+        <span className="atlas-lore-name"><strong>{locale === "en" ? place.en : place.zh}</strong><small>{locale === "en" ? place.zh : place.en}</small></span>
+        <span className="atlas-lore-note">{locale === "en" ? place.noteEn : place.note}</span>
+        <span className="atlas-lore-count">{t(`${shots.length} 张影像`, `${shots.length} ${shots.length === 1 ? "image" : "images"}`)} ↗</span>
+      </button>)}</div>
+    </div>}
     {opened && <div className="map-selected atlas-viewer"><MediaGrid key={opened} items={located} initialSelectedId={opened} onClose={() => setOpened(null)} /></div>}
   </section>;
 }
