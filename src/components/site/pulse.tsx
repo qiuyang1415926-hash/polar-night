@@ -1,64 +1,128 @@
 "use client";
+
 import {useEffect,useRef} from "react";
+import {useMusic} from "./music";
 import {usePreference} from "./preferences";
 
-/*
- * Lines down both edges of the page that sway when you click and breathe with the music.
- * They live only in the middle band of the screen and fade out before the header and the
- * corners, so they never run through the wordmark, the orrery or the mini player.
- * Motion is time-based and eased (fast attack, slow release), so it stays smooth at any
- * frame rate and with a jumpy spectrum.
- */
 export function Pulse(){
- const canvas=useRef<HTMLCanvasElement>(null);
- const [pulse]=usePreference('polar-night.pulse',['on','off'] as const,'off');
+ const left=useRef<HTMLCanvasElement>(null),right=useRef<HTMLCanvasElement>(null);
+ const motion=useRef({energy:0,kick:0,kickTarget:0,pitch:0,phase:0,base:0});
+ const [pulse]=usePreference("polar-night.pulse",["on","off"] as const,"off");
+ const {playing,sample}=useMusic();
+
  useEffect(()=>{
-  const el=canvas.current,ctx=el?.getContext('2d');if(!el||!ctx)return;
-  if(pulse!=='on'){ctx.clearRect(0,0,el.width,el.height);return;}
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let target=0,energy=0,pitch=.2,pitchTarget=.2,playing=false,base=0,kick=0,phase=0,frame=0,last=performance.now(),colour='';
-  const readColour=()=>{colour=getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim()||'#888';};
-  readColour();const themeWatch=new MutationObserver(readColour);themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
-  const click=()=>{kick=1;};
-  const sound=(event:Event)=>{const data=(event as CustomEvent<{energy:number;pitch:number}>).detail;target=Math.min(1,(data?.energy||0)*3.2);pitchTarget=data?.pitch||.2;};
-  const playback=(event:Event)=>{playing=Boolean((event as CustomEvent<boolean>).detail);if(!playing)target=0;};
+  if(pulse!=="on")return;
+  const state=motion.current,reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const canvases=[left.current,right.current];
+  const contexts=canvases.map(canvas=>canvas?.getContext("2d"));
+  let frame=0,last=0,width=0,height=0,steps=0;
+  let positions=new Float32Array(0),envelope=new Float32Array(0);
+
+  const clear=()=>{for(const ctx of contexts)ctx?.clearRect(0,0,width,height);};
   const draw=(now:number)=>{
-   frame=requestAnimationFrame(draw);
-   const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden)return;
-   const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2);
-   if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d);el.style.width=`${w}px`;el.style.height=`${h}px`;}
-   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);if(reduced.matches)return;
-   // Exponential easing against real time: rise quickly with the beat, settle slowly.
+   frame=0;
+   if(document.hidden||reduced.matches)return;
+   const dt=last?Math.min(.05,(now-last)/1000):1/60;
+   last=now;
+   const levels=playing?sample(now):null;
+   let weight=0,total=0;
+   if(levels){
+    const {bytes}=levels;
+    for(let i=0;i<bytes.length;i++){weight+=bytes[i]*i;total+=bytes[i];}
+   }
+   const target=Math.min(1,(levels?.energy??0)*1.25);
    const ease=(rate:number)=>1-Math.exp(-rate*dt);
-   energy+=(target-energy)*ease(target>energy?9:2.5);
-   pitch+=(pitchTarget-pitch)*ease(1.5);
-   base+=((playing?1:0)-base)*ease(1.8);
-   kick*=Math.exp(-2.8*dt);
-   phase+=dt*(1.4+energy*1.2);
-   const amount=base*14+energy*46+kick*40;if(amount<.3)return;
-   const top=Math.min(150,h*.18),bottom=h-Math.min(150,h*.2),span=bottom-top;if(span<80)return;
-   const fade=ctx.createLinearGradient(0,top,0,bottom);
-   fade.addColorStop(0,'transparent');fade.addColorStop(.22,colour);fade.addColorStop(.78,colour);fade.addColorStop(1,'transparent');
-   ctx.strokeStyle=fade;ctx.lineCap='round';ctx.lineJoin='round';
-   const frequency=.006+pitch*.01,strength=Math.min(1,amount/12);
-   for(let line=0;line<3;line++){
-    ctx.globalAlpha=(.5-line*.13)*strength;ctx.lineWidth=1.8-line*.4;
-    for(const edge of [0,1]){
-     ctx.beginPath();
-     for(let y=top;y<=bottom+4;y+=4){
-      const along=(y-top)/span,envelope=Math.sin(Math.min(1,along)*Math.PI);
-      const wave=Math.sin(y*frequency-phase*1.6+line*.55+edge*1.3)+.25*Math.sin(y*frequency*2.3+phase*1.1);
-      const offset=wave*amount*envelope*.55,inset=30+line*9;
-      const x=edge===0?inset+offset:w-inset-offset;
-      if(y===top)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   state.energy+=(target-state.energy)*ease(target>state.energy?8:3);
+   state.pitch+=((levels&&total?weight/total/levels.bytes.length:.2)-state.pitch)*ease(2);
+   state.base+=((playing?1:0)-state.base)*ease(3);
+   state.kick+=(state.kickTarget-state.kick)*ease(13);
+   state.kickTarget*=Math.exp(-4*dt);
+   state.phase+=dt*(1.5+state.energy*.8);
+
+   clear();
+   const amount=state.base*.13+state.energy*.28+state.kick*.36;
+   if(amount>.003){
+    for(let edge=0;edge<contexts.length;edge++){
+     const ctx=contexts[edge];if(!ctx)continue;
+     for(let line=0;line<3;line++){
+      const phase=state.phase+line*.56+edge*1.2;
+      const inset=width*(.27+line*.15);
+      ctx.globalAlpha=(.5-line*.12)*Math.min(1,amount*7);
+      ctx.lineWidth=1.6-line*.3;
+      ctx.beginPath();
+      for(let i=0;i<=steps;i++){
+       const y=positions[i],along=i/steps;
+       const wave=Math.sin(along*5.8-phase)+(.17+state.pitch*.35)*Math.sin(along*13+phase*.7);
+       const x=inset+wave*width*amount*envelope[i];
+       const mirrored=edge===0?x:width-x;
+       if(i===0)ctx.moveTo(mirrored,y);else ctx.lineTo(mirrored,y);
+      }
+      ctx.stroke();
      }
-     ctx.stroke();
+     ctx.globalAlpha=1;
     }
    }
-   ctx.globalAlpha=1;
+   if(playing||amount>.003||state.kickTarget>.003)wake();else last=0;
   };
-  window.addEventListener('pointerdown',click);window.addEventListener('polar-night-audio',sound);window.addEventListener('polar-night-playing',playback);frame=requestAnimationFrame(draw);
-  return()=>{cancelAnimationFrame(frame);themeWatch.disconnect();ctx.clearRect(0,0,el.width,el.height);window.removeEventListener('pointerdown',click);window.removeEventListener('polar-night-audio',sound);window.removeEventListener('polar-night-playing',playback);};
- },[pulse]);
- return <canvas ref={canvas} className="pulse-canvas" aria-hidden="true"/>;
+  const wake=()=>{if(!frame&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(draw);};
+
+  const updateColour=()=>{
+   const ink=getComputedStyle(document.documentElement).getPropertyValue("--foreground").trim()||"#888";
+   for(const ctx of contexts){
+    if(!ctx)continue;
+    const fade=ctx.createLinearGradient(0,0,0,height);
+    fade.addColorStop(0,"transparent");fade.addColorStop(.22,ink);
+    fade.addColorStop(.78,ink);fade.addColorStop(1,"transparent");
+    ctx.strokeStyle=fade;ctx.lineJoin="round";ctx.lineCap="round";
+   }
+   wake();
+  };
+  const resize=()=>{
+   const canvas=canvases[0];if(!canvas)return;
+   const box=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,1.5);
+   width=box.width;height=box.height;
+   steps=Math.max(1,Math.ceil(height/6));
+   positions=new Float32Array(steps+1);
+   envelope=new Float32Array(steps+1);
+   for(let i=0;i<=steps;i++){
+    positions[i]=height*i/steps;
+    envelope[i]=Math.sin(Math.PI*i/steps);
+   }
+   canvases.forEach((el,index)=>{
+    if(!el)return;
+    el.width=Math.round(width*ratio);el.height=Math.round(height*ratio);
+    contexts[index]?.setTransform(ratio,0,0,ratio,0,0);
+   });
+   updateColour();
+  };
+
+  const click=()=>{
+   if(reduced.matches)return;
+   state.kickTarget=1;wake();
+  };
+  const visibility=()=>{
+   cancelAnimationFrame(frame);frame=0;last=0;
+   if(reduced.matches)clear();else wake();
+  };
+  const theme=new MutationObserver(updateColour);
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  const size=new ResizeObserver(resize);
+  if(canvases[0])size.observe(canvases[0]);
+  window.addEventListener("pointerdown",click,{passive:true});
+  document.addEventListener("visibilitychange",visibility);
+  reduced.addEventListener("change",visibility);
+  resize();
+  return()=>{
+   cancelAnimationFrame(frame);theme.disconnect();size.disconnect();
+   window.removeEventListener("pointerdown",click);
+   document.removeEventListener("visibilitychange",visibility);
+   reduced.removeEventListener("change",visibility);
+  };
+ },[pulse,playing,sample]);
+
+ if(pulse!=="on")return null;
+ return <>
+  <canvas ref={left} className="pulse-canvas pulse-canvas-left" aria-hidden="true"/>
+  <canvas ref={right} className="pulse-canvas pulse-canvas-right" aria-hidden="true"/>
+ </>;
 }

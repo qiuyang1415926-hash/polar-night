@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
+import {createPortal} from "react-dom";
 import type {PublicTrack} from "@/lib/site-content";
 import {LinkedText} from "@/components/linked-text";
 import {Modal} from "./modal";
@@ -25,10 +26,10 @@ type MusicApi={
  playing:boolean;buffering:boolean;started:boolean;current:number;duration:number;volume:number;repeat:Repeat;error:string;
  loadTracks:()=>void;provideTracks:(list:PublicTrack[])=>void;
  play:(index?:number)=>void;toggle:()=>void;next:()=>void;previous:()=>void;seek:(seconds:number)=>void;
- setVolume:(value:number)=>void;cycleRepeat:()=>void;sample:()=>Levels;
+ setVolume:(value:number)=>void;cycleRepeat:()=>void;sample:(now:number)=>Levels;
 };
 const MusicContext=createContext<MusicApi|null>(null);
-function useMusic(){const value=useContext(MusicContext);if(!value)throw Error("MusicProvider is missing");return value;}
+export function useMusic(){const value=useContext(MusicContext);if(!value)throw Error("MusicProvider is missing");return value;}
 const VOLUME_KEY="polar-night.music-volume",REPEAT_KEY="polar-night.music-repeat";
 
 export function MusicProvider({children}:{children:ReactNode}){
@@ -40,6 +41,7 @@ export function MusicProvider({children}:{children:ReactNode}){
  const graph=useRef<{context:AudioContext;analyser:AnalyserNode|null}|null>(null);
  const loaded=useRef<{slug:string;element:HTMLAudioElement}|null>(null),retried=useRef<string|null>(null);
  const levels=useRef<Levels>({bytes:new Uint8Array(128),energy:0});
+ const lastSample=useRef(-1);
  const index=Math.max(0,tracks.findIndex(item=>item.slug===slug)),track=tracks[index];
  // Handlers registered on media elements and Media Session read the latest values from here.
  const live=useRef({tracks,index,repeat});
@@ -97,23 +99,18 @@ export function MusicProvider({children}:{children:ReactNode}){
  const setVolume=useCallback((value:number)=>{const clamped=Math.max(0,Math.min(1,value));setVolumeState(clamped);try{localStorage.setItem(VOLUME_KEY,String(clamped));}catch{}},[]);
  const cycleRepeat=useCallback(()=>setRepeat(mode=>{const value:Repeat=mode==="all"?"one":mode==="one"?"off":"all";try{localStorage.setItem(REPEAT_KEY,value);}catch{}return value;}),[]);
 
- const sample=useCallback(():Levels=>{
+ const sample=useCallback((now:number):Levels=>{
   const state=levels.current,element=active(),analyser=graph.current?.analyser;
+  // Both canvases can reuse the spectrum when they draw in the same animation frame.
+  if(lastSample.current===now)return state;
+  lastSample.current=now;
   if(!element||element.paused){state.bytes.fill(0);state.energy=0;return state;}
   if(analyser&&element===corsAudio.current){analyser.getByteFrequencyData(state.bytes);}
-  else{const now=performance.now()/1000;for(let i=0;i<state.bytes.length;i++){const fall=1-i/state.bytes.length;state.bytes[i]=Math.max(0,(Math.sin(now*2.1+i*.37)*.5+.5)*(Math.sin(now*1.3+i*.11)*.3+.7)*170*fall);}}
+  else{const time=now/1000;for(let i=0;i<state.bytes.length;i++){const fall=1-i/state.bytes.length;state.bytes[i]=Math.max(0,(Math.sin(time*2.1+i*.37)*.5+.5)*(Math.sin(time*1.3+i*.11)*.3+.7)*170*fall);}}
   let low=0,total=0;const lowEnd=Math.max(1,state.bytes.length>>3);
   for(let i=0;i<state.bytes.length;i++){total+=state.bytes[i];if(i<lowEnd)low+=state.bytes[i];}
   state.energy=Math.min(1,(low/lowEnd/255)*.7+(total/state.bytes.length/255)*.9);return state;
  },[active]);
-
- // The page-edge pulse (Pulse) listens for these.
- useEffect(()=>{
-  window.dispatchEvent(new CustomEvent("polar-night-playing",{detail:playing}));if(!playing)return;
-  let frame=0;const tick=()=>{const {bytes,energy}=sample();let weighted=0,total=0;for(let i=0;i<bytes.length;i++){weighted+=bytes[i]*i;total+=bytes[i];}
-   window.dispatchEvent(new CustomEvent("polar-night-audio",{detail:{energy:energy*.35,pitch:total?weighted/total/bytes.length:.2}}));frame=requestAnimationFrame(tick);};
-  frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
- },[playing,sample]);
 
  // Lock screen, headset buttons and keyboard media keys.
  useEffect(()=>{
@@ -184,33 +181,80 @@ function VolumeIcon({volume}:{volume:number}){
 export function EqBars({active}:{active:boolean}){return <span className={`music-eq${active?" is-active":""}`} aria-hidden="true"><i/><i/><i/></span>;}
 function clock(seconds:number){if(!Number.isFinite(seconds)||seconds<0)seconds=0;const minutes=Math.floor(seconds/60);return `${minutes}:${String(Math.floor(seconds%60)).padStart(2,"0")}`;}
 
-/** Sound made visible: the record's glow breathes with the bass, a spectrum ripples beneath the title. */
+/** Ease the spectrum and the record glow using elapsed time so both settle gently on pause. */
 function useSoundVisuals(stage:React.RefObject<HTMLDivElement|null>,canvas:React.RefObject<HTMLCanvasElement|null>){
  const {sample,playing}=useMusic();
+ const motion=useRef({phase:0,glow:0,bands:new Float32Array(20)});
  useEffect(()=>{
   const el=canvas.current,ctx=el?.getContext("2d"),host=stage.current;if(!el||!ctx)return;
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const style=getComputedStyle(el),colour=style.getPropertyValue("--music-ink").trim()||style.color;
-  let frame=0,glow=0;const bars=40,heights=new Float32Array(bars);
-  const draw=()=>{
-   const width=el.clientWidth,height=el.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
-   if(!width||!height){frame=requestAnimationFrame(draw);return;}
-   if(el.width!==Math.round(width*ratio)||el.height!==Math.round(height*ratio)){el.width=Math.round(width*ratio);el.height=Math.round(height*ratio);}
-   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
-   const {bytes,energy}=sample();
-   glow+=(energy-glow)*.25;host?.style.setProperty("--energy",glow.toFixed(3));
-   const gap=3,bar=(width-gap*(bars-1))/bars,usable=Math.floor(bytes.length*.72);let moving=false;
-   for(let i=0;i<bars;i++){
-    // Mirror the spectrum from the middle: low notes in the centre, high ones toward the edges.
-    const from=Math.abs(i-(bars-1)/2)/((bars-1)/2),bin=Math.min(usable-1,Math.floor(Math.pow(usable,from))-1+Math.round(from*2)),value=Math.min(1,bytes[Math.max(0,bin)]/255*(1+from*.6));
-    const target=reduced?Math.min(.5,value):value;heights[i]+=(target-heights[i])*(target>heights[i]?.55:.14);if(heights[i]>.01)moving=true;
-    const h=Math.max(bar,heights[i]*height*.92),x=i*(bar+gap),y=(height-h)/2;
-    ctx.globalAlpha=.16+.7*heights[i];ctx.fillStyle=colour;ctx.beginPath();ctx.roundRect(x,y,bar,h,bar/2);ctx.fill();
-   }
-   ctx.globalAlpha=1;
-   if(playing||moving||glow>.01)frame=requestAnimationFrame(draw);else host?.style.setProperty("--energy","0");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const state=motion.current,points=new Float32Array(state.bands.length);
+  let frame=0,last=0,width=0,height=0,ink="",fill:CanvasGradient;
+  const setInk=()=>{
+   ink=getComputedStyle(el).color;
+   fill=ctx.createLinearGradient(0,0,0,height);
+   fill.addColorStop(0,ink);fill.addColorStop(1,"transparent");
   };
-  frame=requestAnimationFrame(draw);return()=>cancelAnimationFrame(frame);
+  const draw=(now:number)=>{
+   frame=0;
+   if(!width||!height||document.hidden)return;
+   const quiet=reduced.matches,dt=last?Math.min(.05,(now-last)/1000):1/60;
+   last=now;
+   const levels=playing&&!quiet?sample(now):null;
+   const energy=levels?.energy??0;
+   state.glow=quiet?0:state.glow+(energy-state.glow)*(1-Math.exp(-5*dt));
+   host?.style.setProperty("--energy",state.glow.toFixed(3));
+   if(!quiet)state.phase+=dt*(2+state.glow*2);
+   const middle=height*.56,dx=width/(points.length-1);
+   let moving=false;
+   for(let i=0;i<points.length;i++){
+    const across=i/(points.length-1),edge=Math.abs(2*across-1);
+    // Use wider bands toward the outside so one sharp note cannot pull a point out of the curve.
+    const bin=Math.floor(38*edge*edge);
+    const bytes=levels?.bytes;
+    const value=bytes?(bytes[bin]+bytes[bin+1]+bytes[bin+2])/(3*255):0;
+    const target=Math.min(1,value*(.8+edge*.6)+(playing ? .12 : 0));
+    const delta=target-state.bands[i];
+    const band=quiet?0:state.bands[i]+delta*(1-Math.exp(-(delta>0?12:5)*dt));
+    state.bands[i]=band;
+    if(band>.006)moving=true;
+    const envelope=Math.sin(Math.PI*across);
+    points[i]=middle-envelope*(Math.sin(across*14-state.phase)*band*height*.42+band*height*.14);
+   }
+
+   ctx.clearRect(0,0,width,height);
+   ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.moveTo(0,middle);
+   for(let i=1;i<points.length-1;i++){
+    ctx.quadraticCurveTo(i*dx,points[i],(i+.5)*dx,(points[i]+points[i+1])/2);
+   }
+   ctx.lineTo(width,middle);
+   ctx.strokeStyle=ink;ctx.globalAlpha=.35+state.glow*.65;ctx.stroke();
+   ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();
+   ctx.fillStyle=fill;ctx.globalAlpha=.15+state.glow*.2;ctx.fill();
+   ctx.globalAlpha=1;
+   if(!quiet&&(playing||moving||state.glow>.006))wake();
+  };
+  const wake=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(draw);};
+  const resize=()=>{
+   const {width:nextWidth,height:nextHeight}=el.getBoundingClientRect();
+   const ratio=Math.min(devicePixelRatio||1,2);
+   width=nextWidth;height=nextHeight;
+   el.width=Math.round(width*ratio);el.height=Math.round(height*ratio);
+   ctx.setTransform(ratio,0,0,ratio,0,0);
+   setInk();wake();
+  };
+  const theme=new MutationObserver(()=>{setInk();wake();});
+  theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  const sizes=new ResizeObserver(resize);sizes.observe(el);
+  reduced.addEventListener("change",wake);
+  document.addEventListener("visibilitychange",wake);
+  resize();
+  return()=>{
+   cancelAnimationFrame(frame);sizes.disconnect();theme.disconnect();
+   reduced.removeEventListener("change",wake);
+   document.removeEventListener("visibilitychange",wake);
+  };
  },[sample,playing,stage,canvas]);
 }
 
@@ -280,8 +324,8 @@ export function MusicWindow(){
  const music=useMusic(),t=useT(),[open,setOpen]=useState(false);
  const {loadTracks}=music;
  useEffect(()=>{if(open)loadTracks();},[open,loadTracks]);
- return <><button className="header-tool music-trigger" onClick={()=>setOpen(true)} aria-label={t("打开音乐窗口","Open music")}>{t("音乐","Music")}</button>
-  <Modal open={open} onClose={()=>setOpen(false)} title={t("听见极夜","Hearing the polar night")} className="music-modal"><MusicBody/></Modal></>;
+ return <><button className="music-trigger" onClick={()=>setOpen(true)} aria-haspopup="dialog" aria-label={t("打开音乐窗口","Open music")}>{t("音乐","Music")}</button>
+  {open&&createPortal(<Modal open={open} onClose={()=>setOpen(false)} title={t("听见极夜","Hearing the polar night")} className="music-modal"><MusicBody/></Modal>,document.body)}</>;
 }
 
 /** The full player laid into the /music page itself. */
@@ -291,24 +335,42 @@ export function MusicPlayer({tracks}:{tracks:PublicTrack[]}){
  return <div className="music-inline"><MusicBody/></div>;
 }
 
-/** Once something has played: a small turning record in the bottom-right corner, across from
- * the orrery. A click opens it into a capsule with the title and the controls. */
+/** The record in the lower-right corner opens its controls above the launcher. */
 function MusicDock(){
- const music=useMusic(),t=useT(),dock=useRef<HTMLElement>(null),[open,setOpen]=useState(false);
- useEffect(()=>{if(!open)return;const outside=(event:PointerEvent)=>{if(!dock.current?.contains(event.target as Node))setOpen(false);};const key=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false);};window.addEventListener("pointerdown",outside);window.addEventListener("keydown",key);return()=>{window.removeEventListener("pointerdown",outside);window.removeEventListener("keydown",key);};},[open]);
+ const music=useMusic(),t=useT();
+ const dock=useRef<HTMLElement>(null),launcher=useRef<HTMLButtonElement>(null);
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{
+  if(!open)return;
+  const outside=(event:PointerEvent)=>{if(!dock.current?.contains(event.target as Node))setOpen(false);};
+  const key=(event:KeyboardEvent)=>{
+   if(event.key==="Escape"&&!document.querySelector("dialog:modal")){
+    setOpen(false);
+    if(dock.current?.contains(document.activeElement))launcher.current?.focus();
+   }
+  };
+  window.addEventListener("pointerdown",outside);
+  window.addEventListener("keydown",key);
+  return()=>{
+   window.removeEventListener("pointerdown",outside);
+   window.removeEventListener("keydown",key);
+  };
+ },[open]);
  const {started,track,playing,current,duration,tracks}=music;
  if(!started||!track)return null;
  return <aside ref={dock} className={`music-dock${open?" is-expanded":""}${playing?" is-playing":""}`} aria-label={t("迷你播放器","Mini player")}>
-  <button className="music-dock-disc" aria-label={open?t("收起播放器","Hide player"):t("展开播放器","Show player")} aria-expanded={open} onClick={()=>setOpen(value=>!value)} style={{"--progress":`${duration?current/duration*360:0}deg`} as React.CSSProperties}>
+  <button ref={launcher} className="music-dock-disc" aria-label={open?t("收起播放器","Hide player"):t("展开播放器","Show player")} aria-expanded={open} aria-controls="music-dock-panel" onClick={()=>setOpen(value=>!value)} style={{"--progress":`${duration?current/duration*360:0}deg`} as React.CSSProperties}>
    <span className="music-dock-record" style={track.cover?{"--cover":`url("${track.cover}")`} as React.CSSProperties:undefined}/>
   </button>
-  <div className="music-dock-panel" inert={!open}>
-   <div className="music-dock-meta"><strong title={track.title}>{track.title}</strong>{track.artist&&<small>{track.artist}</small>}</div>
+  <div id="music-dock-panel" className="music-dock-panel" inert={!open}>
+   <div className="music-dock-header">
+    <div className="music-dock-meta"><strong title={track.title}>{track.title}</strong>{track.artist&&<small>{track.artist}</small>}</div>
+    <Link href="/music" className="music-dock-library" aria-label={t("打开唱片架","Open the record shelf")} title={t("唱片架","Record shelf")} onClick={()=>setOpen(false)}><TransportIcon kind="list"/></Link>
+   </div>
    <div className="music-dock-controls">
     <button aria-label={t("上一首","Previous")} onClick={music.previous}><TransportIcon kind="previous"/></button>
     <button className="music-dock-play" aria-label={playing?t("暂停","Pause"):t("继续播放","Play")} onClick={music.toggle}><TransportIcon kind={playing?"pause":"play"}/></button>
     <button aria-label={t("下一首","Next")} disabled={tracks.length<2} onClick={music.next}><TransportIcon kind="next"/></button>
-    <Link href="/music" aria-label={t("打开唱片架","Open the record shelf")} title={t("唱片架","Record shelf")} onClick={()=>setOpen(false)}><TransportIcon kind="list"/></Link>
    </div>
   </div>
  </aside>;
