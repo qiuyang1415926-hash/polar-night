@@ -14,7 +14,8 @@ export function CosmicOrnament() {
     <svg viewBox="-30 -30 60 60" aria-hidden="true">
       <circle r="21" className="ornament-orbit" />
       <circle r="5.5" className="ornament-sun" />
-      <g className="ornament-earth"><g transform="translate(21 0)"><circle r="3.2" className="ornament-planet" /><g className="ornament-moon"><circle cx="6.5" r="1.1" /></g></g></g>
     </svg>
+    {/* Earth and Moon turn as HTML layers: rotating them inside the SVG repainted it every frame. */}
+    <span className="ornament-earth" aria-hidden="true"><span className="ornament-planet"><span className="ornament-moon"><i /></span></span></span>
   </Link>;
 }

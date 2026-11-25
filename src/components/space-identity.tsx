@@ -7,7 +7,7 @@ import { ArticleBody } from "./article-body";
 import { AboutGallery } from "./about/about-gallery";
 import { ContactCards, TagCloud } from "./about/about-extras";
 import { parseContacts } from "@/lib/contacts";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const lines = (text?: string) => (text ?? "").split(/\n/).map(line => line.trim()).filter(Boolean);
 /** "2024 · 开始学法语": the first separator splits the label from the rest. */
@@ -15,7 +15,7 @@ const pair = (line: string) => { const match = /^(.+?)\s*[·|｜:：—-]\s*(.+)
 const nowIcons: [RegExp, string][] = [[/read|读|书/i, "📖"], [/learn|study|学/i, "✏️"], [/listen|music|听|歌/i, "🎧"], [/watch|看|剧|影/i, "🎬"], [/play|game|玩/i, "🎮"], [/writ|写/i, "✍️"], [/build|code|mak|做|编/i, "🛠️"], [/eat|cook|吃|饭/i, "🍜"], [/travel|trip|go|旅|去/i, "✈️"], [/think|想/i, "💭"], [/photo|拍|摄/i, "📷"], [/run|sport|运动|跑/i, "🏃"]];
 const nowIcon = (label: string) => nowIcons.find(([pattern]) => pattern.test(label))?.[1] ?? "✨";
 
-export function SpaceIdentity({ profile, compact = false, locale = "zh" }: { profile: Profile; compact?: boolean; locale?: Locale }) {
+export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }: { profile: Profile; compact?: boolean; locale?: Locale; aside?: ReactNode }) {
   const t = translator(locale), name = profile.personalName || profile.displayName;
   const gallery = lines(profile.photoGallery);
   const timeline = lines(profile.timeline).map(pair);
@@ -31,17 +31,17 @@ export function SpaceIdentity({ profile, compact = false, locale = "zh" }: { pro
 
   return <section className={`space-identity ${compact ? "compact" : "about-rich"}`} id="identity">
     <div className="identity-heading"><p className="eyebrow">About me</p>{compact && <Link href="/about" className="text-link">{t("关于这个空间 ↗", "About this space ↗")}</Link>}</div>
-    <div className="identity-layout">
+    <div className={`identity-layout${aside ? " has-aside" : ""}`}>
       {profile.avatar && <div className="identity-avatar"><Image src={profile.avatar} alt={t(`${profile.displayName}的头像`, `${profile.displayName}’s portrait`)} width={400} height={400} unoptimized />{!compact && <span className="about-wave" aria-hidden="true">👋 Hi!</span>}</div>}
       <div className="identity-copy">
         {profile.englishName && profile.englishName !== "A PERSONAL SPACE" && <p className="eyebrow">{profile.englishName}</p>}
         {compact ? <h2>{name}</h2> : <h1>{name}</h1>}
         <p className="identity-role">{profile.identity}</p>
         {jumps.length > 1 && <nav className="about-jumps" aria-label={t("页面内导航", "On this page")}>{jumps.map(([href, label], index) => <a key={href} href={href} style={{ "--hue": index } as CSSProperties}>{label}</a>)}</nav>}
-        {!compact && <h2 className="identity-section-title">{t("关于我", "About me")}</h2>}
         <div className="identity-bio">{(compact ? bio.slice(0, 1) : bio).map((paragraph, index) => <p key={index}><LinkedText text={paragraph} /></p>)}</div>
         {tags.length > 0 && <TagCloud tags={tags} />}
       </div>
+      {aside}
     </div>
 
     {!compact && now.length > 0 && <section className="about-now" id="about-now" aria-label="Right now">

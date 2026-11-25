@@ -21,10 +21,10 @@ html { scroll-padding-top: 110px; }
 .site-main { animation: none; transition: opacity .35s ease, filter .35s ease; }
 html[data-switching-language] .site-main { opacity: .35; filter: blur(3px); }
 @media (prefers-reduced-motion: no-preference) {
-  .page-enter { animation: page-in .75s var(--ease-out) both; }
+  .page-enter { animation: page-in .45s var(--ease-out) both; }
 }
 /* Opacity and translate only: both stay on the compositor, so the entrance never drops frames. */
-@keyframes page-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+@keyframes page-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: none; } }
 /* Fast navigations never flash the skeleton; it fades in only when a page is genuinely slow. */
 .route-loading { animation: skeleton-in .4s ease .35s both; }
 @keyframes skeleton-in { from { opacity: 0; } to { opacity: 1; } }
@@ -45,10 +45,14 @@ html[data-scrolled] .site-header { box-shadow: 0 14px 34px -26px rgb(0 0 0 / .28
 .wordmark { display: inline-flex; align-items: center; gap: 13px; }
 .wordmark .wordmark-star { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px var(--background), 0 0 0 4px color-mix(in srgb, currentColor 40%, transparent); transition: scale .5s var(--ease-spring), box-shadow .5s ease; }
 .wordmark:hover .wordmark-star { scale: 1.25; box-shadow: 0 0 0 4px var(--background), 0 0 0 5px color-mix(in srgb, currentColor 60%, transparent), 0 0 18px 2px color-mix(in srgb, currentColor 25%, transparent); }
+/* The breathing glow is a halo layer that only fades in and out: opacity stays on the compositor,
+   where animating box-shadow repainted the header on every frame. */
+.wordmark .wordmark-star { position: relative; }
+.wordmark .wordmark-star::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent), 0 0 12px 1px color-mix(in srgb, currentColor 18%, transparent); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .wordmark .wordmark-star { animation: planet-breathe 6s ease-in-out infinite; }
+  .wordmark .wordmark-star::after { animation: planet-breathe 6s ease-in-out infinite; }
 }
-@keyframes planet-breathe { 50% { box-shadow: 0 0 0 3px var(--background), 0 0 0 4px color-mix(in srgb, currentColor 20%, transparent), 0 0 12px 1px color-mix(in srgb, currentColor 18%, transparent); } }
+@keyframes planet-breathe { 50% { opacity: 1; } }
 
 /* Navigation: one soft pill glides between items instead of each lighting up alone. */
 .desktop-nav { position: relative; isolation: isolate; }

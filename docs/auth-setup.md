@@ -1,25 +1,38 @@
 # 博主登录配置
 
-当前网站采用“公开浏览，仅博主登录”。不提供访客注册、邮箱验证码或 Google 登录。所有栏目、搜索、日历、音乐和公开信箱均无需登录；后台、草稿、回收站及编辑上传只对已登记博主开放。
+网站公开浏览，后台、草稿、回收站及编辑上传只对已登记博主开放。博主可以通过 GitHub 登录，也可以设置 Google Authenticator，在登录页输入邮箱和 6 位动态码。
 
 ## 博主如何登录
 
-打开网站右上角“博主登录”，使用现有 GitHub 博主账号授权。回调会验证 `is_site_admin()`，只有 `site_admins` 中登记的账号才能进入管理页面。不是第一个注册的人，也不是任意同名邮箱；其他账号会退出当前网站会话并被拒绝。
+打开网站右上角的“博主登录”。首次设置验证器时，先使用已有的 GitHub 博主账号授权。登录后进入“我的空间”，点击“设置 Google Authenticator”，生成二维码并用手机上的 Google Authenticator 扫描。输入应用显示的 6 位动态码完成设置。以后可以用博主邮箱和当前动态码登录，也可以继续使用 GitHub。
 
-已在 Supabase 关闭 Allow new users to sign up 和 Email provider，GitHub 保持开启，Google 关闭。已有访客账号未被删除；其旧会话也不能编辑、上传或发布信箱内容。
+两种登录都会验证同一个 `site_admins` 用户 ID。若手机遗失，可先用 GitHub 登录，在 Supabase 项目后台移除该用户旧的 MFA factor 后重新配对。
 
 ## 环境变量
 
-本地配置在项目根目录 `.env.local`，不是 `docs/.env.local`。正式环境已在 Vercel 单独配置。
+本地配置在项目根目录 `.env.local`。正式环境在 Vercel 单独配置。
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=自己的项目URL
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=自己的公开PublishableKey
 NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false
 NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
+SITE_OWNER_EMAIL=现有博主用户的已验证邮箱
+SITE_OWNER_AUTH_PASSWORD=生成的随机密码
 ```
 
-不要把 service_role、secret key、数据库密码或 GitHub Client Secret 放进网站客户端或仓库。
+`SITE_OWNER_EMAIL` 和 `SITE_OWNER_AUTH_PASSWORD` 只配置在服务端。可用以下命令生成随机密码，并将生成值填入环境变量。使用同一个 Supabase 项目的本地和 Vercel 环境应使用同一个值。完成配对时，网站会把此值设为现有博主用户的 Supabase 密码。日常使用动态码登录只需填写邮箱和 6 位码。
+
+```sh
+node -e 'console.log("Aa1-" + require("node:crypto").randomBytes(32).toString("hex"))'
+```
+
+## 启用动态码登录
+
+1. 在 Supabase SQL Editor 执行 `supabase/migrations/20261125_owner_totp.sql`。后台允许 GitHub OAuth 会话和通过博主已配对验证器验证的会话进入。仅完成邮箱密码、邮件链接或密码找回的会话没有管理权限。
+2. 在 Supabase Authentication 确认现有 GitHub 博主用户的已验证邮箱和 `SITE_OWNER_EMAIL` 一致。保持 **Allow new users to sign up** 关闭，开启 **Email provider** 供网站服务器建立初始会话，并确认 **TOTP MFA** 可配对和验证。继续启用 GitHub，保持 Google OAuth 关闭。
+3. 在网站环境中填写上述变量，重启本地服务或重新部署 Vercel。用 GitHub 登录，再到“我的空间 → 设置 Google Authenticator”配对。若 Supabase 要求较新的会话，重新通过 GitHub 登录后再完成设置。
+4. 使用无痕窗口输入博主邮箱和当前 6 位码。确认能打开后台，再用错误的动态码检查登录会被拒绝。尝试过多时，可以使用 GitHub 登录。
 
 ## 正式域名与回调
 
@@ -35,7 +48,7 @@ GitHub OAuth App 的回调仍是 Supabase 提供的 `https://项目标识.supaba
 
 在原有迁移之后执行 `supabase/migrations/20261023_public_site_owner_login.sql`。当前项目已于 2026-10-23 执行成功。它只让状态为 published 的内容公开读取，并将账号资料、信箱和附件写入收紧到博主；保留已有管理员、用户、文章、照片与文件，不删除内容。新项目必须按文件顺序完成迁移，不能只移除前端登录限制。
 
-信箱保留公开阅读，由博主发布和管理。日常内容通过博主后台更新，无需推送代码。邮箱发信服务不再接入。
+信箱保留公开阅读，由博主发布和管理。日常内容通过博主后台更新，无需推送代码。
 
 ## 验收
 
@@ -43,18 +56,12 @@ GitHub OAuth App 的回调仍是 Supabase 提供的 `https://项目标识.supaba
 - 无登录可以搜索、查看日历和播放已发布音乐。
 - 匿名访问后台跳转博主登录，管理和账号接口拒绝匿名请求。
 - GitHub 博主账号授权后可进入后台；其他账号不能管理。
+- 配对完成后，正确邮箱和 Google Authenticator 动态码可进入后台，错误动态码无会话。
 - 草稿、回收内容和隐藏信箱附件不公开。
 
 ## 官方参考
 
 - [Supabase 的 Next.js SSR 客户端与会话刷新](https://supabase.com/docs/guides/auth/server-side/creating-a-client)
 - [GitHub 登录设置](https://supabase.com/docs/guides/auth/social-login/auth-github)
+- [验证器动态码设置](https://supabase.com/docs/guides/auth/auth-mfa/totp)
 - [数据库行级权限](https://supabase.com/docs/guides/database/postgres/row-level-security)
-
-## 邮箱验证码登录（博主专用）
-
-登录页除 GitHub 外，还可以用博主邮箱收一次性验证码登录。
-
-1. **只认一个邮箱**：在 Vercel → Settings → Environment Variables 添加 `SITE_OWNER_EMAIL`（仅服务端变量，不要加 `NEXT_PUBLIC_` 前缀），值为博主邮箱；本地写在 `.env.local`。其他地址会被 `/api/auth/email-code` 直接拒绝，邮箱地址也不会出现在前端代码里。
-2. **让邮件里出现验证码**：Supabase → Authentication → Email Templates → **Magic Link**，在正文中加入 `{{ .Token }}`，例如：`<p>你的登录验证码：<strong>{{ .Token }}</strong></p>`。邮件里的链接（`{{ .ConfirmationURL }}`）也可以保留，点链接同样能登录。
-3. **账号要是同一个**：验证码登录使用 `shouldCreateUser: false`，不会新建账号。博主邮箱必须是 GitHub 博主账号已验证的邮箱（Supabase 会把同一邮箱的登录方式归到同一个用户）；登录后仍要通过 `is_site_admin` 检查。如果收不到验证码或提示账号不存在，到 Supabase → Authentication → Users 确认该用户的邮箱就是这个地址。

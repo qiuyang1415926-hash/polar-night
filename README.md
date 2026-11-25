@@ -52,7 +52,7 @@ npm run new:article -- my-first-note "我的第一篇随笔"
 
 [Supabase 登录配置说明](docs/auth-setup.md)
 
-当前本地已连接 Supabase，GitHub 登录已启用，Google 保持关闭。根目录 `.env.local` 已忽略提交；新环境参考 `.env.example` 配置项目 URL 与 publishable key。邮箱登录和公众注册已关闭。不要填写 service_role/secret key。
+博主可用 GitHub 登录，也可按配置说明设置 Google Authenticator 动态码。公众注册保持关闭。根目录 `.env.local` 已忽略提交，新环境参考 `.env.example` 配置 Supabase 项目 URL 与 publishable key。
 
 正式网站只保留已登记博主的 GitHub 授权，内容读取和写入由数据库 RLS 分别控制。
 

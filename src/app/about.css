@@ -19,14 +19,59 @@ html:is([data-theme="dark"], [data-theme="blue"]) .space-identity [style*="--hue
 /* Tags. */
 .about-mini-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
 .about-mini-heading h3 { margin: 0; }
-.about-shuffle { font-size: 12px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
-.about-shuffle:hover { color: var(--foreground); border-color: var(--foreground); }
+.about-tags-hint { font-size: 12px; color: var(--muted); }
+button.about-tags-hint { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; transition: color .2s, border-color .2s; }
+button.about-tags-hint:hover { color: var(--foreground); border-color: var(--foreground); }
 ul.identity-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-ul.identity-tags > li { font-size: 13px; line-height: 1.6; padding: 6px 15px; border-radius: 999px; background: var(--pop-bg); color: var(--pop-ink); border: 1px solid var(--pop-edge); rotate: var(--tilt, 0deg); cursor: default; transition: rotate .3s cubic-bezier(.2,.9,.2,1.4), translate .3s cubic-bezier(.2,.9,.2,1.4); }
+/* The field the tags may wander in: a soft dotted pad with room to spare below the natural rows. */
+ul.tag-field { position: relative; align-content: flex-start; padding: 16px; min-height: 150px; border-radius: 22px; border: 1px dashed var(--line); background: radial-gradient(circle, color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1.5px) 0 0 / 18px 18px; }
+.compact ul.tag-field { min-height: 0; padding: 0; border: 0; background: none; }
+ul.identity-tags > li { font-size: 13px; line-height: 1.6; padding: 6px 15px; border-radius: 999px; background: var(--pop-bg); color: var(--pop-ink); border: 1px solid var(--pop-edge); rotate: var(--tilt, 0deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: rotate .3s cubic-bezier(.2,.9,.2,1.4), translate .3s cubic-bezier(.2,.9,.2,1.4), scale .25s var(--ease-out, ease), box-shadow .25s ease; }
 ul.identity-tags > li::before { content: "#"; opacity: .45; margin-right: 3px; }
 ul.identity-tags > li:hover { rotate: 0deg; translate: 0 -3px; }
-@media (prefers-reduced-motion: no-preference) { ul.identity-tags > li { animation: pop-in .45s var(--ease-out, ease) both; animation-delay: calc(var(--i) * 45ms); } }
+ul.identity-tags > li:focus-visible { outline: 2px solid var(--pop-ink); outline-offset: 3px; }
+ul.identity-tags > li.is-dragging { cursor: grabbing; z-index: 2; scale: 1.08; rotate: calc(var(--tilt, 0deg) * -2); translate: none; box-shadow: 0 14px 26px -12px rgb(0 0 0 / .4); will-change: transform; }
+ul.identity-tags > li.is-returning { transition: transform .55s var(--ease-spring, ease); }
+/* backwards fill: the entrance ends without pinning translate/scale, so hover and drag stay free. */
+@media (prefers-reduced-motion: no-preference) { ul.identity-tags > li { animation: pop-in .45s var(--ease-out, ease) backwards; animation-delay: calc(var(--i) * 45ms); } }
 .compact ul.identity-tags > li { font-size: 11px; padding: 5px 12px; }
+
+/* 每日一问: a small window beside the introduction. */
+.identity-layout.has-aside { max-width: none; flex-wrap: wrap; }
+.has-aside > .identity-copy { flex: 1 1 420px; }
+.daily-question { flex: 0 0 300px; align-self: flex-start; position: sticky; top: 112px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel, var(--surface)); box-shadow: 0 22px 48px -32px rgb(0 0 0 / .45); overflow: hidden; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .daily-question { animation: rise-in .7s var(--ease-out, ease) .25s backwards; } }
+.daily-question-bar { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.daily-question-dots { display: flex; gap: 5px; }
+.daily-question-dots i { width: 8px; height: 8px; border-radius: 50%; background: oklch(.75 .14 25); }
+.daily-question-dots i:nth-child(2) { background: oklch(.84 .14 85); }
+.daily-question-dots i:nth-child(3) { background: oklch(.78 .13 150); }
+.daily-question-date { margin-left: auto; font-weight: 400; color: var(--muted); }
+.daily-question-body { padding: 16px 18px 18px; }
+@media (prefers-reduced-motion: no-preference) { .daily-question-body { animation: pop-in .4s var(--ease-out, ease) backwards; } }
+.daily-question-topic { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 2px 10px; border-radius: 999px; background: var(--surface); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.daily-question-text { margin: 0 0 14px; font-size: 15px; font-weight: 600; line-height: 1.7; }
+.daily-question-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.daily-question-options button { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--foreground); font: inherit; font-size: 13px; line-height: 1.55; text-align: start; cursor: pointer; transition: background .2s, border-color .2s, translate .2s var(--ease-out, ease), opacity .3s; }
+.daily-question-options button:not(:disabled):hover { border-color: var(--foreground); translate: 2px 0; }
+.daily-question-options button:disabled { cursor: default; }
+.daily-question-letter { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); font-size: 11px; font-weight: 700; }
+.daily-question-options .is-right { border-color: oklch(.7 .13 150); background: oklch(.95 .05 150); color: oklch(.35 .09 150); }
+.daily-question-options .is-wrong { border-color: oklch(.72 .13 25); background: oklch(.95 .04 25); color: oklch(.4 .1 25); }
+.daily-question-options .is-muted { opacity: .5; }
+html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-options .is-right { background: oklch(.32 .06 150); color: oklch(.9 .08 150); }
+html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-options .is-wrong { background: oklch(.32 .06 25); color: oklch(.9 .07 25); }
+/* The explanation slides open by animating a grid row, so nothing below jumps. */
+.daily-question-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out, ease); }
+.daily-question-reveal[data-open] { grid-template-rows: 1fr; }
+.daily-question-reveal > div { overflow: hidden; }
+.daily-question-verdict { margin: 14px 0 6px; font-weight: 600; font-size: 13px; }
+.daily-question-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.daily-question-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 12px; }
+.daily-question-link { padding: 0; border: 0; background: none; color: var(--foreground); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.daily-question-later { color: var(--muted); }
+@media (max-width: 1180px) { .daily-question { flex: 1 1 100%; position: static; max-width: 560px; } }
+@media (max-width: 700px) { .daily-question { flex: none; width: 100%; max-width: none; } }
 
 /* Right now. */
 .about-now { margin: 54px 0 20px; }

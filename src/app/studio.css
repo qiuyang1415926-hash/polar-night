@@ -40,16 +40,23 @@ a.desk-tile:hover .desk-go { translate: 4px 0; }
 @media (max-width: 900px) { .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .desk-primary { grid-column: span 2; } .desk-personal, .desk-quick, .desk-profile, .desk-account { grid-column: span 1; } }
 @media (max-width: 600px) { .desk { padding-top: 32px; } .desk-grid { grid-template-columns: 1fr; } .desk-grid > * { grid-column: auto !important; } .desk-primary { min-height: 180px; } .desk-tile { padding: 22px; } }
 
-/* ---- Sign-in: email code ---- */
+/* ---- Authenticator sign-in and pairing ---- */
 .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 16px; font-size: 12px; color: var(--muted); }
 .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.email-code-form { display: grid; gap: 8px; }
-.email-code-form > label { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-.email-code-row { display: flex; gap: 8px; }
-.email-code-row input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: var(--surface); color: var(--foreground); }
-.email-code-row .solid-button { padding: 10px 16px; font-size: 13px; white-space: nowrap; }
-.email-code-input { letter-spacing: .4em; font-variant-numeric: tabular-nums; font-size: 18px; text-align: center; }
-.email-code-links { display: flex; gap: 18px; font-size: 12px; }
+.totp-form { display: grid; gap: 8px; text-align: start; }
+.totp-form > label { font-size: 12px; color: var(--muted); }
+.totp-form > label:not(:first-child) { margin-top: 6px; }
+.totp-row { display: flex; gap: 8px; }
+.totp-form input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: var(--surface); color: var(--foreground); }
+.totp-row input { flex: 1; }
+.totp-row .solid-button { padding: 10px 16px; font-size: 13px; white-space: nowrap; }
+.totp-code { letter-spacing: .35em; font-variant-numeric: tabular-nums; font-size: 18px; text-align: center; }
+.authenticator-panel > img { margin: 16px auto; background: #fff; }
+.authenticator-panel > details { margin: 12px 0 20px; }
+.authenticator-panel summary { cursor: pointer; }
+.authenticator-panel code { overflow-wrap: anywhere; }
+.authenticator-panel > .text-link { margin-top: 18px; }
+.desk-authenticator { margin: 10px 0; }
 
 /* ---- Personal notebook ---- */
 .personal-notes { padding: 28px 0 40px; max-width: 860px; }
