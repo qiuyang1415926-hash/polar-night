@@ -37,3 +37,6 @@ export async function getDailyNotes(){return (await getPublicDocumentEntries("jo
 export async function getPublicHome(){return (await getPublicDocumentEntries("home"))[0]?.document.data as import("@/lib/home").HomeContent??(await import("@/lib/home")).defaultHome;}
 
 export async function getPublicResearchGroups(){return researchGroups((await getPublicDocumentEntries("research")).map(entry=>({...entry,document:{...entry.document,data:entry.document.data as ResearchWork}})));}
+
+/** Board pieces that are on show: published, and dated today or earlier (later dates wait for their day). */
+export async function getBoardPieces(){const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai"}).format(new Date());return (await getPublicDocumentEntries("board")).map(entry=>({...entry.document.data as import("./documents").BoardPiece,slug:entry.slug,order:entry.document.order})).filter(piece=>piece.date<=today).sort((a,b)=>b.date.localeCompare(a.date)||a.order-b.order);}

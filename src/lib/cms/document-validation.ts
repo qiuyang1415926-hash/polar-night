@@ -2,7 +2,7 @@ import {resourceFilePath} from "./resource-file";
 import {experimentSection,ideasSection} from "../research";
 import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
-import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes } from "./documents";
+import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes, boardFormats, type BoardFormat } from "./documents";
 import { InputError,articleExcerpt } from "./validation";
 export function safeExternalUrl(value:string){
  try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password;}catch{return false;}
@@ -56,6 +56,17 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const cover=data.cover===undefined?"":field("cover","封面",2000,false);if(cover&&!safeMediaUrl(cover,"image"))throw new InputError("封面请使用已发布照片地址或 HTTPS 图片直链。");
   const rating=["1","2","3","4","5"].includes(String(data.rating))?String(data.rating):"";
   result={title:field("title","书名或篇名",180),author:data.author===undefined?"":field("author","作者",180,false),type,date,link,cover,rating,note:data.note===undefined?"":field("note","推荐语",3000,false),quote:data.quote===undefined?"":field("quote","台词 / 金句",300,false),status};
+ }else if(kind==="board"){
+  if(!(boardFormats as readonly string[]).includes(String(data.format)))throw new InputError("请选择展品形式：诗歌、散文、文章、摘句或图片。");
+  const format=data.format as BoardFormat;
+  const date=field("date","展出日期",10);if(!validDate(date))throw new InputError("请填写有效的展出日期。");
+  const optional=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);
+  const image=optional("image","图片",2000);if(image&&!safeMediaUrl(image,"image"))throw new InputError("图片请使用照片库或 HTTPS 图片直链。");
+  if(format==="picture"&&!image)throw new InputError("图片展品请先选择一张图片。");
+  const link=optional("link","原文链接",2000);if(link&&!safeExternalUrl(link))throw new InputError("原文链接须为 HTTPS。");
+  const body=field("body","正文",40000,format!=="picture");
+  const title=optional("title","标题",180)||Array.from(body.split("\n")[0]).slice(0,40).join("")||"无题";
+  result={format,date,title,body,author:optional("author","作者",180),source:optional("source","出处",300),translation:optional("translation","译文",40000),words:optional("words","生词注释",4000),note:optional("note","博主按语",3000),image,link};
  }else if(kind==="journal"){
   const date=field("date","随记日期",10);if(!validDate(date))throw new InputError("请填写有效的随记日期。");
   result={title:field("title","随记标题",180),date,body:field("body","随记内容",10000)};
@@ -87,7 +98,7 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const extra:Record<string,string>={};for(const key of ["heroImage","heroAlt","heroCaption","photoGallery"]){extra[key]=typeof data[key]==="string"?field(key,key,key==="photoGallery"?20000:2000,false):"";}
   if(extra.heroImage&&!safeMediaUrl(extra.heroImage,"image"))throw new InputError("首页图片请使用照片库或 HTTPS 图片直链。");
   const gallery=extra.photoGallery.split(/\n/).map(line=>line.trim()).filter(Boolean);if(gallery.length>20||gallery.some(url=>!safeMediaUrl(url,"image")))throw new InputError("关于照片最多 20 张，每行一个照片地址。");
-  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website,story:typeof data.story==="string"?field("story","更多关于我",20000,false):"",timeline:typeof data.timeline==="string"?field("timeline","时间线",5000,false):""};
+  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website,story:typeof data.story==="string"?field("story","更多关于我",20000,false):"",timeline:typeof data.timeline==="string"?field("timeline","时间线",5000,false):"",contacts:typeof data.contacts==="string"?field("contacts","联系方式",3000,false):"",now:typeof data.now==="string"?field("now","最近在做",3000,false):"",facts:typeof data.facts==="string"?field("facts","关于我的小事",5000,false):""};
  }
  const document:DocumentBody={version:1,kind,data:result,order:Number(raw.order)};
  if(JSON.stringify(document).length>100000)throw new InputError("内容过大，请精简代码或文字后保存。");

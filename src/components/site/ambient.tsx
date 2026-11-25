@@ -17,18 +17,26 @@ export function Ambient() {
       if (frame) return;
       frame = requestAnimationFrame(() => { frame = 0; root.toggleAttribute("data-scrolled", scrollY > 24); });
     };
-    const pointer = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+    // Pointer events fire faster than frames: keep the latest and measure once per frame.
+    let latest: PointerEvent | null = null, pointerFrame = 0;
+    const spotlight = () => {
+      pointerFrame = 0;
+      const event = latest; latest = null; if (!event) return;
       const surface = (event.target as Element | null)?.closest?.<HTMLElement>(SPOTLIGHT);
       if (!surface) return;
       const rect = surface.getBoundingClientRect();
       surface.style.setProperty("--mx", `${event.clientX - rect.left}px`);
       surface.style.setProperty("--my", `${event.clientY - rect.top}px`);
     };
+    const pointer = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      latest = event;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(spotlight);
+    };
     scroll();
     addEventListener("scroll", scroll, { passive: true });
     addEventListener("pointermove", pointer, { passive: true });
-    return () => { cancelAnimationFrame(frame); removeEventListener("scroll", scroll); removeEventListener("pointermove", pointer); };
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(pointerFrame); removeEventListener("scroll", scroll); removeEventListener("pointermove", pointer); };
   }, []);
   return null;
 }

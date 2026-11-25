@@ -30,10 +30,9 @@ html[data-switching-language] .site-main { opacity: .35; filter: blur(3px); }
 @keyframes skeleton-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- Header -------------------------------------------------------------- */
-.header-inner { transition: padding .45s var(--ease-out); }
+/* The header keeps one height while scrolling: animating its padding re-laid out the whole page under it. */
 .site-header { transition: box-shadow .45s ease, background-color .45s ease; }
 html:is([data-theme="dark"], [data-theme="blue"]) .site-header { border-bottom-color: var(--line); }
-html[data-scrolled] .header-inner { padding-top: 12px; padding-bottom: 12px; }
 html[data-scrolled] .site-header { box-shadow: 0 14px 34px -26px rgb(0 0 0 / .28); }
 /* A hairline that fills as you read. */
 @supports (animation-timeline: scroll()) {

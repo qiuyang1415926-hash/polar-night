@@ -1,0 +1,89 @@
+/* Account desk (/account), email-code sign-in and the studio's Personal notebook. */
+
+/* ---- Desk: one grid, one card recipe, so every tile lines up. ---- */
+.desk { padding: 56px 0 90px; }
+.desk-head h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.25; margin: 10px 0 8px; }
+.desk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.desk-tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 26px; border-radius: 26px; border: 1px solid var(--line); background: var(--panel, var(--background)); color: inherit; }
+a.desk-tile { transition: translate .35s var(--ease-out, ease), box-shadow .35s, border-color .35s; }
+a.desk-tile:hover, a.desk-tile:focus-visible { translate: 0 -3px; border-color: color-mix(in srgb, var(--foreground) 35%, var(--line)); box-shadow: 0 22px 40px -30px rgb(0 0 0 / .45); }
+.desk-primary { grid-column: span 4; min-height: 210px; justify-content: flex-end; color: #f4f6ff; border-color: transparent;
+  background: radial-gradient(circle at 85% 15%, rgb(150 170 255 / .45), transparent 45%), radial-gradient(circle at 10% 100%, rgb(230 160 150 / .35), transparent 50%), linear-gradient(135deg, #142047, #2c3f78); }
+.desk-personal { grid-column: span 2; justify-content: flex-end; background: linear-gradient(160deg, oklch(.96 .04 85), oklch(.93 .05 60)); color: oklch(.32 .06 60); border-color: transparent; }
+html:is([data-theme="dark"], [data-theme="blue"]) .desk-personal { background: linear-gradient(160deg, oklch(.33 .05 70), oklch(.27 .05 50)); color: oklch(.93 .04 80); }
+.desk-quick { grid-column: span 2; }
+.desk-profile { grid-column: span 2; padding: 0; }
+.desk-account { grid-column: span 2; }
+.desk-icon { position: absolute; top: 22px; left: 26px; font-size: 22px; }
+.desk-kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.desk-tile strong { font-size: 24px; line-height: 1.35; font-family: var(--heading); font-weight: 600; }
+.desk-primary strong { font-size: 30px; }
+.desk-note { font-size: 13px; line-height: 1.7; opacity: .75; max-width: 440px; }
+.desk-go { position: absolute; top: 22px; right: 24px; font-size: 20px; transition: translate .3s; }
+a.desk-tile:hover .desk-go { translate: 4px 0; }
+.desk-quick ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.desk-quick a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin: 0 -10px; border-radius: 12px; font-size: 14px; transition: background .2s; }
+.desk-quick a:hover { background: var(--surface); }
+.desk-email { margin: 6px 0 4px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.desk-account .solid-button { margin-top: auto; align-self: flex-start; }
+.desk-account .desk-note { margin-bottom: 18px; }
+/* The profile editor sits inside its tile instead of drawing its own big card. */
+.desk .member-profile { display: flex; flex-direction: column; gap: 14px; height: 100%; margin: 0; padding: 26px; border: 0; border-radius: inherit; background: none; backdrop-filter: none; }
+.desk .member-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface); font-size: 24px; }
+.desk .member-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.desk .member-profile h2 { font-size: 22px; line-height: 1.35; margin: 4px 0 0; }
+.desk .member-profile p { margin: 4px 0 12px; font-size: 13px; }
+.desk .member-profile form { margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+.desk .member-profile form label { min-width: 0; }
+.desk .member-profile .outline-button, .desk .member-profile .solid-button { padding: 9px 16px; font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) { .desk-tile { animation: rise-in .6s var(--ease-out, ease) both; } .desk-tile:nth-child(2) { animation-delay: 60ms; } .desk-tile:nth-child(3) { animation-delay: 120ms; } .desk-tile:nth-child(4) { animation-delay: 180ms; } .desk-tile:nth-child(5) { animation-delay: 240ms; } }
+@media (max-width: 900px) { .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .desk-primary { grid-column: span 2; } .desk-personal, .desk-quick, .desk-profile, .desk-account { grid-column: span 1; } }
+@media (max-width: 600px) { .desk { padding-top: 32px; } .desk-grid { grid-template-columns: 1fr; } .desk-grid > * { grid-column: auto !important; } .desk-primary { min-height: 180px; } .desk-tile { padding: 22px; } }
+
+/* ---- Sign-in: email code ---- */
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 16px; font-size: 12px; color: var(--muted); }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.email-code-form { display: grid; gap: 8px; }
+.email-code-form > label { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.email-code-row { display: flex; gap: 8px; }
+.email-code-row input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: var(--surface); color: var(--foreground); }
+.email-code-row .solid-button { padding: 10px 16px; font-size: 13px; white-space: nowrap; }
+.email-code-input { letter-spacing: .4em; font-variant-numeric: tabular-nums; font-size: 18px; text-align: center; }
+.email-code-links { display: flex; gap: 18px; font-size: 12px; }
+
+/* ---- Personal notebook ---- */
+.personal-notes { padding: 28px 0 40px; max-width: 860px; }
+.personal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.personal-head h2 { font-size: 32px; margin: 6px 0 4px; }
+.personal-head p:last-child { margin: 0; color: var(--muted); font-size: 13px; }
+.personal-stats { display: flex; gap: 10px; margin: 0; }
+.personal-stats div { display: flex; flex-direction: column-reverse; align-items: center; min-width: 76px; padding: 10px 14px; border-radius: 18px; background: var(--surface); }
+.personal-stats dt { font-size: 11px; color: var(--muted); }
+.personal-stats dd { margin: 0; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.personal-composer { margin-top: 24px; padding: 18px 20px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel, var(--background)); box-shadow: 0 16px 34px -30px rgb(0 0 0 / .5); }
+.personal-composer textarea, .personal-edit textarea { width: 100%; border: 0; background: transparent; color: var(--foreground); resize: vertical; font-size: 15px; line-height: 1.9; padding: 0; }
+.personal-composer textarea:focus, .personal-edit textarea:focus { outline: none; }
+.personal-composer-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 6px; }
+.personal-composer-bar .solid-button { margin-left: auto; padding: 8px 18px; font-size: 13px; }
+.personal-moods { display: flex; gap: 2px; flex-wrap: wrap; }
+.personal-moods button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid transparent; background: transparent; font-size: 17px; cursor: pointer; opacity: .55; transition: opacity .2s, background .2s, scale .2s; }
+.personal-moods button:hover { opacity: 1; scale: 1.1; }
+.personal-moods button[aria-pressed="true"] { opacity: 1; background: var(--surface); border-color: var(--line); }
+.personal-hint { font-size: 11px; color: var(--muted); }
+.personal-search { width: 100%; margin: 22px 0 0; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; background: var(--surface); color: var(--foreground); }
+.personal-days { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 26px; }
+.personal-days h3 { display: flex; align-items: baseline; gap: 10px; font-size: 15px; margin: 0 0 10px; }
+.personal-days h3 small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.personal-days ul { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 10px; }
+.personal-note { position: relative; padding: 14px 18px; border-radius: 16px; background: var(--surface); }
+.personal-note::before { content: ""; position: absolute; left: -25px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel, var(--background)); border: 2px solid var(--muted); }
+.personal-note p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.9; }
+.personal-note-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.personal-note-meta small { font-size: 10px; }
+.personal-note-actions { display: flex; gap: 14px; justify-content: flex-end; font-size: 12px; opacity: 0; transition: opacity .2s; }
+.personal-note:hover .personal-note-actions, .personal-note:focus-within .personal-note-actions { opacity: 1; }
+@media (hover: none) { .personal-note-actions { opacity: 1; } }
+.personal-empty { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.personal-empty span { font-size: 34px; }
+.studio-tab-personal { border-style: dashed !important; }
+@media (max-width: 600px) { .personal-head h2 { font-size: 26px; } .personal-hint { display: none; } .personal-days ul { padding-left: 14px; } .personal-note::before { left: -21px; } }

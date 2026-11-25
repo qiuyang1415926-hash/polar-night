@@ -8,12 +8,17 @@ import "./polar.css";
 import "./motion.css";
 import "./finish.css";
 import "./places.css";
+import "./about.css";
+import "./mailbox.css";
+import "./studio.css";
+import "./board.css";
 import {BlueHourScene} from "@/components/site/blue-hour";
 import {Pulse} from "@/components/site/pulse";
 import {Ambient} from "@/components/site/ambient";
 import {Stardust} from "@/components/site/stardust";
 import {CosmicOrnament} from "@/components/site/cosmic-ornament";
 import {SmoothScroll} from "@/components/site/smooth-scroll";
+import {IntentPrefetch} from "@/components/site/intent-prefetch";
 import {RouteProgress} from "@/components/site/route-progress";
 import {Suspense} from "react";
 import {LocaleProvider} from "@/components/locale-provider";
@@ -28,5 +33,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
-  return <html lang={htmlLang(locale)} data-locale={locale} data-scroll-behavior="smooth" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:`(()=>{try{var h=document.documentElement,t=localStorage.getItem('polar-night.theme')||'system',f=localStorage.getItem('polar-night.font')||'rounded';if(t==='aurora'){t='blue';localStorage.setItem('polar-night.theme',t);}h.dataset.theme=t==='blue'?'blue':t==='dark'||t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';h.dataset.font='rounded';}catch(e){}})();`}}/><LocaleProvider locale={locale}><MusicProvider><a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳转到正文"}</a><BlueHourScene/><SiteHeader /><main id="main-content" className="site-main">{children}</main><SiteFooter /><Pulse/><Ambient/><Stardust/><CosmicOrnament/><SmoothScroll/><Suspense fallback={null}><RouteProgress/></Suspense></MusicProvider></LocaleProvider></body></html>;
+  return <html lang={htmlLang(locale)} data-locale={locale} data-scroll-behavior="smooth" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{__html:`(()=>{try{var h=document.documentElement,t=localStorage.getItem('polar-night.theme')||'system',f=localStorage.getItem('polar-night.font')||'rounded';if(t==='aurora'){t='blue';localStorage.setItem('polar-night.theme',t);}h.dataset.theme=t==='blue'?'blue':t==='dark'||t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';h.dataset.font='rounded';}catch(e){}})();`}}/><LocaleProvider locale={locale}><MusicProvider><a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "跳转到正文"}</a><BlueHourScene/><SiteHeader /><main id="main-content" className="site-main">{children}</main><SiteFooter /><Pulse/><Ambient/><Stardust/><CosmicOrnament/><SmoothScroll/><IntentPrefetch/><Suspense fallback={null}><RouteProgress/></Suspense></MusicProvider></LocaleProvider></body></html>;
 }

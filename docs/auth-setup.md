@@ -50,3 +50,11 @@ GitHub OAuth App 的回调仍是 Supabase 提供的 `https://项目标识.supaba
 - [Supabase 的 Next.js SSR 客户端与会话刷新](https://supabase.com/docs/guides/auth/server-side/creating-a-client)
 - [GitHub 登录设置](https://supabase.com/docs/guides/auth/social-login/auth-github)
 - [数据库行级权限](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+## 邮箱验证码登录（博主专用）
+
+登录页除 GitHub 外，还可以用博主邮箱收一次性验证码登录。
+
+1. **只认一个邮箱**：在 Vercel → Settings → Environment Variables 添加 `SITE_OWNER_EMAIL`（仅服务端变量，不要加 `NEXT_PUBLIC_` 前缀），值为博主邮箱；本地写在 `.env.local`。其他地址会被 `/api/auth/email-code` 直接拒绝，邮箱地址也不会出现在前端代码里。
+2. **让邮件里出现验证码**：Supabase → Authentication → Email Templates → **Magic Link**，在正文中加入 `{{ .Token }}`，例如：`<p>你的登录验证码：<strong>{{ .Token }}</strong></p>`。邮件里的链接（`{{ .ConfirmationURL }}`）也可以保留，点链接同样能登录。
+3. **账号要是同一个**：验证码登录使用 `shouldCreateUser: false`，不会新建账号。博主邮箱必须是 GitHub 博主账号已验证的邮箱（Supabase 会把同一邮箱的登录方式归到同一个用户）；登录后仍要通过 `is_site_admin` 检查。如果收不到验证码或提示账号不存在，到 Supabase → Authentication → Users 确认该用户的邮箱就是这个地址。

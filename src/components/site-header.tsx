@@ -19,6 +19,7 @@ export function SiteHeader() {
   const [glider, setGlider] = useState({ left: 0, top: 0, width: 0, height: 0, visible: false, glide: false });
   const links = [
     ...sections.map(s => ({ href: s.href, label: t(s.nav, s.navEn), current: pathname.startsWith(s.href) })),
+    { href: "/board", label: t("展板", "Board"), current: pathname === "/board" },
     { href: "/mailbox", label: t("信箱", "Mailbox"), current: pathname === "/mailbox" },
     { href: "/about", label: t("了解", "About"), current: pathname === "/about" },
   ];
@@ -33,7 +34,7 @@ export function SiteHeader() {
     <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label={t("星球的极夜首页", "Polar Night — home")}><span className="wordmark-star" aria-hidden="true" />{wordmark[locale]}</Link>
     <nav ref={nav} className="desktop-nav" aria-label={t("主导航", "Main navigation")} onPointerMove={follow} onPointerLeave={() => setGlider(value => ({ ...value, visible: false }))}>
       <span className="nav-glider" data-glide={glider.glide || undefined} aria-hidden="true" style={{ transform: `translate(${glider.left}px, ${glider.top}px)`, width: glider.width, height: glider.height, opacity: glider.visible ? 1 : 0 }} />
-      {links.map(link => <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
+      {links.map(link => <Link key={link.href} href={link.href} prefetch aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
     </nav>
     <div className="header-actions"><SiteSearch /><Appearance /><LanguageToggle /><AuthLink />
       <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? t("关闭 −", "Close −") : t("菜单 +", "Menu +")}</button>
