@@ -24,5 +24,10 @@ export function sortByAdded(items:LibraryItem[],direction:"newest"|"oldest"){
 }
 export function formatAdded(value:string|null,locale:"zh"|"en"="zh"){return value?new Intl.DateTimeFormat(locale==="en"?"en-GB":"zh-CN",{year:"numeric",month:locale==="en"?"short":"2-digit",day:"2-digit",timeZone:"Asia/Shanghai"}).format(new Date(value)):locale==="en"?"Sample":"示例素材";}
 
+const sitePhoto=/^(\/api\/media\/[0-9a-f-]{36})(?:\?w=\d+)?$/i;
+/** A site photo link that already asks for a resized copy (?w=…), so the server can also give 480 or 960 px. */
+export function isResizablePhoto(url:string){return sitePhoto.test(url)&&url.includes("?w=");}
 /** A site photo link (/api/media/<id>) asks for its grid-sized copy; any other address is returned as it is. */
-export function gridSrc(url:string){return /^\/api\/media\/[0-9a-f-]{36}$/i.test(url)?`${url}?w=960`:url;}
+export function gridSrc(url:string){return sizedPhotoSrc(url,960);}
+/** The smallest resized copy at least `width` wide (480 or 960); the 960 copy stands in for anything larger. */
+export function sizedPhotoSrc(url:string,width:number){const match=sitePhoto.exec(url);return match?`${match[1]}?w=${width<=480?480:960}`:url;}

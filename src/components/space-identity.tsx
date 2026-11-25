@@ -6,6 +6,7 @@ import { translator, type Locale } from "@/lib/i18n";
 import { ArticleBody } from "./article-body";
 import { AboutGallery } from "./about/about-gallery";
 import { ContactCards, TagCloud } from "./about/about-extras";
+import { WaveHello } from "./about/wave-hello";
 import { parseContacts } from "@/lib/contacts";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -32,7 +33,7 @@ export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }
   return <section className={`space-identity ${compact ? "compact" : "about-rich"}`} id="identity">
     <div className="identity-heading"><p className="eyebrow">About me</p>{compact && <Link href="/about" className="text-link">{t("关于这个空间 ↗", "About this space ↗")}</Link>}</div>
     <div className={`identity-layout${aside ? " has-aside" : ""}`}>
-      {profile.avatar && <div className="identity-avatar"><Image src={profile.avatar} alt={t(`${profile.displayName}的头像`, `${profile.displayName}’s portrait`)} width={400} height={400} unoptimized />{!compact && <span className="about-wave" aria-hidden="true">👋 Hi!</span>}</div>}
+      {profile.avatar && <div className="identity-avatar"><Image src={profile.avatar} alt={t(`${profile.displayName}的头像`, `${profile.displayName}’s portrait`)} width={400} height={400} unoptimized />{!compact && <WaveHello />}</div>}
       <div className="identity-copy">
         {profile.englishName && profile.englishName !== "A PERSONAL SPACE" && <p className="eyebrow">{profile.englishName}</p>}
         {compact ? <h2>{name}</h2> : <h1>{name}</h1>}

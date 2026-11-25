@@ -13,6 +13,16 @@
 }
 @keyframes frame-breathe { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 
+/* Photos fade in once decoded, over the breathing frame, instead of painting in strips.
+   Only when scripts run: without them nothing would ever mark the image as loaded. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  img.fade-image:not([data-loaded]) { opacity: 0; }
+  img.fade-image[src] { transition: opacity .55s ease, scale 1s var(--ease-out, ease), filter .6s ease; }
+}
+.about-lightbox-frame { display: grid; }
+.about-lightbox-frame > img { grid-area: 1 / 1; }
+.about-lightbox-placeholder { filter: blur(12px); }
+
 /* The viewer shows the small copy, softened, until the full one paints on top. */
 .media-viewer-stage .media-viewer-placeholder { filter: blur(10px); scale: 1.02; opacity: .9; }
 

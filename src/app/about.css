@@ -7,8 +7,27 @@ html:is([data-theme="dark"], [data-theme="blue"]) .space-identity [style*="--hue
 .about-rich .identity-avatar { position: relative; }
 .about-rich .identity-avatar img { border-radius: 28px; rotate: -2deg; box-shadow: 0 18px 40px -20px rgb(0 0 0 / .35); transition: rotate .5s var(--ease-out, ease), scale .5s var(--ease-out, ease); }
 .about-rich .identity-avatar:hover img { rotate: 1.5deg; scale: 1.03; }
-.about-wave { position: absolute; right: -14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: oklch(.93 .09 85); color: oklch(.35 .08 70); font-size: 13px; font-weight: 600; rotate: 8deg; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .4); }
-@media (prefers-reduced-motion: no-preference) { .about-wave { animation: about-wave 2.8s ease-in-out infinite; transform-origin: 20% 80%; } }
+.about-wave { position: absolute; right: -14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border: 0; border-radius: 999px; background: oklch(.93 .09 85); color: oklch(.35 .08 70); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; rotate: 8deg; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .4); cursor: pointer; transition: background .3s, scale .2s cubic-bezier(.2,.9,.2,1.4); }
+.about-wave:hover { background: oklch(.9 .12 85); scale: 1.08; }
+.about-wave:active { scale: .94; }
+.about-wave:focus-visible { outline: 2px solid oklch(.55 .12 70); outline-offset: 3px; }
+.about-wave-hand { display: inline-block; transform-origin: 70% 80%; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-wave { animation: about-wave 2.8s ease-in-out infinite; transform-origin: 20% 80%; }
+  .about-wave[data-waving] { animation: none; }
+  .about-wave[data-waving] .about-wave-hand { animation: about-hand .9s ease-in-out; }
+  .about-wave[data-waving] .about-wave-word { display: inline-block; animation: about-word .45s cubic-bezier(.2,.9,.2,1.5); }
+  .about-wave-burst i { animation: about-burst 1.2s cubic-bezier(.15,.7,.3,1) forwards; }
+}
+@keyframes about-hand { 0%, 100% { rotate: 0deg; } 15%, 45%, 75% { rotate: 24deg; } 30%, 60% { rotate: -14deg; } }
+@keyframes about-word { from { scale: .4; opacity: 0; } }
+.about-wave-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.about-wave-burst i { position: absolute; left: -.5em; top: -.6em; font-style: normal; font-size: 18px; opacity: 0; }
+@keyframes about-burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(.3) rotate(0deg); }
+  55% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1.15) rotate(calc(var(--spin) * .7)); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.1), calc(var(--y) + 60px)) scale(.8) rotate(var(--spin)); }
+}
 @keyframes about-wave { 0%, 60%, 100% { rotate: 8deg; } 70% { rotate: -6deg; } 80% { rotate: 12deg; } 90% { rotate: 0deg; } }
 
 /* Jump links. */
@@ -39,37 +58,54 @@ ul.identity-tags > li.is-returning { transition: transform .55s var(--ease-sprin
 /* 每日一问: a small window beside the introduction. */
 .identity-layout.has-aside { max-width: none; flex-wrap: wrap; }
 .has-aside > .identity-copy { flex: 1 1 420px; }
-.daily-question { flex: 0 0 300px; align-self: flex-start; position: sticky; top: 112px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel, var(--surface)); box-shadow: 0 22px 48px -32px rgb(0 0 0 / .45); overflow: hidden; font-size: 14px; }
+.daily-question { flex: 0 0 300px; align-self: flex-start; position: sticky; top: 112px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel, var(--surface)); box-shadow: 0 22px 48px -32px rgb(0 0 0 / .45); overflow: hidden; font-size: 14px; --dq-h: 280; }
+.daily-question.is-fortune { --dq-h: 150; } .daily-question.is-birthday { --dq-h: 20; } .daily-question.is-moon { --dq-h: 250; }
 @media (prefers-reduced-motion: no-preference) { .daily-question { animation: rise-in .7s var(--ease-out, ease) .25s backwards; } }
 .daily-question-bar { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
 .daily-question-dots { display: flex; gap: 5px; }
 .daily-question-dots i { width: 8px; height: 8px; border-radius: 50%; background: oklch(.75 .14 25); }
 .daily-question-dots i:nth-child(2) { background: oklch(.84 .14 85); }
 .daily-question-dots i:nth-child(3) { background: oklch(.78 .13 150); }
-.daily-question-date { margin-left: auto; font-weight: 400; color: var(--muted); }
-.daily-question-body { padding: 16px 18px 18px; }
-@media (prefers-reduced-motion: no-preference) { .daily-question-body { animation: pop-in .4s var(--ease-out, ease) backwards; } }
-.daily-question-topic { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 2px 10px; border-radius: 999px; background: var(--surface); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
-.daily-question-text { margin: 0 0 14px; font-size: 15px; font-weight: 600; line-height: 1.7; }
-.daily-question-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.daily-question-options button { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--foreground); font: inherit; font-size: 13px; line-height: 1.55; text-align: start; cursor: pointer; transition: background .2s, border-color .2s, translate .2s var(--ease-out, ease), opacity .3s; }
-.daily-question-options button:not(:disabled):hover { border-color: var(--foreground); translate: 2px 0; }
-.daily-question-options button:disabled { cursor: default; }
-.daily-question-letter { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); font-size: 11px; font-weight: 700; }
-.daily-question-options .is-right { border-color: oklch(.7 .13 150); background: oklch(.95 .05 150); color: oklch(.35 .09 150); }
-.daily-question-options .is-wrong { border-color: oklch(.72 .13 25); background: oklch(.95 .04 25); color: oklch(.4 .1 25); }
-.daily-question-options .is-muted { opacity: .5; }
-html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-options .is-right { background: oklch(.32 .06 150); color: oklch(.9 .08 150); }
-html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-options .is-wrong { background: oklch(.32 .06 25); color: oklch(.9 .07 25); }
-/* The explanation slides open by animating a grid row, so nothing below jumps. */
-.daily-question-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out, ease); }
+.daily-question-date { margin-left: auto; color: var(--muted); }
+.daily-question-body { position: relative; padding: 18px 18px 20px; background: radial-gradient(120% 70% at 100% 0%, oklch(.93 .05 var(--dq-h) / .55), transparent 60%); }
+html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-body { background: radial-gradient(120% 70% at 100% 0%, oklch(.36 .06 var(--dq-h) / .5), transparent 60%); }
+.daily-question-topic { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 3px 11px; border-radius: 999px; background: oklch(.94 .045 var(--dq-h)); color: oklch(.4 .08 var(--dq-h)); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-topic { background: oklch(.34 .05 var(--dq-h)); color: oklch(.9 .06 var(--dq-h)); }
+.daily-question-text { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.7; text-wrap: pretty; }
+.daily-question-flip { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--foreground); color: var(--background); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; overflow: hidden; transition: translate .25s var(--ease-out, ease), box-shadow .25s; }
+.daily-question-flip:hover { translate: 0 -2px; box-shadow: 0 10px 20px -12px rgb(0 0 0 / .5); }
+.daily-question-flip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-question-flip::after { animation: dq-shine 3.2s ease-in-out 1s infinite; }
+  .daily-question-flip > span { animation: chart-turn 6s linear infinite; display: inline-block; }
+}
+@keyframes dq-shine { 0%, 55% { background-position: 150% 0; } 100% { background-position: -150% 0; } }
+.daily-question-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease-out, ease); }
 .daily-question-reveal[data-open] { grid-template-rows: 1fr; }
 .daily-question-reveal > div { overflow: hidden; }
-.daily-question-verdict { margin: 14px 0 6px; font-weight: 600; font-size: 13px; }
-.daily-question-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
-.daily-question-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 12px; }
-.daily-question-link { padding: 0; border: 0; background: none; color: var(--foreground); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.daily-question-later { color: var(--muted); }
+.daily-question-answer { margin-top: 14px; }
+.daily-question-answer:empty { margin: 0; }
+.daily-question-answer > * { margin: 0; }
+.daily-question-headline { padding: 12px 14px; border-radius: 16px; border: 1px dashed oklch(.78 .08 var(--dq-h)); background: color-mix(in srgb, var(--panel, var(--background)) 70%, transparent); font-size: 15px; font-weight: 600; line-height: 1.75; }
+.daily-question.is-fortune .daily-question-headline, .daily-question.is-birthday .daily-question-headline { font-size: 22px; text-align: center; letter-spacing: .04em; }
+.daily-question-note { margin-top: 10px !important; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.daily-question-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px !important; }
+.daily-question-extras > div { padding: 8px 11px; border-radius: 14px; background: oklch(.95 .03 var(--dq-h)); }
+html:is([data-theme="dark"], [data-theme="blue"]) .daily-question-extras > div { background: oklch(.32 .04 var(--dq-h)); }
+.daily-question-extras dt { font-size: 11px; color: var(--muted); }
+.daily-question-extras dd { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.daily-question-swatch { flex: none; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.daily-question-later { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-question-reveal[data-open] .daily-question-headline { animation: dq-land .6s cubic-bezier(.2,.9,.2,1.3) backwards; }
+  .daily-question-reveal[data-open] :is(.daily-question-note, .daily-question-extras > div) { animation: rise-in .5s var(--ease-out, ease) backwards; animation-delay: calc(.15s + var(--i, 0) * 70ms); }
+}
+@keyframes dq-land { from { opacity: 0; scale: .9; rotate: -2deg; } }
+/* A little burst of stars where the button was. */
+.daily-question-sparks { display: block; position: relative; height: 0; left: 50%; top: 40px; pointer-events: none; z-index: 1; }
+.daily-question-sparks i { position: absolute; left: -5px; top: -10px; font-style: normal; font-size: 13px; color: oklch(.72 .15 var(--dq-h)); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .daily-question-sparks i { animation: dq-spark .9s var(--ease-out, ease) forwards; } }
+@keyframes dq-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.6); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1.1); } }
 @media (max-width: 1180px) { .daily-question { flex: 1 1 100%; position: static; max-width: 560px; } }
 @media (max-width: 700px) { .daily-question { flex: none; width: 100%; max-width: none; } }
 

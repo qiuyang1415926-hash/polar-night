@@ -1013,3 +1013,11 @@ html[data-theme="blue"] .home-cover dialog { --foreground: #edf1fb; --muted: #ae
   .is-playing .has-cover .record-disc { translate: 18% 0; }
   .record-glow { scale: 1; }
 }
+
+/* Small interface text in the rounded face's Medium cut. At 11–13 px the Regular cut's soft corners
+   all but vanish and it reads like a plain sans; Medium keeps the rounded strokes visible, so the
+   footer, navigation, labels and little hints match the headings. Body copy stays Regular. */
+:is(.minimal-footer small, .footer-links a, .orbit-clock, .desktop-nav a, .header-tool, .signin, .eyebrow, .text-link, .quiet-note,
+  .about-tags-hint, .about-jumps a, .about-contact-actions :is(a, button), .media-tile figcaption, .filter-tabs button, .layout-switch button,
+  .collection-item-subtitle, .result-count, .article-date, .identity-role, ul.identity-tags > li, .about-now small, .daily-question-later,
+  .daily-question-extras dt, .about-mailbox small, .about-contact-text span) { font-weight: 600; }

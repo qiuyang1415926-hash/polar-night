@@ -3,9 +3,11 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 import { validId } from "@/lib/cms/validation";
 import {downloadImageKit} from "@/lib/cms/imagekit";
 import {thumbnailWidth} from "@/lib/imagekit-reference";
-// Published photos are cached by the browser and Vercel's CDN for an hour, so returning to a page
-// never re-downloads them. A withdrawn photo can stay reachable at its old URL for up to that hour.
-const PUBLISHED="public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400";
+// A photo's bytes never change under its id, so the browser and Vercel's CDN keep published photos
+// for a day and the CDN may serve a stale copy while it refreshes in the background: repeat visits
+// and other visitors get them straight from the edge instead of waiting on storage. The cost: a
+// withdrawn photo can stay reachable at its old URL for up to a day.
+const PUBLISHED="public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800";
 // ?w=480 or ?w=960 asks for a resized copy for grids; storage that cannot resize serves the display copy.
 export async function GET(request: Request,{params}:{params:Promise<{id:string}>}) {
   const {id}=await params;const config=getSupabaseConfig();
