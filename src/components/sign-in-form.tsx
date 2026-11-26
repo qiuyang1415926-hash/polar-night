@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { rememberPasskeyDevice, usePasskeyDevice } from "@/lib/auth/passkey-device";
-import { useT } from "./locale-provider";
 
 export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
   callbackFailed: boolean;
@@ -13,7 +12,8 @@ export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
   totpEnabled: boolean;
   next: string;
 }) {
-  const t = useT();
+  // Sign-in is always shown in English.
+  const t = (_zh: string, en: string) => en;
   const configured = Boolean(getSupabaseConfig());
   const [busy, setBusy] = useState<"passkey" | "totp" | null>(null);
   const device = usePasskeyDevice();

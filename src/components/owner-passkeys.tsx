@@ -8,12 +8,12 @@ type Passkey = { id: string; friendly_name?: string; created_at: string; last_us
 
 function deviceName() {
   const agent = navigator.userAgent;
-  const system = /iPhone/.test(agent) ? "iPhone" : /iPad/.test(agent) ? "iPad" : /Android/.test(agent) ? "Android" : /Mac/.test(agent) ? "Mac" : /Windows/.test(agent) ? "Windows" : "设备";
+  const system = /iPhone/.test(agent) ? "iPhone" : /iPad/.test(agent) ? "iPad" : /Android/.test(agent) ? "Android" : /Mac/.test(agent) ? "Mac" : /Windows/.test(agent) ? "Windows" : "Device";
   const browser = /Edg\//.test(agent) ? "Edge" : /Chrome\//.test(agent) ? "Chrome" : /Firefox\//.test(agent) ? "Firefox" : /Safari\//.test(agent) ? "Safari" : "";
   return [system, browser].filter(Boolean).join(" · ");
 }
 
-const day = (value?: string) => value ? new Date(value).toLocaleDateString("zh-CN", { month: "long", day: "numeric" }) : "";
+const day = (value?: string) => value ? new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
 
 /** Fingerprint / Face ID sign-in on the author's usual devices (Supabase passkeys). */
 export function OwnerPasskeys() {
@@ -35,7 +35,7 @@ export function OwnerPasskeys() {
       if (!active) return;
       setKeys(list.error ? [] : list.data ?? []);
       setLinked(ids.error || !Array.isArray(ids.data) ? [] : ids.data as string[]);
-      if (list.error) setMessage("指纹登录尚未开启：请在 Supabase 打开 Passkeys，并执行最新的数据库迁移。");
+      if (list.error) setMessage("Fingerprint sign-in isn’t on yet: enable Passkeys in Supabase and run the latest migration.");
     }).catch(() => { if (active) setKeys([]); });
     return () => { active = false; };
   }, [version]);
@@ -50,7 +50,7 @@ export function OwnerPasskeys() {
       if (registered.error || !registered.data) {
         const failure = registered.error as { code?: string; message?: string; cause?: { name?: string } } | null;
         const text = `${failure?.code ?? ""} ${failure?.cause?.name ?? ""} ${failure?.message ?? ""}`;
-        if (!/ABORT|NotAllowed|cancel/i.test(text)) setMessage(/PREVIOUSLY_REGISTERED|credential_exists/.test(text) ? "这台设备已经登记过了。" : "暂时无法登记，请稍后再试。");
+        if (!/ABORT|NotAllowed|cancel/i.test(text)) setMessage(/PREVIOUSLY_REGISTERED|credential_exists/.test(text) ? "This device is already set up." : "Couldn’t set it up. Please try again.");
         return;
       }
       const id = registered.data.id;
@@ -59,13 +59,13 @@ export function OwnerPasskeys() {
       if (link.error || link.data !== true) {
         // An unconfirmed passkey would switch fingerprint sign-in off, so don't leave it behind.
         await client.auth.passkey.delete({ passkeyId: id });
-        setMessage("请先退出，用动态码登录后再登记这台设备。");
+        setMessage("Sign out, sign in with your code, then add this device.");
         return;
       }
       rememberPasskeyDevice();
-      setMessage("已开启。下次在这台设备上按指纹即可登录。");
+      setMessage("Done. Next time, just touch the sensor on this device.");
     } catch {
-      setMessage("暂时无法登记，请稍后再试。");
+      setMessage("Couldn’t set it up. Please try again.");
     } finally {
       setBusy(false);
       load();
@@ -74,10 +74,10 @@ export function OwnerPasskeys() {
 
   async function remove(key: Passkey) {
     const client = createClient();
-    if (!client || busy || !window.confirm(`移除「${key.friendly_name || "这把钥匙"}」？`)) return;
+    if (!client || busy || !window.confirm(`Remove “${key.friendly_name || "this passkey"}”?`)) return;
     setBusy(true);
     const result = await client.auth.passkey.delete({ passkeyId: key.id });
-    setMessage(result.error ? "移除失败，请稍后再试。" : "");
+    setMessage(result.error ? "Couldn’t remove it. Please try again." : "");
     setBusy(false);
     load();
   }
@@ -86,11 +86,11 @@ export function OwnerPasskeys() {
   return <div className="passkey-panel">
     {keys && keys.length > 0 && <ul>
       {keys.map(key => <li key={key.id}>
-        <span>{key.friendly_name || "设备"} <small>{linked.includes(key.id) ? (key.last_used_at ? `上次 ${day(key.last_used_at)}` : `添加于 ${day(key.created_at)}`) : "未确认 · 会暂停指纹登录"}</small></span>
-        <button type="button" disabled={busy} onClick={() => remove(key)}>移除</button>
+        <span>{key.friendly_name || "Device"} <small>{linked.includes(key.id) ? (key.last_used_at ? `last used ${day(key.last_used_at)}` : `added ${day(key.created_at)}`) : "unconfirmed · pauses fingerprint sign-in"}</small></span>
+        <button type="button" disabled={busy} onClick={() => remove(key)}>Remove</button>
       </li>)}
     </ul>}
-    <button type="button" className="text-link" disabled={busy} onClick={add}>{busy ? "请按指纹…" : "在这台设备开启指纹登录"}</button>
+    <button type="button" className="text-link" disabled={busy} onClick={add}>{busy ? "Touch the sensor…" : "Use fingerprint on this device"}</button>
     {message && <p className="quiet-note" role="status">{message}</p>}
   </div>;
 }

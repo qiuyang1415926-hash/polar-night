@@ -18,8 +18,13 @@ export const htmlLang = (locale: Locale) => (locale === "en" ? "en" : "zh-CN");
 export const siteName = { zh: "星球的极夜", en: "A Planet's Polar Night" } as const;
 export const wordmark = { zh: "星球的极夜", en: "Polar Night" } as const;
 
-/** Choose a language for a first visit from the Accept-Language header. */
-export function preferredLocale(acceptLanguage: string | null | undefined): Locale {
+/** A first visit opens in English; the 中 / EN switch remembers any other choice in a cookie. */
+export function preferredLocale(): Locale {
+  return "en";
+}
+
+/** The browser's own first choice, kept for anything that wants to suggest Chinese. */
+export function browserLocale(acceptLanguage: string | null | undefined): Locale {
   const tags = (acceptLanguage ?? "")
     .split(",")
     .map(part => {

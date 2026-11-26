@@ -74,3 +74,22 @@ export function resourceDownloadName(title: string, objectPath: string): string 
   const base = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) || "resource";
   return `${base}.${extension}`;
 }
+
+const TEXT_LIMIT = 200_000;
+
+/**
+ * Text files become something readable on the page: Markdown and plain text as they are,
+ * LaTeX, BibTeX and CSV as a code block. Other formats (and very long text) return "".
+ */
+export function readableText(name: string, bytes: Uint8Array): string {
+  const extension = resourceExtension(name);
+  if (!extension || resourceFormats[extension].signature !== "text" || bytes.length > TEXT_LIMIT) return "";
+  let text: string;
+  try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/^﻿/, "").replace(/\r\n?/g, "\n").trim(); }
+  catch { return ""; }
+  if (!text) return "";
+  if (extension === "md") return text.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
+  if (extension === "txt") return text;
+  const fence = text.includes("```") ? "~~~~" : "```";
+  return `${fence}${extension === "tex" || extension === "bib" ? "latex" : ""}\n${text}\n${fence}`;
+}

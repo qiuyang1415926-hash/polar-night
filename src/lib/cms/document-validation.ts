@@ -68,9 +68,10 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const image=optional("image","图片",2000);if(image&&!safeMediaUrl(image,"image"))throw new InputError("图片请使用照片库或 HTTPS 图片直链。");
   if(format==="picture"&&!image)throw new InputError("图片展品请先选择一张图片。");
   const link=optional("link","原文链接",2000);if(link&&!safeExternalUrl(link))throw new InputError("原文链接须为 HTTPS。");
-  const body=field("body","正文",40000,format!=="picture");
+  const objectPath=optional("objectPath","附件",160);if(objectPath&&!resourceFilePath.test(objectPath))throw new InputError("附件路径不正确。");
+  const body=field("body","正文",40000,format!=="picture"&&!objectPath);
   const title=optional("title","标题",180)||Array.from(body.split("\n")[0]).slice(0,40).join("")||"无题";
-  result={format,date,title,body,author:optional("author","作者",180),source:optional("source","出处",300),translation:optional("translation","译文",40000),words:optional("words","生词注释",4000),note:optional("note","博主按语",3000),image,link};
+  result={format,date,title,body,author:optional("author","作者",180),source:optional("source","出处",300),translation:optional("translation","译文",40000),words:optional("words","生词注释",4000),note:optional("note","博主按语",3000),image,link,...(objectPath?{objectPath}:{})};
  }else if(kind==="journal"){
   const date=field("date","随记日期",10);if(!validDate(date))throw new InputError("请填写有效的随记日期。");
   result={title:field("title","随记标题",180),date,body:field("body","随记内容",10000)};

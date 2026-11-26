@@ -146,11 +146,15 @@ Aesthetics 现在有两种浏览方式：
 
 支持 PDF、Word（.doc / .docx）、PowerPoint（.ppt / .pptx）、Excel（.xls / .xlsx）、OpenDocument（.odt / .odp / .ods）、LaTeX（.tex / .bib）、Markdown、TXT、CSV、RTF、EPUB 和 ZIP（比如整个 LaTeX 项目），每个最大 50 MB。服务器会检查文件内容是否和扩展名一致。
 
-需要先在 Supabase SQL Editor 执行 `supabase/migrations/20261126_owner_passkeys.sql`（同时开放这些格式并把上限提到 50 MB）；它可重复执行。未执行时只有 PDF 能上传。
+需要先在 Supabase SQL Editor 依次执行 `supabase/migrations/20261126_owner_passkeys.sql`（开放这些格式并把上限提到 50 MB）和 `20261127_board_files.sql`（让已发布展板的附件可被访客打开）；都可重复执行。未执行时只有 PDF 能上传。
+
+文件可以直接拖进后台任意位置：资料列表或展板编辑器打开时由它们接收，照片进入照片库，其他文件自动转到“资料”上传。
+
+显示方式：PDF 直接嵌在页面里；Markdown / TXT 读成正文显示；LaTeX、BibTeX、CSV 以源码块显示，同时可下载；Word、PPT 等显示下载按钮。展板编辑器也有“附件”，规则相同。
 
 1. 进入后台“资料”，首次使用时点击“启用资料编辑”。
 2. 点击“上传文件”，可多选。
 3. 上传后自动创建草稿，标签会自动填成格式名（Word、LaTeX…）。单个上传会直接打开编辑器，可通过“查看已上传的文件”检查。
-4. 发布后，PDF 在浏览器中直接打开；其他格式以资料名称为文件名下载。
+4. 发布后，资料列表点进详情页查看；非 PDF 文件以资料名称为文件名下载。
 
 撤回为草稿或移入回收站后不再提供公开文件入口；文件保留并继续计入存储空间。已发出的签名链接最多仍有效 5 分钟，已下载文件无法远程收回。草稿预览仅管理员可用。

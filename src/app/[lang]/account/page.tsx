@@ -6,10 +6,9 @@ import { OwnerPasskeys } from "@/components/owner-passkeys";
 import { createClient } from "@/lib/supabase/server";
 import { readMember } from "@/lib/community/server";
 import { getOwnerTotpConfig } from "@/lib/auth/owner-totp";
-import {getTranslator,type LangParams} from "@/lib/i18n-server";
 export const metadata = { title: "我的空间", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
-export default async function Account({params}:{params:LangParams}) {
+export default async function Account() {
   const client = await createClient();
   if (!client) redirect("/sign-in");
   let user, admin;
@@ -19,7 +18,6 @@ export default async function Account({params}:{params:LangParams}) {
   if (!user) redirect("/sign-in");
   if(admin.error||admin.data!==true)redirect("/sign-in?error=owner");
   const profileResult=await readMember(client,user).then(profile=>({profile,error:""})).catch(()=>({profile:null,error:"个人资料暂时无法加载，请点击重试。"}));
-  const { t } = await getTranslator(params);
   const owner = getOwnerTotpConfig();
   const name=profileResult.profile?.display_name||"博主";
   const hour=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Shanghai"}).format(new Date()));
@@ -37,7 +35,7 @@ export default async function Account({params}:{params:LangParams}) {
         <li><Link href="/french"><span aria-hidden="true">🇫🇷</span>继续学法语</Link></li>
       </ul></nav>
       <div className="desk-tile desk-profile"><MemberProfileEditor initialProfile={profileResult.profile} initialError={profileResult.error}/></div>
-      <section className="desk-tile desk-account" aria-label="账号"><span className="desk-kicker">Signed in</span><p className="desk-email">{user.email ?? "已验证的账号"}</p><p className="desk-note">这里仅供博主管理网站。所有栏目对访客公开浏览。</p>{owner && user.email?.toLowerCase() === owner.email && user.email_confirmed_at && <div className="desk-authenticator"><Link href="/account/authenticator" className="text-link">{t("设置 Google Authenticator ↗", "Set up Google Authenticator ↗")}</Link></div>}<OwnerPasskeys /><SignOutButton /></section>
+      <section className="desk-tile desk-account" aria-label="账号"><span className="desk-kicker">Signed in</span><p className="desk-email">{user.email ?? "已验证的账号"}</p><p className="desk-note">这里仅供博主管理网站。所有栏目对访客公开浏览。</p>{owner && user.email?.toLowerCase() === owner.email && user.email_confirmed_at && <div className="desk-authenticator"><Link href="/account/authenticator" className="text-link">Google Authenticator ↗</Link></div>}<OwnerPasskeys /><SignOutButton /></section>
     </div>
   </section>;
 }

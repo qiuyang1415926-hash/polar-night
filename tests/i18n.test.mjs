@@ -1,15 +1,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {registerHooks} from 'node:module';
 registerHooks({resolve(specifier,context,next){try{return next(specifier,context);}catch(error){if(/^\.\.?\//.test(specifier)&&!specifier.split('/').at(-1).includes('.'))return next(specifier+'.ts',context);throw error;}}});
-const {preferredLocale,readingLabel,kindLabel,translator}=await import('../src/lib/i18n.ts');
+const {preferredLocale,browserLocale,readingLabel,kindLabel,translator}=await import('../src/lib/i18n.ts');
 const {defaultHome,localizeHome}=await import('../src/lib/home.ts');
 const {validateDocument}=await import('../src/lib/cms/document-validation.ts');
 test('first visits follow the browser language, defaulting to Chinese without a header',()=>{
- assert.equal(preferredLocale(null),'zh');
- assert.equal(preferredLocale(''),'zh');
- assert.equal(preferredLocale('zh-CN,zh;q=0.9,en;q=0.8'),'zh');
- assert.equal(preferredLocale('en-US,en;q=0.9'),'en');
- assert.equal(preferredLocale('fr-FR,fr;q=0.9'),'en');
- assert.equal(preferredLocale('en;q=0.5,zh-TW;q=0.9'),'zh');
+ assert.equal(preferredLocale(),'en');
+ assert.equal(browserLocale(null),'zh');
+ assert.equal(browserLocale('zh-CN,zh;q=0.9,en;q=0.8'),'zh');
+ assert.equal(browserLocale('en-US,en;q=0.9'),'en');
+ assert.equal(browserLocale('fr-FR,fr;q=0.9'),'en');
+ assert.equal(browserLocale('en;q=0.5,zh-TW;q=0.9'),'zh');
 });
 test('small labels translate without touching Chinese defaults',()=>{
  assert.equal(readingLabel('3 分钟','en'),'3 min read');

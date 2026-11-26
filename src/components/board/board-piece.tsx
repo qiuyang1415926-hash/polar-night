@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ArticleBody } from "@/components/article-body";
+import { FileView } from "@/components/file-view";
 import { useT } from "@/components/locale-provider";
 import type { BoardFormat, BoardPiece } from "@/lib/cms/documents";
 
@@ -68,6 +69,8 @@ export function BoardPieceView({ piece, index = 0 }: { piece: BoardPiece; index?
         {(!bilingual || view !== "translation") && <Text text={piece.body} glosses={glosses} />}
         {bilingual && view !== "original" && <div className="board-translation" lang="zh"><Text text={piece.translation} glosses={[]} /></div>}
       </div>}
+
+    {piece.objectPath && piece.fileUrl && <FileView url={piece.fileUrl} objectPath={piece.objectPath} title={piece.title} />}
 
     {(glosses.length > 0 || piece.note || piece.link) && <footer className="board-extras">
       {glosses.length > 0 && <section className="board-words" aria-label={t("生词", "Words")}><h3>Words</h3><dl>{glosses.map(item => <div key={item.word}><dt>{item.word}</dt>{item.meaning && <dd>{item.meaning}</dd>}</div>)}</dl></section>}

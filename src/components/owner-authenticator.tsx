@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { useT } from "./locale-provider";
 
 export function OwnerAuthenticator({ pairedFactorId }: { pairedFactorId: string | null }) {
-  const t = useT();
+  // Sign-in is always shown in English.
+  const t = (_zh: string, en: string) => en;
   const [pairing, setPairing] = useState<{ id: string; qrCode: string; secret: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);

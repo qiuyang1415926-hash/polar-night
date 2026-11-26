@@ -4,8 +4,7 @@ import type { NextConfig } from "next";
  * Pages live under app/[lang] and are built once per language, so Vercel keeps them at its edge,
  * close to the visitor, instead of rendering each visit on the server across the ocean. Addresses
  * stay as they were (/writing, never /zh/writing): these rewrites, which run at the edge, pick the copy.
- * Order: the language cookie set by the 中 / EN switch; then the browser's language (Chinese first in
- * Accept-Language → Chinese, any other language → English); no header at all → Chinese.
+ * Order: the language cookie set by the 中 / EN switch; otherwise English, whatever the browser's language.
  * (/zh/... and /en/... links are handled earlier by src/proxy.ts: it sets the cookie and redirects.)
  */
 const LANGUAGE_COOKIE = "site-lang";
@@ -15,9 +14,7 @@ type Has = { type: "cookie" | "header"; key: string; value: string }[];
 const choices: [Has, "zh" | "en"][] = [
   [[{ type: "cookie", key: LANGUAGE_COOKIE, value: "en" }], "en"],
   [[{ type: "cookie", key: LANGUAGE_COOKIE, value: "zh" }], "zh"],
-  [[{ type: "header", key: "accept-language", value: "\\s*[zZ][hH].*" }], "zh"],
-  [[{ type: "header", key: "accept-language", value: "\\s*(?![zZ][hH])[a-zA-Z].*" }], "en"],
-  [[], "zh"],
+  [[], "en"],
 ];
 
 // Use Webpack for compatibility with local environments that restrict

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-const {matchesResourceFormat,resourceFilePath,resourceExtension,resourceDownloadName,resourceFormat}=await import("../src/lib/cms/resource-file.ts");
+const {readableText,matchesResourceFormat,resourceFilePath,resourceExtension,resourceDownloadName,resourceFormat}=await import("../src/lib/cms/resource-file.ts");
 const bytes=value=>typeof value==="string"?new TextEncoder().encode(value):new Uint8Array(value);
 const zip=[0x50,0x4b,0x03,0x04,0x14,0],ole=[0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1,0];
 
@@ -32,4 +32,13 @@ test("resource files: paths, extensions and download names",()=>{
  assert.equal(resourceFormat("a.docx").inline,undefined);
  assert.equal(resourceDownloadName('论文/草稿: "v2"',`${id}/${id}.docx`),"论文 草稿 v2.docx");
  assert.equal(resourceDownloadName("  ",`${id}/${id}.tex`),"resource.tex");
+});
+
+test("resource files: text formats become readable content",()=>{
+ assert.equal(readableText("a.md",bytes("---\ntitle: x\n---\n# 标题\r\n正文")),"# 标题\n正文");
+ assert.equal(readableText("a.txt",bytes("\uFEFF你好")),"你好");
+ assert.equal(readableText("a.tex",bytes("\\section{A}")),"```latex\n\\section{A}\n```");
+ assert.equal(readableText("a.csv",bytes("a,b\n1,2")),"```\na,b\n1,2\n```");
+ assert.equal(readableText("a.pdf",bytes("%PDF-1.7\n")),"");
+ assert.equal(readableText("a.txt",bytes([0xff,0xfe])),"");
 });
