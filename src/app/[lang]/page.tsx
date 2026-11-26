@@ -22,10 +22,8 @@ import {SkyPanel} from "@/components/home/sky-panel";
 import {Latest} from "@/components/home/latest";
 import {ReadingShelf} from "@/components/reading/reading-shelf";
 import {Greeting} from "@/components/home/greeting";
-import {PhotoMoments} from "@/components/home/photo-moments";
-import {getPublicMedia} from "@/lib/cms/public-media";
 export default async function Home({params}:{params:LangParams}){
- const [{locale,t},home,activity,allArticles,media]=await Promise.all([getTranslator(params),getPublicHome(),getSiteIndex(),getPublishedArticles(),getPublicMedia()]);
+ const [{locale,t},home,activity,allArticles]=await Promise.all([getTranslator(params),getPublicHome(),getSiteIndex(),getPublishedArticles()]);
  const content=localizeHome(home,locale),today=shanghaiDate(new Date().toISOString());
  const articles=allArticles.filter(post=>!isElainaPost(post));
  return <>
@@ -41,7 +39,6 @@ export default async function Home({params}:{params:LangParams}){
   </section>
   <HomeIntroduction content={content}/>
   <section className="hero-image"><Image src={content.heroImage||"/images/mountain.jpg"} alt={content.heroAlt||t("山与湖","Mountain and lake")} unoptimized fill priority sizes="(max-width:800px) 100vw,1200px"/>{content.heroCaption&&<div className="image-overlay"><span>{content.heroCaption}</span></div>}</section>
-  <PhotoMoments items={media} chosen={content.momentPhotos} locale={locale}/>
   <section className="section-block" id="explore"><div className="section-heading"><h2 className="section-title-symbol"><Term name="极光带"/><SectionSymbol kind="aurora"/></h2></div>
    <div className="path-list">{sections.map(section=><article className="path-row" key={section.href}><span className="path-number">{section.number}</span><h3><Term name={section.title}/></h3><Link className="path-destination" href={section.href}><p>{locale==="en"?<><span className="path-kicker">{section.navEn}</span>{section.description}</>:section.description}</p><span className="path-arrow" aria-hidden="true">↗</span><span className="sr-only">{t(`进入${section.nav}`,`Go to ${section.navEn}`)}</span></Link></article>)}</div>
   </section>
