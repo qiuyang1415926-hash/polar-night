@@ -3,14 +3,16 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { projectLocation } from "@/lib/locations";
 import { worldDots } from "@/lib/world-dots";
-import { gazetteer, nearestPlace, type GazetteerPlace } from "@/lib/gazetteer";
 import { nightPath, subsolarPoint, sunAltitude } from "@/lib/terminator";
 import { formatAdded, type LibraryItem } from "@/lib/media-library";
 import { useLocale } from "@/components/locale-provider";
 import { translator } from "@/lib/i18n";
 import { MediaGrid } from "./media-grid";
+import { AtlasLabels, AtlasPaths, dotOpacity, useAtlasDetail } from "./atlas-detail";
+import { placeFromLabel } from "@/lib/atlas-data";
 
-const W = 1000, H = 500, MIN_W = 110;
+// MIN_W 5 is about 1.8° of longitude across: close enough to tell one county from the next.
+const W = 1000, H = 500, MIN_W = 5;
 type View = { x: number; y: number; w: number };
 type Place = { id: string; x: number; y: number; items: LibraryItem[] };
 
@@ -27,8 +29,6 @@ function zoomView(current: View, rect: DOMRect, clientX: number, clientY: number
   const w = Math.min(W, Math.max(MIN_W, current.w * factor));
   return clampView({ w, x: px - (px - current.x) * w / current.w, y: py - (py - current.y) * w / current.w });
 }
-/** The gazetteer place a photograph was taken near, if any: what the map can say about it. */
-const lore = (item: LibraryItem) => mapped(item) ? nearestPlace(item.location!.latitude, item.location!.longitude) : null;
 const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 /**
@@ -38,8 +38,14 @@ const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
  */
 export function MemoryMap({ items }: { items: LibraryItem[] }) {
   const locale = useLocale(), t = translator(locale);
-  const located = useMemo(() => items.filter(item => item.location).sort((a, b) => (a.addedAt ?? "").localeCompare(b.addedAt ?? "")), [items]);
   const [view, setView] = useState<View>({ x: 0, y: 0, w: W });
+  const detail = useAtlasDetail(view.w);
+  // A photo with a place name but no coordinates is put where that name is (杭州, 青川县…).
+  const located = useMemo(() => items.filter(item => item.location).sort((a, b) => (a.addedAt ?? "").localeCompare(b.addedAt ?? "")).map(item => {
+    if (mapped(item) || !detail.places.length) return item;
+    const hit = placeFromLabel(detail.places, item.location!.label);
+    return hit ? { ...item, location: { ...item.location!, latitude: hit.lat, longitude: hit.lon } } : item;
+  }), [items, detail.places]);
   const [now, setNow] = useState(() => new Date());
   const [width, setWidth] = useState(1000);
   const [trail, setTrail] = useState(true);
@@ -82,7 +88,7 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
     };
     animation.current = requestAnimationFrame(step);
   }
-  const focus = (place: Place, zoom = 3.2) => { setActive(place.id); flyTo({ w: W / zoom, x: place.x - W / zoom / 2, y: place.y - W / zoom / 4 }); };
+  const focus = (place: Place, zoom = 6) => { setActive(place.id); flyTo({ w: W / zoom, x: place.x - W / zoom / 2, y: place.y - W / zoom / 4 }); };
 
   // Clusters keep pins from overlapping at the current zoom.
   const scale = width / view.w;
@@ -108,17 +114,10 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
   const focused = places.find(place => place.id === active) ?? places.find(place => place.items.some(item => item.id === active));
   const clock = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" }).format(now);
   const zoomed = view.w < W - 1;
-  // Zoomed in, the atlas names the historic places in view, so a photo sits among known cities.
-  const labels = view.w < 420 ? gazetteer.map(place => ({ place, ...projectLocation(place.lat, place.lon) })).filter(({ x, y }) => x > view.x && x < view.x + view.w && y > view.y && y < view.y + view.w / 2) : [];
-  const notes = useMemo(() => {
-    const seen = new Map<string, { place: GazetteerPlace; items: LibraryItem[] }>();
-    for (const item of located) { const place = lore(item); if (!place) continue; const entry = seen.get(place.id); if (entry) entry.items.push(item); else seen.set(place.id, { place, items: [item] }); }
-    return [...seen.values()];
-  }, [located]);
 
   return <section className="memory-map atlas">
     <div className="section-heading atlas-heading"><div><h2>{t("记忆地图", "Memory map")}</h2><p className="atlas-sub">{t(`北京时间 ${clock} · 白昼与黑夜此刻的分界`, `${clock} in Shanghai · where day meets night right now`)}</p></div>
-      <div className="atlas-controls"><button aria-pressed={trail} onClick={() => setTrail(value => !value)}>{t("足迹连线", "Trail")}</button><button aria-label={t("缩小地图", "Zoom out")} disabled={!zoomed} onClick={() => { const r = box.current!.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.6); }}>−</button><button aria-label={t("放大地图", "Zoom in")} disabled={view.w <= MIN_W + 1} onClick={() => { const r = box.current!.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.6); }}>＋</button><button disabled={!zoomed} onClick={() => { setActive(null); flyTo({ x: 0, y: 0, w: W }); }}>{t("全球", "World")}</button></div>
+      <div className="atlas-controls"><button aria-pressed={trail} onClick={() => setTrail(value => !value)}>{t("足迹连线", "Trail")}</button><button aria-label={t("缩小地图", "Zoom out")} disabled={!zoomed} onClick={() => { const r = box.current!.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 2); }}>−</button><button aria-label={t("放大地图", "Zoom in")} disabled={view.w <= MIN_W + 1} onClick={() => { const r = box.current!.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 2); }}>＋</button><button disabled={!zoomed} onClick={() => { setActive(null); flyTo({ x: 0, y: 0, w: W }); }}>{t("全球", "World")}</button></div>
     </div>
     <div ref={box} className={`atlas-stage${zoomed ? " is-zoomed" : ""}`} data-lenis-prevent
       onPointerDown={event => { if ((event.target as Element).closest("button")) return; event.currentTarget.setPointerCapture(event.pointerId); pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY }); cancelAnimationFrame(animation.current); const list = [...pointers.current.values()]; gesture.current = { view: viewRef.current, distance: list.length > 1 ? Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y) : 0, cx: list.reduce((s, p) => s + p.x, 0) / list.length, cy: list.reduce((s, p) => s + p.y, 0) / list.length }; }}
@@ -139,9 +138,9 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
         <defs><filter id="atlas-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter><radialGradient id="atlas-sun"><stop offset="0" stopColor="#ffd98a" stopOpacity=".9" /><stop offset=".35" stopColor="#ffc56b" stopOpacity=".35" /><stop offset="1" stopColor="#ffc56b" stopOpacity="0" /></radialGradient></defs>
         <rect width={W} height={H} className="atlas-sea" />
         {[-60, -30, 0, 30, 60].map(lat => <line key={lat} x1="0" x2={W} y1={(90 - lat) / 180 * H} y2={(90 - lat) / 180 * H} className={lat === 0 ? "atlas-equator" : "atlas-grid"} vectorEffect="non-scaling-stroke" />)}
+        <AtlasPaths layers={detail.layers} w={view.w} />
         <path d={nightPath(sun)} className="atlas-night" filter="url(#atlas-soft)" />
-        <path d={dots.day} className="atlas-dots" strokeWidth={dotSize} />
-        <path d={dots.night} className="atlas-dots is-night" strokeWidth={dotSize} />
+        <g style={{ opacity: dotOpacity(view.w) }}><path d={dots.day} className="atlas-dots" strokeWidth={dotSize} /><path d={dots.night} className="atlas-dots is-night" strokeWidth={dotSize} /></g>
         <circle cx={sunPoint.x} cy={sunPoint.y} r={46 * Math.sqrt(view.w / W)} fill="url(#atlas-sun)" />
         {trail && route.length > 1 && <polyline key={route.length} points={route.map(p => `${p.x},${p.y}`).join(" ")} className="atlas-trail" vectorEffect="non-scaling-stroke" />}
       </svg>
@@ -154,26 +153,17 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
           <span className="atlas-card" aria-hidden="true">
             <span className="atlas-card-images">{place.items.slice(0, 3).map(item => thumb(item) ? <Image key={item.id} unoptimized src={thumb(item)!} alt="" width={120} height={90} /> : <i key={item.id} />)}</span>
             <strong>{label}</strong><small>{place.items.length > 1 ? t(`${place.items.length} 张影像 · 点击靠近`, `${place.items.length} images · click to zoom`) : `${cover.title}${cover.addedAt ? ` · ${formatAdded(cover.addedAt, locale)}` : ""}`}</small>
-            {(() => { const place = lore(cover); return place && <em className="atlas-card-lore">{locale === "en" ? place.noteEn : place.note}</em>; })()}
           </span>
         </button>;
       })}
-      {labels.map(({ place, x, y }) => <span key={place.id} className="atlas-label" style={position(x, y)} aria-hidden="true">{locale === "en" ? place.en : place.zh}</span>)}
+      <AtlasLabels places={detail.places} view={view} width={width} locale={locale} />
       <span className="atlas-sun-label" style={position(sunPoint.x, sunPoint.y)}>{t("太阳直射", "Sun overhead")}</span>
     </div>
     {!located.length ? <p className="quiet-note atlas-empty">{t("还没有带地点的公开照片。在后台为照片添加地点后，它们会亮在这张地图上。", "No photos with places yet. Add a place to a photo in the studio and it will light up here.")}</p> :
-      <div className="atlas-places">{located.map(item => <div key={item.id} className={`atlas-place${focused?.items.some(entry => entry.id === item.id) ? " is-active" : ""}`}><button className="atlas-place-main" onClick={() => { if (!mapped(item)) return; const point = projectLocation(item.location!.latitude, item.location!.longitude); setActive(item.id); flyTo({ w: W / 3.2, x: point.x - W / 6.4, y: point.y - W / 12.8 }); }}>
+      <div className="atlas-places">{located.map(item => <div key={item.id} className={`atlas-place${focused?.items.some(entry => entry.id === item.id) ? " is-active" : ""}`}><button className="atlas-place-main" onClick={() => { if (!mapped(item)) return; const point = projectLocation(item.location!.latitude, item.location!.longitude); setActive(item.id); flyTo({ w: W / 6, x: point.x - W / 12, y: point.y - W / 24 }); }}>
         <span className="atlas-place-thumb">{thumb(item) && <Image unoptimized src={thumb(item)!} alt="" width={96} height={96} />}</span>
         <span><strong>{item.location!.label || t("未命名地点", "Unnamed place")}</strong><small>{mapped(item) ? `${item.title}${item.addedAt ? ` · ${formatAdded(item.addedAt, locale)}` : ""}` : t("还没有坐标 · 可在后台补上", "No coordinates yet · add them in the studio")}</small></span>
       </button><button className="atlas-open" onClick={() => setOpened(item.id)}>{t("看照片", "View")} ↗</button></div>)}</div>}
-    {notes.length > 0 && <div className="atlas-lore">
-      <div className="atlas-lore-heading"><span className="eyebrow">{t("此地往事", "Field notes on places")}</span><p className="quiet-note">{t("照片停留过的地方，曾经发生过的事。", "What happened, long ago, where these photographs were taken.")}</p></div>
-      <div className="atlas-lore-list">{notes.map(({ place, items: shots }) => <button key={place.id} className="atlas-lore-card" onClick={() => { const point = projectLocation(place.lat, place.lon); setActive(shots[0].id); flyTo({ w: W / 3.2, x: point.x - W / 6.4, y: point.y - W / 12.8 }); box.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
-        <span className="atlas-lore-name"><strong>{locale === "en" ? place.en : place.zh}</strong><small>{locale === "en" ? place.zh : place.en}</small></span>
-        <span className="atlas-lore-note">{locale === "en" ? place.noteEn : place.note}</span>
-        <span className="atlas-lore-count">{t(`${shots.length} 张影像`, `${shots.length} ${shots.length === 1 ? "image" : "images"}`)} ↗</span>
-      </button>)}</div>
-    </div>}
     {opened && <div className="map-selected atlas-viewer"><MediaGrid key={opened} items={located} initialSelectedId={opened} onClose={() => setOpened(null)} /></div>}
   </section>;
 }
