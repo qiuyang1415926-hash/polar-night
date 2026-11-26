@@ -172,3 +172,6 @@ html:is([data-theme="dark"], [data-theme="blue"]) .about-contact { background:
   ul.identity-tags > li { font-size: 12px; padding: 5px 12px; }
 }
 @media (max-width: 380px) { .about-facts ul, .about-now ul { grid-template-columns: 1fr; } }
+
+/* The cover photographs are shared under CC licences: their credits stay one quiet link away. */
+.about-credits { margin: 48px 0 0; text-align: center; font-size: 12px; opacity: .6; }
