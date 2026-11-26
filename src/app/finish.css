@@ -1021,3 +1021,42 @@ html[data-theme="blue"] .home-cover dialog { --foreground: #edf1fb; --muted: #ae
   .about-tags-hint, .about-jumps a, .about-contact-actions :is(a, button), .media-tile figcaption, .filter-tabs button, .layout-switch button,
   .collection-item-subtitle, .result-count, .article-date, .identity-role, ul.identity-tags > li, .about-now small, .daily-question-later,
   .daily-question-extras dt, .about-mailbox small, .about-contact-text span) { font-weight: 600; }
+
+/* ---- Home guide: a small pinned notice beside the cover title ---------------- */
+.hero-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(24px, 4vw, 56px); }
+.hero-title-row > .hero-title-wrap { flex: 1 1 auto; min-width: 0; }
+.home-guide { position: relative; flex: 0 0 clamp(260px, 25vw, 310px); margin-bottom: 30px; padding: 18px 20px 16px; border: 1px solid rgb(255 255 255 / .22); border-radius: 22px;
+  background: linear-gradient(160deg, rgb(255 255 255 / .13), rgb(13 23 51 / .42) 55%); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 18px 50px rgb(0 8 30 / .28), inset 0 1px 0 rgb(255 255 255 / .18); color: #fff; rotate: .6deg; transition: rotate .5s var(--ease-out, ease), translate .5s var(--ease-out, ease), background-color .3s ease; }
+.home-guide:hover { rotate: 0deg; translate: 0 -3px; }
+.home-guide summary { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; list-style: none; cursor: pointer; }
+.home-guide summary::-webkit-details-marker { display: none; }
+.home-guide summary:focus-visible { outline: 2px solid rgb(255 255 255 / .7); outline-offset: 6px; border-radius: 10px; }
+/* A little pin holding the note to the sky. */
+.home-guide-pin { position: absolute; top: -7px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3e6, var(--accent, #ffd9b8) 45%, #c98a62); box-shadow: 0 3px 8px rgb(0 0 0 / .35); }
+.home-guide-kicker { grid-column: 1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(232 238 255 / .62); }
+.home-guide-title { grid-column: 1; font-family: var(--heading); font-size: 17px; font-weight: 600; letter-spacing: .03em; line-height: 1.5; }
+.home-guide-toggle { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 26px; height: 26px; border: 1px solid rgb(255 255 255 / .25); border-radius: 50%; transition: rotate .35s var(--ease-out, ease), background-color .25s ease; }
+.home-guide-toggle::before, .home-guide-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.5px; margin: -.75px 0 0 -4.5px; border-radius: 1px; background: currentColor; }
+.home-guide-toggle::after { rotate: 90deg; transition: rotate .35s var(--ease-out, ease); }
+.home-guide[open] .home-guide-toggle::after { rotate: 0deg; }
+.home-guide summary:hover .home-guide-toggle { background: rgb(255 255 255 / .12); }
+.home-guide-list { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px dashed rgb(255 255 255 / .22); list-style: none; counter-reset: tip; display: grid; gap: 8px; }
+.home-guide-list li { counter-increment: tip; display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 13px; line-height: 1.65; color: rgb(236 241 255 / .88); }
+.home-guide-list li::before { content: counter(tip); display: grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 50%; font-family: var(--round); font-size: 11px; color: #0d1733; background: rgb(255 255 255 / .82); }
+.home-guide-list a { color: #fff; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 3px; }
+.home-guide-list a:hover { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-guide { animation: rise-in .9s var(--ease-out) .85s backwards; }
+  .home-guide[open] .home-guide-list li { animation: rise-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
+}
+@media (prefers-reduced-motion: reduce) { .home-guide, .home-guide:hover { rotate: none; translate: none; } }
+/* Narrow screens: the note sits under the title and folds to one line until opened. */
+@media (max-width: 900px) {
+  .hero-title-row { flex-direction: column; align-items: stretch; gap: 0; }
+  .home-guide { flex: none; width: 100%; max-width: 420px; margin: 0 0 22px; padding: 13px 16px; rotate: none; }
+  .home-guide-kicker { display: none; }
+  .home-guide-title { font-size: 15px; }
+  .home-guide-pin { left: 22px; margin-left: 0; }
+}

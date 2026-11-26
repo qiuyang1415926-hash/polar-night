@@ -40,6 +40,8 @@ export function MusicProvider({children}:{children:ReactNode}){
  const corsAudio=useRef<HTMLAudioElement>(null),plainAudio=useRef<HTMLAudioElement>(null);
  const graph=useRef<{context:AudioContext;analyser:AnalyserNode|null}|null>(null);
  const loaded=useRef<{slug:string;element:HTMLAudioElement}|null>(null),retried=useRef<string|null>(null);
+ // The track a press of play would start, loaded ahead (link resolved, first bytes buffered) before anyone presses it.
+ const primed=useRef<string|null>(null);
  const levels=useRef<Levels>({bytes:new Uint8Array(128),energy:0});
  const lastSample=useRef(-1);
  const index=Math.max(0,tracks.findIndex(item=>item.slug===slug)),track=tracks[index];
@@ -81,7 +83,7 @@ export function MusicProvider({children}:{children:ReactNode}){
   const list=live.current.tracks,chosen=list[target??live.current.index];if(!chosen)return;
   const element=chosen.objectPath?corsAudio.current:plainAudio.current,other=chosen.objectPath?plainAudio.current:corsAudio.current;
   if(!element)return;
-  unlock();other?.pause();setError("");setSlug(chosen.slug);setStarted(true);
+  unlock();other?.pause();setError("");setSlug(chosen.slug);setStarted(true);primed.current=null;
   if(loaded.current?.slug!==chosen.slug||loaded.current.element!==element){
    element.src=chosen.url;loaded.current={slug:chosen.slug,element};retried.current=null;setCurrent(0);setDuration(0);
   }else if(element.ended)element.currentTime=0;
@@ -91,6 +93,13 @@ export function MusicProvider({children}:{children:ReactNode}){
    setError(reason?.name==="NotAllowedError"?t("浏览器拦截了自动播放，请再点一次播放。","The browser blocked playback. Press play once more."):t("这首音乐暂时无法播放，请稍后重试。","This track can’t play right now. Please try again later."));
   });
  },[t,unlock]);
+ // As soon as the playlist is known, the first track's link is resolved and its opening buffered on
+ // the idle element, so the first press plays at once instead of waiting on the network.
+ useEffect(()=>{
+  if(started||loaded.current)return;const first=tracks[0];if(!first)return;
+  const element=first.objectPath?corsAudio.current:plainAudio.current;if(!element)return;
+  element.src=first.url;loaded.current={slug:first.slug,element};primed.current=first.slug;
+ },[tracks,started]);
  const active=useCallback(()=>loaded.current?.element??null,[]);
  const toggle=useCallback(()=>{const element=active();if(!element||element.paused)play();else element.pause();},[active,play]);
  const next=useCallback(()=>{const {tracks:list,index:at}=live.current;if(!list.length)return;play((at+1)%list.length);},[play]);
@@ -142,6 +151,8 @@ export function MusicProvider({children}:{children:ReactNode}){
     },
     error:()=>{
      const now=loaded.current;if(!now||now.element!==el)return;
+     // A track only loaded ahead fails quietly; pressing play loads it again from scratch.
+     if(primed.current===now.slug){primed.current=null;loaded.current=null;return;}
      const chosen=live.current.tracks.find(item=>item.slug===now.slug);
      // Uploaded tracks are served through a signed link that expires after an hour: fetch a
      // fresh one once and continue from the same moment.

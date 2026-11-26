@@ -40,6 +40,6 @@ export function SiteHeader() {
       <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? t("关闭 −", "Close −") : t("菜单 +", "Menu +")}</button>
     </div>
   </div>
-  {open && <nav id="mobile-navigation" className="mobile-nav" aria-label={t("移动端主导航", "Mobile navigation")}>{links.map((link, index) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={link.current ? "page" : undefined} style={{ animationDelay: `${index * 35}ms` }}>{link.label}</Link>)}</nav>}
+  {open && <nav id="mobile-navigation" className="mobile-nav" aria-label={t("移动端主导航", "Mobile navigation")}>{links.map((link, index) => <Link key={link.href} href={link.href} prefetch onClick={() => setOpen(false)} aria-current={link.current ? "page" : undefined} style={{ animationDelay: `${index * 35}ms` }}>{link.label}</Link>)}</nav>}
   </header>;
 }

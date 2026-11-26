@@ -3,6 +3,9 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 import { validId } from "@/lib/cms/validation";
 import {downloadImageKit} from "@/lib/cms/imagekit";
 import {thumbnailWidth} from "@/lib/imagekit-reference";
+import {cachedPublic} from "@/lib/cms/public-cache";
+/** Where a published photo lives. Cached with the rest of the published content, so a photo the edge has not seen yet skips one database round trip. */
+const publishedPhoto=cachedPublic("photo-path",async(id:string)=>{const client=publicClient();if(!client)return null;const {data,error}=await client.from("site_photos").select("object_path").eq("id",id).eq("status","published").maybeSingle();if(error)throw Error(error.message);return data as {object_path:string}|null;});
 // A photo's bytes never change under its id, so the browser and Vercel's CDN keep published photos
 // for a day and the CDN may serve a stale copy while it refreshes in the background: repeat visits
 // and other visitors get them straight from the edge instead of waiting on storage. The cost: a
@@ -13,7 +16,8 @@ export async function GET(request: Request,{params}:{params:Promise<{id:string}>
   const {id}=await params;const config=getSupabaseConfig();
   if(!config || !validId(id)) return new Response(null,{status:404});
   const client=publicClient();if(!client)return new Response(null,{status:404});
-  const {data}=await client.from("site_photos").select("object_path").eq("id",id).eq("status","published").maybeSingle();
+  let data:{object_path:string}|null;
+  try{data=await publishedPhoto(id);}catch{return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});}
   if(!data) return new Response(null,{status:404,headers:{"Cache-Control":"no-store"}});
   if(data.object_path.startsWith("imagekit:")){
     try{const file=await downloadImageKit(data.object_path,thumbnailWidth(new URL(request.url).searchParams.get("w"))??undefined);return new Response(file.body,{headers:{"Content-Type":file.headers.get("content-type")??"image/webp","X-Content-Type-Options":"nosniff","Cache-Control":PUBLISHED}});}catch{return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});}

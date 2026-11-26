@@ -6,7 +6,8 @@ import {getPublishedArticles} from "@/lib/cms/public";
 import {isElainaPost} from "@/lib/elaina";
 import {shanghaiDate} from "@/lib/site-content";
 import {sections} from "@/lib/content";
-import {homeTitles,localizeHome} from "@/lib/home";
+import {homeGuide,homeTitles,localizeHome} from "@/lib/home";
+import {HomeGuide} from "@/components/home/home-guide";
 import {TitleCycler} from "@/components/home/title-cycler";
 import {CoverWatcher} from "@/components/home/cover-watcher";
 import {BlueHourPhotos} from "@/components/site/blue-hour";
@@ -34,7 +35,7 @@ export default async function Home(){
    <CoverWatcher/>
    <HomeTools today={today} items={activity.filter(item=>item.date).map(item=>({...item,description:item.description.slice(0,item.kind==="随记"?10000:400)}))}/>
    <Greeting/>
-   <div className="hero-title-wrap"><TitleCycler titles={homeTitles(content,locale)}/></div>
+   <div className="hero-title-row"><div className="hero-title-wrap"><TitleCycler titles={homeTitles(content,locale)}/></div><HomeGuide {...homeGuide(home,locale)}/></div>
    <div className="hero-bottom"><p className="hero-english">{content.intro}</p><Link href="#explore" className="text-link hero-explore">Explore <span aria-hidden="true">↓</span></Link></div>
   </section>
   <HomeIntroduction content={content}/>

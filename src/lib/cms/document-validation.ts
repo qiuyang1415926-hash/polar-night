@@ -32,6 +32,7 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const english=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);
   result={...result,altTitles:english("altTitles","更多标语",2000),altTitlesEn:english("altTitlesEn","英文版 · 更多标语",2000)};
   result={...result,titleEn:english("titleEn","英文版 · 首页大标题",180),heroAltEn:english("heroAltEn","英文版 · 图片画面描述",500),spaceTitleEn:english("spaceTitleEn","英文版 · 介绍标题",180),spaceBodyEn:english("spaceBodyEn","英文版 · 介绍正文",10000),quoteEn:english("quoteEn","英文版 · 页尾引言",1000),quoteByEn:english("quoteByEn","英文版 · 引言署名",180)};
+  result={...result,guideTitle:english("guideTitle","食用指南 · 标题",60),guide:english("guide","食用指南 · 内容",2000),guideTitleEn:english("guideTitleEn","英文版 · 食用指南标题",80),guideEn:english("guideEn","英文版 · 食用指南内容",2000)};
  }else if(kind==="research"){
   if(!["code","game","note","life","section"].includes(String(data.mode)))throw new InputError("请选择栏目、笔记、内置生命游戏、代码或 HTML 小游戏。");
   const mode=data.mode as "code"|"game"|"note"|"life"|"section";

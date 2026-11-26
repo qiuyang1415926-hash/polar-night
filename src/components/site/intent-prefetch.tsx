@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import type { PrefetchOptions } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 /**
  * Every page here renders per request, and Next.js skips prefetching such routes by default,
@@ -19,11 +20,12 @@ export function IntentPrefetch() {
       if (url.origin !== location.origin || /^\/(api|auth|admin)\b/.test(url.pathname) || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
       const key = url.pathname + url.search;
       if (key === location.pathname + location.search) return;
-      // A full prefetch stays fresh in the router for 5 minutes; asking again sooner is wasted work.
+      // A full prefetch stays fresh in the router for 5 minutes (staleTimes.static); asking again sooner is wasted work.
       const now = Date.now();
       if (now - (seen.get(key) ?? 0) < 4 * 60_000) return;
       seen.set(key, now);
-      router.prefetch(key);
+      // "full": the default ("auto") skips per-request pages entirely, which every page here is.
+      router.prefetch(key, { kind: "full" as PrefetchOptions["kind"] });
     };
     document.addEventListener("pointerover", warm, { passive: true });
     document.addEventListener("focusin", warm);
