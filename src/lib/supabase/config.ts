@@ -8,8 +8,3 @@ export function getSupabaseConfig() {
   } catch { return null; }
   return { url, key };
 }
-
-export const enabledProviders = {
-  google: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true",
-  github: process.env.NEXT_PUBLIC_AUTH_GITHUB_ENABLED === "true",
-};

@@ -7,7 +7,7 @@
 
 安全规则（在数据库 `is_site_admin()` 中执行）：只有从动态码会话中登记并确认过的指纹才算博主。Supabase 不记录登录用的是哪一把 passkey，所以只要账号上存在一把未确认的 passkey，指纹登录就整体暂停，直到在“我的空间”移除它。这样即使服务器密码泄露，也无法自己造一把“指纹”。
 
-若手机和所有指纹设备都丢失：在 Supabase 后台移除该用户旧的 MFA factor，然后临时打开 GitHub provider（`/auth/callback` 和数据库对 OAuth 会话的支持仍保留），重新配对后再关闭。
+网站不再接受 GitHub / OAuth 登录：按钮、`/auth/callback` 和数据库中对 OAuth 会话的放行都已移除。若手机和所有指纹设备都丢失，需要由 Supabase 项目所有者在后台移除该用户旧的 MFA factor，再用 SQL Editor 临时处理配对。
 
 ## 启用指纹登录
 
@@ -26,8 +26,6 @@ ub 登录，在 Supabase 项目后台移除该用户旧的 MFA factor 后重新�
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=自己的项目URL
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=自己的公开PublishableKey
-NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false
-NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
 SITE_OWNER_EMAIL=现有博主用户的已验证邮箱
 SITE_OWNER_AUTH_PASSWORD=生成的随机密码
 ```
@@ -40,20 +38,14 @@ node -e 'console.log("Aa1-" + require("node:crypto").randomBytes(32).toString("h
 
 ## 启用动态码登录
 
-1. 在 Supabase SQL Editor 执行 `supabase/migrations/20261125_owner_totp.sql`。后台允许 GitHub OAuth 会话和通过博主已配对验证器验证的会话进入。仅完成邮箱密码、邮件链接或密码找回的会话没有管理权限。
-2. 在 Supabase Authentication 确认现有 GitHub 博主用户的已验证邮箱和 `SITE_OWNER_EMAIL` 一致。保持 **Allow new users to sign up** 关闭，开启 **Email provider** 供网站服务器建立初始会话，并确认 **TOTP MFA** 可配对和验证。继续启用 GitHub，保持 Google OAuth 关闭。
-3. 在网站环境中填写上述变量，重启本地服务或重新部署 Vercel。用 GitHub 登录，再到“我的空间 → 设置 Google Authenticator”配对。若 Supabase 要求较新的会话，重新通过 GitHub 登录后再完成设置。
-4. 使用无痕窗口输入博主邮箱和当前 6 位码。确认能打开后台，再用错误的动态码检查登录会被拒绝。尝试过多时，可以使用 GitHub 登录。
+1. 在 Supabase SQL Editor 执行 `supabase/migrations/20261125_owner_totp.sql`。（`20261126_owner_passkeys.sql` 之后，后台只接受已配对验证器的会话和已确认的指纹。）仅完成邮箱密码、邮件链接或密码找回的会话没有管理权限。
+2. 在 Supabase Authentication 确认博主用户的已验证邮箱和 `SITE_OWNER_EMAIL` 一致。保持 **Allow new users to sign up** 关闭，开启 **Email provider** 供网站服务器建立初始会话，并确认 **TOTP MFA** 可配对和验证。关闭 GitHub 与 Google provider。
+3. 在网站环境中填写上述变量，重启本地服务或重新部署 Vercel。验证器已于此前配对；重新配对需先用当前动态码登录，再到“我的空间 → 设置 Google Authenticator”。
+4. 使用无痕窗口输入博主邮箱和当前 6 位码。确认能打开后台，再用错误的动态码检查登录会被拒绝。尝试过多时稍后再试，或使用指纹登录。
 
-## 正式域名与回调
+## 正式域名
 
-Supabase Authentication → URL Configuration：
-
-- Site URL：`https://blog.yangplanet.top`
-- 正式回调：`https://blog.yangplanet.top/auth/callback`
-- 保留本地回调：`http://localhost:3000/auth/callback`、`http://127.0.0.1:3000/auth/callback`
-
-GitHub OAuth App 的回调仍是 Supabase 提供的 `https://项目标识.supabase.co/auth/v1/callback`。不要改为网站自己的回调。
+Supabase Authentication → URL Configuration 的 Site URL：`https://blog.yangplanet.top`。网站已没有 OAuth 回调，原来的 `/auth/callback` Redirect URLs 可以删除。
 
 ## 数据库权限
 
@@ -66,13 +58,13 @@ GitHub OAuth App 的回调仍是 Supabase 提供的 `https://项目标识.supaba
 - 无登录浏览写作、影像、法语、趣味、资料、了解与每日随记。
 - 无登录可以搜索、查看日历和播放已发布音乐。
 - 匿名访问后台跳转博主登录，管理和账号接口拒绝匿名请求。
-- GitHub 博主账号授权后可进入后台；其他账号不能管理。
+- 已确认的指纹可进入后台；未确认的 passkey 会让指纹登录暂停。
 - 配对完成后，正确邮箱和 Google Authenticator 动态码可进入后台，错误动态码无会话。
 - 草稿、回收内容和隐藏信箱附件不公开。
 
 ## 官方参考
 
 - [Supabase 的 Next.js SSR 客户端与会话刷新](https://supabase.com/docs/guides/auth/server-side/creating-a-client)
-- [GitHub 登录设置](https://supabase.com/docs/guides/auth/social-login/auth-github)
+- [Passkey 登录](https://supabase.com/docs/guides/auth/passkeys)
 - [验证器动态码设置](https://supabase.com/docs/guides/auth/auth-mfa/totp)
 - [数据库行级权限](https://supabase.com/docs/guides/database/postgres/row-level-security)

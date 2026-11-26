@@ -17,8 +17,6 @@
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=自己的Supabase项目URL
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=自己的公开PublishableKey
-NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=false
-NEXT_PUBLIC_AUTH_GITHUB_ENABLED=true
 ```
 
 本项目不需要 Supabase `service_role`、secret key 或数据库密码。`.env.local`、`docs/.env.local`、`.next`、`node_modules` 和 `.vercel` 均不提交。公开 key 仍由 Supabase RLS 限制数据访问。
@@ -51,12 +49,9 @@ DNS 更新需要传播，最终以 NameSilo 权威 DNS 查询、Vercel 域名状
 在 Supabase Authentication → URL Configuration：
 
 - Site URL 设置为 `https://blog.yangplanet.top`。
-- Redirect URLs 添加 `https://blog.yangplanet.top/auth/callback`。
-- 本地仍需调试时，保留 `http://localhost:3000/auth/callback` 和 `http://127.0.0.1:3000/auth/callback`。
+- 网站不再使用 OAuth 回调，GitHub 与 Google provider 都保持关闭。登录方式见 [登录配置](./auth-setup.md)。
 
-GitHub OAuth App 的授权回调仍是 Supabase 提供的 `https://项目标识.supabase.co/auth/v1/callback`，不是网站自己的 `/auth/callback`。不要因为绑定域名而随意改错这个地址。Google 继续关闭。
-
-上线后检查：所有栏目无需登录可浏览；GitHub 博主登录返回正式域名，后台和所有写入操作仅限博主。
+上线后检查：所有栏目无需登录可浏览；指纹或动态码登录后进入后台，写入操作仅限博主。
 
 ## 免费套餐
 

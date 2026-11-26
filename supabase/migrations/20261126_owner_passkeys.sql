@@ -1,10 +1,12 @@
--- Fingerprint / Face ID sign-in for the author (Supabase passkeys), and more resource file types.
+-- Fingerprint / Face ID sign-in for the author (Supabase passkeys), GitHub sign-in removed,
+-- and more resource file types. Pair Google Authenticator before running this: afterwards it is
+-- the only way to reach the studio besides a linked passkey.
 -- Additive and safe to re-run. Requires Authentication → Passkeys enabled in the Supabase dashboard,
 -- which creates auth.webauthn_credentials.
 begin;
 
 -- A passkey counts only after the author links it from a session that is already strong
--- (GitHub OAuth, or the paired authenticator at aal2). Supabase lets any signed-in session
+-- (the paired authenticator at aal2). Supabase lets any signed-in session
 -- register a passkey, so without this a leaked server password could mint a "fingerprint".
 create table if not exists public.site_author_passkeys (
   passkey_id uuid primary key references auth.webauthn_credentials(id) on delete cascade,
@@ -14,12 +16,11 @@ create table if not exists public.site_author_passkeys (
 alter table public.site_author_passkeys enable row level security;
 revoke all on public.site_author_passkeys from public, anon, authenticated;
 
--- The previous rule for is_site_admin, unchanged: OAuth, or aal2 through the paired authenticator.
+-- aal2 through the paired authenticator. GitHub / OAuth sessions no longer count.
 create or replace function public.is_site_author_strong_session()
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists(select 1 from public.site_admins where user_id = (select auth.uid()))
-    and coalesce((select auth.jwt()) -> 'amr' @> '[{"method":"oauth"}]'::jsonb
-      or ((select auth.jwt()) ->> 'aal' = 'aal2' and exists(
+    and coalesce(((select auth.jwt()) ->> 'aal' = 'aal2' and exists(
         select 1 from public.site_author_totp_factors as paired
         join auth.sessions as session on session.user_id = paired.user_id and session.factor_id = paired.factor_id
         where paired.user_id = (select auth.uid()) and session.id = ((select auth.jwt()) ->> 'session_id')::uuid
@@ -79,7 +80,7 @@ $$;
 revoke all on function public.site_author_linked_passkeys() from public, anon, authenticated;
 grant execute on function public.site_author_linked_passkeys() to authenticated;
 
--- With GitHub sign-in gone, let a session from the paired authenticator also re-pair it.
+-- With GitHub sign-in gone, a session from the paired authenticator re-pairs it.
 create or replace function public.link_site_author_totp(target_factor uuid)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare
@@ -87,7 +88,7 @@ declare
   linked boolean;
 begin
   if not coalesce((select auth.jwt()) ->> 'aal' = 'aal2'
-      and ((select auth.jwt()) -> 'amr' @> '[{"method":"oauth"}]'::jsonb or public.is_site_author_strong_session()), false) then
+      and public.is_site_author_strong_session(), false) then
     return false;
   end if;
 

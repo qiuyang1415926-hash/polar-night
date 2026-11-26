@@ -13,9 +13,8 @@ export async function POST(request: NextRequest) {
     }
 
     const session = await client.auth.getClaims();
-    // GitHub OAuth (older sessions) or a session already verified by the paired authenticator.
-    const claims = session.data?.claims;
-    if (!claims || !(claims.aal === "aal2" || claims.amr?.some(entry => (typeof entry === "string" ? entry : entry.method) === "oauth"))) {
+    // Only a session already verified by the paired authenticator may change it.
+    if (session.data?.claims.aal !== "aal2") {
       return json({ error: "sign-in-again" }, 403);
     }
 
