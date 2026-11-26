@@ -11,19 +11,20 @@ export const dynamic = "force-dynamic";
 export default async function Account({params}:{params:LangParams}) {
   const client = await createClient();
   if (!client) redirect("/sign-in");
-  let user;
-  try { const result = await client.auth.getUser(); user = result.data.user; }
+  let user, admin;
+  // The role check reads the same session token, so it runs alongside the user lookup.
+  try { const [result, role] = await Promise.all([client.auth.getUser(), client.rpc("is_site_admin")]); user = result.data.user; admin = role; }
   catch { return <section className="signin-page"><h1>暂时无法确认登录状态。</h1><p>请检查网络后刷新页面。</p><Link href="/sign-in" className="text-link">返回登录 ↗</Link></section>; }
   if (!user) redirect("/sign-in");
-  const [admin,profileResult]=await Promise.all([client.rpc("is_site_admin"),readMember(client,user).then(profile=>({profile,error:""})).catch(()=>({profile:null,error:"个人资料暂时无法加载，请点击重试。"}))]);
   if(admin.error||admin.data!==true)redirect("/sign-in?error=owner");
+  const profileResult=await readMember(client,user).then(profile=>({profile,error:""})).catch(()=>({profile:null,error:"个人资料暂时无法加载，请点击重试。"}));
   const { t } = await getTranslator(params);
   const owner = getOwnerTotpConfig();
   const name=profileResult.profile?.display_name||"博主";
   const hour=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Shanghai"}).format(new Date()));
   const greeting=hour<5?"夜深了":hour<11?"早上好":hour<14?"中午好":hour<18?"下午好":"晚上好";
   return <section className="desk">
-    <header className="desk-head"><p className="eyebrow">Studio · 博主管理</p><h1>{greeting}，{name}。</h1><p className="intro-description">A small place to make your own.</p></header>
+    <header className="desk-head"><p className="eyebrow">Studio · yang</p><h1>{greeting}，{name}。</h1><p className="intro-description">A small place to make your own.</p></header>
     <div className="desk-grid">
       <Link href="/admin" className="desk-tile desk-primary"><span className="desk-icon" aria-hidden="true">✦</span><span className="desk-kicker">Content studio</span><strong>管理网站内容</strong><span className="desk-note">文章、照片、音乐、随记、首页与了解页，都在这张书桌上。</span><span className="desk-go" aria-hidden="true">→</span></Link>
       <Link href="/admin?tab=personal" className="desk-tile desk-personal"><span className="desk-icon" aria-hidden="true">🔒</span><span className="desk-kicker">Personal</span><strong>写给自己的随记</strong><span className="desk-note">不发布、不公开，只有你能看到。</span><span className="desk-go" aria-hidden="true">→</span></Link>

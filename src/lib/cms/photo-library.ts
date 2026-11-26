@@ -2,11 +2,13 @@ import {imageKitPreview} from "./imagekit";
 import type {SupabaseClient} from "@supabase/supabase-js";
 import type {Picture,PictureWithPreview} from "./types";
 import {readPages} from "./read-pages";
+import {avatarPhotoTitle} from "./avatar";
 type PhotoRow=Picture&{created_at:string};
 export function readPhotos(client:SupabaseClient,publishedOnly=false):Promise<PhotoRow[]>{
  return readPages<PhotoRow>((from,to)=>{
   let query=client.from("site_photos").select("*");
-  if(publishedOnly)query=query.eq("status","published");
+  // The About page portrait is published so visitors can load it, but it is not part of the gallery.
+  if(publishedOnly)query=query.eq("status","published").neq("title",avatarPhotoTitle);
   return query.order("sort_order").order("created_at",{ascending:false}).order("id").range(from,to);
  });
 }

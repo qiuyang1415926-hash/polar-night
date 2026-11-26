@@ -1129,3 +1129,14 @@ html[data-theme="dark"] body::after { filter: none; opacity: .05; background-ima
   .moment { flex: 0 0 78vw; aspect-ratio: 4 / 5; scroll-snap-align: center; border-radius: 20px; }
   .moment-caption { opacity: 1; translate: none; left: 18px; bottom: 16px; }
 }
+
+/* ---- Navigation labels: a round, playful face for 写作 · 影像 · …
+   ZCOOL KuaiLe (SIL OFL), subset to just the menu's characters (~3 KB); anything else falls back. ---- */
+@font-face { font-family: "PolarNav"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/nav/kuaile.woff2") format("woff2");
+  unicode-range: U+4E86, U+4F5C, U+4FE1, U+50CF, U+5199, U+5473, U+5C55, U+5F71, U+6599, U+677F, U+6CD5, U+7BB1, U+89E3, U+8BED, U+8D44, U+8DA3; }
+html:not([data-locale="en"]) :is(.desktop-nav, .mobile-nav) a { font-family: "PolarNav", var(--sans); font-weight: 400; letter-spacing: .06em; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-locale="en"]) .desktop-nav a { transition: color .3s ease, rotate .35s cubic-bezier(.3, 1.6, .5, 1), translate .35s cubic-bezier(.3, 1.6, .5, 1); }
+  html:not([data-locale="en"]) .desktop-nav a:hover { rotate: -4deg; translate: 0 -2px; }
+  html:not([data-locale="en"]) .desktop-nav a:nth-child(odd):hover { rotate: 4deg; }
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { usePreference } from "./preferences";
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; size: number };
@@ -13,7 +14,9 @@ type Meteor = { x: number; y: number; vx: number; vy: number; life: number; leng
 export function Stardust() {
   const [enabled] = usePreference("polar-night.stardust", ["on", "off"] as const, "on");
   const canvas = useRef<HTMLCanvasElement>(null), on = useRef(enabled === "on");
-  useEffect(() => { on.current = enabled === "on"; }, [enabled]);
+  // No trail over the studio: a full-screen canvas repainting on every mouse move makes long forms feel heavy.
+  const studio = /^\/(admin|account)(\/|$)/.test(usePathname() ?? "");
+  useEffect(() => { on.current = enabled === "on" && !studio; }, [enabled, studio]);
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext("2d"); if (!el || !ctx) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

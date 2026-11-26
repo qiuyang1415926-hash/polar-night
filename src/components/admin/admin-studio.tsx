@@ -18,9 +18,9 @@ import { StudioShortcuts, ShortcutHint, type StudioCommand } from "./studio-shor
 const tabNames={posts:"文章",photos:"照片",album:"相册集",video:"视频",resource:"资料",music:"音乐",journal:"每日随记",reading:"书单 · 推荐",topic:"分类与模块",research:"趣味",home:"首页设置",mailbox:"信箱",profile:"了解 · 个人介绍",personal:"Personal · 私人随记",board:"展板"} as const;
 const statusName={draft:"草稿",published:"已发布",archived:"回收站"};
 /** initialTab: /admin?tab=personal (from the account page) opens that module directly. */
-export function AdminStudio({initialTab}:{initialTab?:string}={}){
-  const [posts,setPosts]=useState<Post[]>([]);const [photos,setPhotos]=useState<PictureWithPreview[]>([]);
-  const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [notice,setNotice]=useState("");
+export function AdminStudio({initialTab,initial}:{initialTab?:string;initial?:{posts:Post[];photos:PictureWithPreview[]}}={}){
+  const [posts,setPosts]=useState<Post[]>(initial?.posts??[]);const [photos,setPhotos]=useState<PictureWithPreview[]>(initial?.photos??[]);
+  const [loading,setLoading]=useState(!initial);const [error,setError]=useState("");const [notice,setNotice]=useState("");
   const [tab,setTab]=useState<keyof typeof tabNames>(initialTab&&initialTab in tabNames?initialTab as keyof typeof tabNames:"posts");const [filter,setFilter]=useState("all");
   const [editor,setEditor]=useState<{type:"post";post:Post|null}|{type:"photo";photo:PictureWithPreview}|null>(null);
   const [photoLimit,setPhotoLimit]=useState(60);const [progress,setProgress]=useState({done:0,total:0});
@@ -30,10 +30,13 @@ export function AdminStudio({initialTab}:{initialTab?:string}={}){
   const [query,setQuery]=useState("");const [dropping,setDropping]=useState(false);
   useEffect(()=>{
     let active=true;
-    Promise.all([studioFetch<{posts:Post[]}>("/api/admin/posts"),studioFetch<{photos:PictureWithPreview[]}>("/api/admin/photos")]).then(([a,b])=>{if(active){setPosts(a.posts);setPhotos(b.photos);
+    const first=initial?Promise.resolve([{posts:initial.posts},{photos:initial.photos}] as const):Promise.all([studioFetch<{posts:Post[]}>("/api/admin/posts"),studioFetch<{photos:PictureWithPreview[]}>("/api/admin/photos")]);
+    first.then(([a,b])=>{if(active){setPosts(a.posts);setPhotos(b.photos);
       // Arriving from a public page's “编辑这篇” opens that post directly.
       const wanted=new URLSearchParams(location.search).get("edit");const post=wanted?a.posts.find(item=>item.slug===wanted):undefined;if(post)setEditor({type:"post",post});if(wanted)history.replaceState(null,"","/admin");}}).catch(error=>{if(active)setError(error.message);}).finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
+  // Only the first render: the lists the page arrived with, or a fetch when it came without them.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   async function reload(clearError=true){setLoading(true);if(clearError)setError("");try{const [a,b]=await Promise.all([studioFetch<{posts:Post[]}>("/api/admin/posts"),studioFetch<{photos:PictureWithPreview[]}>("/api/admin/photos")]);setPosts(a.posts);setPhotos(b.photos);}catch(error){setError(error instanceof Error?error.message:"加载失败。");}finally{setLoading(false);}}
   /** Up to three photos compress and upload at once; one failure doesn't stop the rest. */
