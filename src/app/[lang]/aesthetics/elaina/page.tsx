@@ -42,7 +42,7 @@ export default async function ElainaSpace({params}:{params:LangParams}) {
       {posts.length ? <div className="elaina-posts">{posts.map(post=>{
         const cover=post.body.split(/\n\s*\n/).map(parseArticleImage).find(Boolean);
         return <Link className="elaina-post" key={post.slug} href={`/aesthetics/elaina/${post.slug}`}>{cover&&<div className="elaina-cover"><Image src={cover.src} alt={cover.alt} fill sizes="(max-width:700px) 100vw, 540px" unoptimized/></div>}<div className="elaina-post-copy"><time className="eyebrow">{post.date} / {readingLabel(post.readingTime,locale)}</time><Morph name={morphName("elaina",post.slug)}><h2>{post.title}</h2></Morph><p>{post.excerpt}</p><span className="text-link">{t("翻开这则笔记 ↗","Open this note ↗")}</span></div></Link>;
-      })}</div> : <div className="elaina-empty"><span className="eyebrow">The first page</span><h2>{t("下一段旅程，从喜欢开始。","The next journey starts with something loved.")}</h2><p>{t("这里还没有公开的笔记。","No notes have been shared yet.")}</p></div>}
+      })}</div> : <div className="elaina-empty"><h2>{t("下一段旅程，从喜欢开始。","The next journey starts with something loved.")}</h2><p>{t("这里还没有公开的笔记。","No notes have been shared yet.")}</p></div>}
     </section>
     <p className="quiet-note elaina-rights">{t("关于动漫的私人观看笔记与推荐。作品、角色与图片的相关权利归原作者及权利方所有。","Personal viewing notes and recommendations. All works, characters and images belong to their creators and rights holders.")}</p>
   </div>;

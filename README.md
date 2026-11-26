@@ -1,6 +1,6 @@
 # 星球的极夜 · 个人数字空间
 
-Next.js App Router + TypeScript + Tailwind CSS v4，黑白背景、圆润排版、可选日夜外观。所有栏目、搜索、日历、音乐和信箱均公开浏览；只保留博主 GitHub 登录用于管理网站。
+Next.js App Router + TypeScript + Tailwind CSS v4，黑白背景、圆润排版、可选日夜外观。所有栏目、搜索、日历、音乐和信箱均公开浏览；只保留博主登录（指纹 / 动态码）用于管理网站。
 
 ## 预览与检查
 
@@ -30,7 +30,7 @@ npm start
 - `/research`：可管理的趣味栏目、问题与想法、Conway 生命游戏，以及后台发布的代码与隔离 HTML 作品。
 - `/resources`：可搜索与筛选的公开资料入口。
 - `/admin`：管理员文章编辑、Markdown/TXT 导入、照片上传与说明、草稿预览、发布/撤回和可恢复的回收站。数据库与私有存储采用 RLS 限制写入。
-- `/sign-in`、`/account`、`/auth/callback`：仅博主 GitHub OAuth、管理员身份校验和退出；没有配置项目时明确显示未开放。
+- `/sign-in`、`/account`、`/auth/callback`：博主指纹或动态码登录、管理员身份校验和退出；没有配置项目时明确显示未开放。
 
 法语朗读使用设备的法语合成语音，没有调用付费语音或 AI 服务，不录音、不声称提供自动发音评分。学习记录只在浏览器保存，登录后也不会自动上传。
 
@@ -52,9 +52,9 @@ npm run new:article -- my-first-note "我的第一篇随笔"
 
 [Supabase 登录配置说明](docs/auth-setup.md)
 
-博主可用 GitHub 登录，也可按配置说明设置 Google Authenticator 动态码。公众注册保持关闭。根目录 `.env.local` 已忽略提交，新环境参考 `.env.example` 配置 Supabase 项目 URL 与 publishable key。
+博主用常用设备上的指纹，或 Google Authenticator 动态码登录，见 [登录配置](docs/auth-setup.md)。公众注册保持关闭。根目录 `.env.local` 已忽略提交，新环境参考 `.env.example` 配置 Supabase 项目 URL 与 publishable key。
 
-正式网站只保留已登记博主的 GitHub 授权，内容读取和写入由数据库 RLS 分别控制。
+正式网站只接受已登记博主的指纹或动态码，内容读取和写入由数据库 RLS 分别控制。
 
 ## 主要结构
 

@@ -2,6 +2,7 @@ import {MemberProfileEditor} from "@/components/member-profile-editor";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/sign-out-button";
+import { OwnerPasskeys } from "@/components/owner-passkeys";
 import { createClient } from "@/lib/supabase/server";
 import { readMember } from "@/lib/community/server";
 import { getOwnerTotpConfig } from "@/lib/auth/owner-totp";
@@ -24,7 +25,7 @@ export default async function Account({params}:{params:LangParams}) {
   const hour=Number(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Shanghai"}).format(new Date()));
   const greeting=hour<5?"夜深了":hour<11?"早上好":hour<14?"中午好":hour<18?"下午好":"晚上好";
   return <section className="desk">
-    <header className="desk-head"><p className="eyebrow">Studio · yang</p><h1>{greeting}，{name}。</h1><p className="intro-description">A small place to make your own.</p></header>
+    <header className="desk-head"><h1>{greeting}，{name}。</h1></header>
     <div className="desk-grid">
       <Link href="/admin" className="desk-tile desk-primary"><span className="desk-icon" aria-hidden="true">✦</span><span className="desk-kicker">Content studio</span><strong>管理网站内容</strong><span className="desk-note">文章、照片、音乐、随记、首页与了解页，都在这张书桌上。</span><span className="desk-go" aria-hidden="true">→</span></Link>
       <Link href="/admin?tab=personal" className="desk-tile desk-personal"><span className="desk-icon" aria-hidden="true">🔒</span><span className="desk-kicker">Personal</span><strong>写给自己的随记</strong><span className="desk-note">不发布、不公开，只有你能看到。</span><span className="desk-go" aria-hidden="true">→</span></Link>
@@ -36,7 +37,7 @@ export default async function Account({params}:{params:LangParams}) {
         <li><Link href="/french"><span aria-hidden="true">🇫🇷</span>继续学法语</Link></li>
       </ul></nav>
       <div className="desk-tile desk-profile"><MemberProfileEditor initialProfile={profileResult.profile} initialError={profileResult.error}/></div>
-      <section className="desk-tile desk-account" aria-label="账号"><span className="desk-kicker">Signed in</span><p className="desk-email">{user.email ?? "已验证的账号"}</p><p className="desk-note">这里仅供博主管理网站。所有栏目对访客公开浏览。</p>{owner && user.email?.toLowerCase() === owner.email && user.email_confirmed_at && <div className="desk-authenticator"><Link href="/account/authenticator" className="text-link">{t("设置 Google Authenticator ↗", "Set up Google Authenticator ↗")}</Link></div>}<SignOutButton /></section>
+      <section className="desk-tile desk-account" aria-label="账号"><span className="desk-kicker">Signed in</span><p className="desk-email">{user.email ?? "已验证的账号"}</p><p className="desk-note">这里仅供博主管理网站。所有栏目对访客公开浏览。</p>{owner && user.email?.toLowerCase() === owner.email && user.email_confirmed_at && <div className="desk-authenticator"><Link href="/account/authenticator" className="text-link">{t("设置 Google Authenticator ↗", "Set up Google Authenticator ↗")}</Link></div>}<OwnerPasskeys /><SignOutButton /></section>
     </div>
   </section>;
 }

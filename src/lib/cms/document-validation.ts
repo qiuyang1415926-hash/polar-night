@@ -86,9 +86,9 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
  }else if(kind==="resource"){
   const url=field("url","资源网址",2000,false);if(url&&!safeExternalUrl(url))throw new InputError("资源网址请填写完整的 HTTPS 地址。");
   const body=data.body===undefined?"":field("body","资料正文",100000,false),title=field("title","资源名称",180);
-  const objectPath=data.objectPath===undefined?"":field("objectPath","PDF 文件",160,false);
-  if(objectPath&&!resourceFilePath.test(objectPath))throw new InputError("PDF 文件路径不正确。");
-  if(!url&&!body&&!objectPath)throw new InputError("请上传 PDF、填写资源网址或资料正文，至少选择一种。");
+  const objectPath=data.objectPath===undefined?"":field("objectPath","资料文件",160,false);
+  if(objectPath&&!resourceFilePath.test(objectPath))throw new InputError("资料文件路径不正确。");
+  if(!url&&!body&&!objectPath)throw new InputError("请上传文件、填写资源网址或资料正文，至少选择一种。");
   const description=data.description===undefined?"":field("description","资源介绍",1000,false);
   result={title,description:description||articleExcerpt(body,title),category:field("category","资源分类",60),label:data.label===undefined?"":field("label","语言或标签",100,false),url,...(objectPath?{objectPath}:{}),...(body?{body}:{})};
  }else if(kind==="video"){

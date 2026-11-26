@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { enabledProviders, getSupabaseConfig } from "@/lib/supabase/config";
+import { getSupabaseConfig } from "@/lib/supabase/config";
+import { rememberPasskeyDevice, usePasskeyDevice } from "@/lib/auth/passkey-device";
 import { useT } from "./locale-provider";
 
 export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
@@ -14,27 +15,53 @@ export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
 }) {
   const t = useT();
   const configured = Boolean(getSupabaseConfig());
-  const githubEnabled = configured && enabledProviders.github;
-  const [busy, setBusy] = useState<"github" | "totp" | null>(null);
+  const [busy, setBusy] = useState<"passkey" | "totp" | null>(null);
+  const device = usePasskeyDevice();
+  const passkey = configured && device.supported;
+  // On a device that signed in with a fingerprint before, keep the code form folded away.
+  const [codeChoice, setCodeOpen] = useState<boolean | null>(null);
+  const codeOpen = codeChoice ?? !(passkey && device.usedHere);
   const [error, setError] = useState(ownerOnly
     ? t("这里只允许博主账号登录。", "Only the author’s account can sign in here.")
-    : callbackFailed ? t("授权未完成，请重新尝试。", "Authorisation didn’t finish. Please try again.") : "");
+    : callbackFailed ? t("登录未完成，请重新尝试。", "Sign-in didn’t finish. Please try again.") : "");
   const unavailable = t("登录暂时不可用，请稍后再试。", "Sign-in is unavailable right now. Please try again later.");
 
-  async function github() {
+  async function fingerprint() {
     const client = createClient();
-    if (!client || !githubEnabled || busy) return;
-    setBusy("github");
+    if (!client || busy) return;
+    setBusy("passkey");
     setError("");
     try {
-      const { error } = await client.auth.signInWithOAuth({
-        provider: "github",
-        options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
-      });
-      if (!error) return;
-    } catch { /* Show the same error for network failures. */ }
-    setError(unavailable);
-    setBusy(null);
+      const { error } = await client.auth.signInWithPasskey();
+      if (error) {
+        const code = "code" in error ? String(error.code) : "";
+        const cause = (error as { cause?: { name?: string } }).cause?.name ?? "";
+        // Closing the system prompt (or no passkey on this device) is not an error worth showing.
+        if (!/ABORT|CANCEL|NotAllowed/i.test(`${code} ${cause} ${error.name} ${error.message}`)) {
+          setError(/passkey_disabled/.test(code)
+            ? t("指纹登录还没有开启。", "Fingerprint sign-in isn’t switched on yet.")
+            : /webauthn_credential_not_found/.test(code)
+              ? t("这台设备还没有登记指纹，请先用动态码登录。", "This device has no passkey yet. Sign in with a code first.")
+              : unavailable);
+        }
+        setCodeOpen(true);
+        setBusy(null);
+        return;
+      }
+      const admin = await client.rpc("is_site_admin");
+      if (admin.error || admin.data !== true) {
+        await client.auth.signOut({ scope: "local" });
+        setError(t("这把指纹还没有被确认为博主设备。请用动态码登录，在「我的空间」里确认。", "This passkey isn’t confirmed yet. Sign in with a code and confirm it in your account."));
+        setCodeOpen(true);
+        setBusy(null);
+        return;
+      }
+      rememberPasskeyDevice();
+      window.location.assign(next);
+    } catch {
+      setError(unavailable);
+      setBusy(null);
+    }
   }
 
   async function authenticator(event: FormEvent<HTMLFormElement>) {
@@ -54,11 +81,11 @@ export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
         return;
       }
       if (response.status === 429) {
-        setError(t("尝试次数过多，请稍后再试，或使用 GitHub 登录。", "Too many attempts. Try again later or sign in with GitHub."));
+        setError(t("尝试次数过多，请稍后再试。", "Too many attempts. Please try again later."));
       } else if (response.status === 401) {
-        setError(t("邮箱或动态码不正确。请使用验证器上显示的新码重试。", "The email or code is incorrect. Try again with a fresh code from your app."));
+        setError(t("邮箱或动态码不正确，请用新的动态码重试。", "The email or code is incorrect. Try again with a fresh code."));
       } else {
-        setError(t("动态码登录暂不可用。你可以先用 GitHub 登录，再到账号页检查设置。", "Authenticator sign-in is unavailable. Sign in with GitHub to check the setup in your account."));
+        setError(t("动态码登录暂不可用。", "Code sign-in is unavailable right now."));
       }
     } catch {
       setError(unavailable);
@@ -66,27 +93,41 @@ export function SignInForm({ callbackFailed, ownerOnly, totpEnabled, next }: {
     setBusy(null);
   }
 
-  return <div className="auth-panel">
-    {!configured && <p className="auth-notice" role="status">{t("博主登录暂未配置，网站内容仍可直接浏览。", "Sign-in isn’t configured yet. The site is still open to browse.")}</p>}
-    <div className="oauth-buttons">
-      <button type="button" disabled={!githubEnabled || busy !== null} onClick={github}>
-        GitHub<span>{busy === "github" ? t("正在前往授权…", "Opening GitHub…") : t("博主登录 ↗", "Sign in ↗")}</span>
-      </button>
+  const codeForm = <form className="totp-form" onSubmit={authenticator}>
+    <label htmlFor="owner-email">{t("邮箱", "Email")}</label>
+    <input id="owner-email" name="email" type="email" autoComplete="username" required maxLength={254} disabled={busy !== null} />
+    <label htmlFor="owner-code">{t("动态码", "Code")}</label>
+    <div className="totp-row">
+      <input id="owner-code" name="code" className="totp-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required disabled={busy !== null} />
+      <button className="solid-button" disabled={busy !== null}>{busy === "totp" ? t("验证中…", "Checking…") : t("登录", "Sign in")}</button>
     </div>
-    {configured && totpEnabled && <>
-      <div className="auth-divider" aria-hidden="true"><span>{t("或用 Google Authenticator", "or use Google Authenticator")}</span></div>
-      <form className="totp-form" onSubmit={authenticator}>
-        <label htmlFor="owner-email">{t("博主邮箱", "Author’s email")}</label>
-        <input id="owner-email" name="email" type="email" autoComplete="username" required maxLength={254} disabled={busy !== null} />
-        <label htmlFor="owner-code">{t("验证器上的 6 位动态码", "6-digit authenticator code")}</label>
-        <div className="totp-row">
-          <input id="owner-code" name="code" className="totp-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required disabled={busy !== null} />
-          <button className="solid-button" disabled={busy !== null}>{busy === "totp" ? t("验证中…", "Checking…") : t("登录", "Sign in")}</button>
-        </div>
-      </form>
-    </>}
+  </form>;
+
+  return <div className="auth-panel">
+    {!configured && <p className="auth-notice" role="status">{t("登录暂未开放。", "Sign-in isn’t open yet.")}</p>}
+    {passkey && <button type="button" className="passkey-button" disabled={busy !== null} onClick={fingerprint}>
+      <FingerprintIcon />
+      <span>{busy === "passkey" ? t("请按指纹…", "Touch the sensor…") : t("指纹登录", "Sign in with fingerprint")}</span>
+    </button>}
+    {configured && totpEnabled && (passkey && !codeOpen
+      ? <button type="button" className="auth-switch text-link" onClick={() => setCodeOpen(true)}>{t("用动态码登录", "Use a code instead")}</button>
+      : <>
+        {passkey && <div className="auth-divider" aria-hidden="true"><span>{t("或", "or")}</span></div>}
+        {codeForm}
+      </>)}
     {error && <p className="auth-error" role="alert">{error}</p>}
-    <p className="auth-caption">{t("仅限博主维护网站，无需注册即可浏览全部栏目。", "For the author only. Every section is open to browse without an account.")}</p>
-    <Link className="text-link" href="/">{t("返回首页", "Back home")}</Link>
+    <Link className="text-link auth-home" href="/">{t("返回首页", "Back home")}</Link>
   </div>;
+}
+
+function FingerprintIcon() {
+  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6.3 18.4A9.5 9.5 0 0 1 4.5 12a7.5 7.5 0 0 1 13.9-3.9" />
+    <path d="M19.4 11.2c.1.8.1 1.6.1 2.3" />
+    <path d="M8.6 20.3A12 12 0 0 1 7.5 15v-3a4.5 4.5 0 0 1 9 0v1" />
+    <path d="M12 12v3a9 9 0 0 0 1.9 5.6" />
+    <path d="M16.5 16.5a13 13 0 0 1-.4 3" />
+    <path d="M3.4 8.5A10 10 0 0 1 6 5.2" />
+    <path d="M9 3.5a10 10 0 0 1 8.7 1.6" />
+  </svg>;
 }

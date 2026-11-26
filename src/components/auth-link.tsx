@@ -1,10 +1,8 @@
 "use client";
 import { NavigationLink as Link } from "@/components/navigation-link";
-import { useT } from "@/components/locale-provider";
 import { useOwner } from "@/components/use-owner";
 
 export function AuthLink() {
-  const t = useT();
   const signedIn = useOwner();
-  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>{signedIn ? "yang" : t("博主登录", "Sign in")}</Link>;
+  return <Link className="signin" href={signedIn ? "/account" : "/sign-in"}>yang</Link>;
 }

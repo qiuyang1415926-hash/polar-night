@@ -41,7 +41,7 @@ export function OwnerAuthenticator({ pairedFactorId }: { pairedFactorId: string 
         setError(t("尝试次数过多，请稍后再试。", "Too many attempts. Please try again later."));
       } else if (result.error === "sign-in-again" || response.status === 401) {
         setSignInAgain(true);
-        setError(t("请重新用 GitHub 登录，再继续设置。", "Sign in with GitHub again to continue setup."));
+        setError(t("请重新登录后再继续设置。", "Sign in again to continue setup."));
       } else if (result.error === "password-setup") {
         setPairing(null);
         setError(t("验证器已配对。请检查 Supabase 的 Email provider 和密码设置，再刷新此页继续。", "The app is paired. Check the Supabase email provider and password settings, then reload this page to continue."));

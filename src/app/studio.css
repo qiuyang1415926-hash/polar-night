@@ -51,6 +51,16 @@ a.desk-tile:hover .desk-go { translate: 4px 0; }
 .totp-row input { flex: 1; }
 .totp-row .solid-button { padding: 10px 16px; font-size: 13px; white-space: nowrap; }
 .totp-code { letter-spacing: .35em; font-variant-numeric: tabular-nums; font-size: 18px; text-align: center; }
+.passkey-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--foreground); font-family: var(--round); font-size: 16px; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.passkey-button:not(:disabled):hover { border-color: currentColor; }
+.passkey-button:disabled { opacity: .6; cursor: progress; }
+.auth-switch { display: block; margin: 16px auto 0; font-size: 13px; background: none; border: 0; cursor: pointer; }
+.auth-home { display: inline-block; margin-top: 26px; font-size: 13px; }
+.passkey-panel { display: grid; gap: 10px; margin-top: 14px; }
+.passkey-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.passkey-panel li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+.passkey-panel li small { color: var(--muted); }
+.passkey-panel li button { background: none; border: 0; color: var(--muted); font-size: 12px; cursor: pointer; }
 .authenticator-panel > img { margin: 16px auto; background: #fff; }
 .authenticator-panel > details { margin: 12px 0 20px; }
 .authenticator-panel summary { cursor: pointer; }

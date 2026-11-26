@@ -1,12 +1,23 @@
 # 博主登录配置
 
-网站公开浏览，后台、草稿、回收站及编辑上传只对已登记博主开放。博主可以通过 GitHub 登录，也可以设置 Google Authenticator，在登录页输入邮箱和 6 位动态码。
+网站公开浏览，后台、草稿、回收站及编辑上传只对已登记博主开放。登录页（右上角 “yang”）只有两种方式：常用设备上的指纹 / Face ID（Supabase passkey），以及邮箱## 博主如何登录
 
-## 博主如何登录
+- **动态码**：输入博主邮箱和 Google Authenticator 上的 6 位码。验证器已在之前配对；如需重新配对，用动态码登录后进入“我的空间 → 设置 Google Authenticator”。
+- **指纹 / Face ID**：先用动态码登录，在“我的空间”点击“在这台设备开启指纹登录”，按一次指纹。以后在这台设备（或通过 iCloud 钥匙串 / Google 密码管理器同步的设备）上点“指纹登录”即可。用过指纹的设备会把动态码表单收起。
 
-打开网站右上角的“博主登录”。首次设置验证器时，先使用已有的 GitHub 博主账号授权。登录后进入“我的空间”，点击“设置 Google Authenticator”，生成二维码并用手机上的 Google Authenticator 扫描。输入应用显示的 6 位动态码完成设置。以后可以用博主邮箱和当前动态码登录，也可以继续使用 GitHub。
+安全规则（在数据库 `is_site_admin()` 中执行）：只有从动态码会话中登记并确认过的指纹才算博主。Supabase 不记录登录用的是哪一把 passkey，所以只要账号上存在一把未确认的 passkey，指纹登录就整体暂停，直到在“我的空间”移除它。这样即使服务器密码泄露，也无法自己造一把“指纹”。
 
-两种登录都会验证同一个 `site_admins` 用户 ID。若手机遗失，可先用 GitHub 登录，在 Supabase 项目后台移除该用户旧的 MFA factor 后重新配对。
+若手机和所有指纹设备都丢失：在 Supabase 后台移除该用户旧的 MFA factor，然后临时打开 GitHub provider（`/auth/callback` 和数据库对 OAuth 会话的支持仍保留），重新配对后再关闭。
+
+## 启用指纹登录
+
+1. Supabase Dashboard → Authentication → **Passkeys**，打开 **Enable Passkey authentication**。Relying Party ID 填 `blog.yangplanet.top`，Origins 填 `https://blog.yangplanet.top`（本地测试可再加 `http://localhost:3000`）。之后不要再改 RP ID，否则已登记的指纹全部失效。
+2. 在 SQL Editor 执行 `supabase/migrations/20261126_owner_passkeys.sql`。
+3. 用动态码登录 → 我的空间 → “在这台设备开启指纹登录”。退出后用无痕窗口试一次“指纹登录”。
+
+Supabase passkey 目前标注为实验功能，接口以后可能调整。
+
+ub 登录，在 Supabase 项目后台移除该用户旧的 MFA factor 后重新配对。
 
 ## 环境变量
 

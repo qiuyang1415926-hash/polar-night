@@ -82,7 +82,7 @@
 .photos-library[data-density="7"] { --cols: 7; }
 .photos-month + .photos-month { margin-top: 34px; }
 .photos-month-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 2px 12px; }
-.photos-month-heading h3 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", var(--heading), sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.photos-month-heading h3 { margin: 0; font-family: var(--round); font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
 .photos-month-heading p { margin: 0; font-size: 13px; color: var(--muted); }
 .photos-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; }
 .photos-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; padding: 0; border-radius: 5px; background: var(--surface); }
