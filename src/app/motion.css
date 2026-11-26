@@ -186,8 +186,8 @@ html[data-locale="en"] .closing-quotation blockquote { font-style: italic; }
 html[data-locale="en"] { --round: "PolarLatinPunct", "PolarRounded", "Yuanti SC", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", "PingFang SC", sans-serif; --sans: var(--round); --heading: var(--round); --serif: var(--round); }
 
 /* ---- Navigation feel ---------------------------------------------------------- */
-html.smooth-scroll { scroll-behavior: auto; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Scrolling inside an open dialog never carries on into the page behind it. */
+dialog { overscroll-behavior: contain; }
 /* Route progress: creeps toward the end while waiting, completes and fades when the page arrives. */
 .route-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 2px; pointer-events: none; transform-origin: 0 50%; scale: 0 1; opacity: 0; background: var(--foreground); }
 .route-progress[data-state="loading"] { opacity: .85; scale: .86 1; transition: scale 9s cubic-bezier(.08, .7, .1, 1), opacity .2s ease; }
@@ -208,7 +208,7 @@ html[data-theme-switching]::view-transition-new(root) { animation: polar-in .8s 
 .split-word, .split-char { display: inline-block; }
 .split-word { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .split-char { animation: char-rise .95s var(--ease-out) both; animation-delay: calc(min(var(--i), 28) * 30ms + 60ms); }
+  .split-char { animation: char-rise .95s var(--ease-out) backwards; animation-delay: calc(min(var(--i), 28) * 30ms + 60ms); }
   .page-intro .title-dot { display: inline-block; animation: dot-drop .8s var(--ease-spring) .55s both; }
   .page-intro .eyebrow, .page-intro .intro-description { animation: rise-in .9s var(--ease-out) .3s both; }
 }

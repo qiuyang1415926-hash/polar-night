@@ -571,7 +571,8 @@ html[data-locale="en"] .story-stamp { width: 66px; height: 66px; font-size: 9px;
 /* Home: the title drifts up and fades as the page scrolls away from it. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-title-wrap { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    /* Its own layer, so the scroll-linked fade and drift move a finished picture instead of repainting the title. */
+    .hero-title-wrap { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 70vh; will-change: transform, opacity; }
   }
 }
 @keyframes hero-drift { to { translate: 0 -60px; opacity: .15; } }
@@ -622,10 +623,12 @@ html { overflow-x: clip; }
   margin: calc(-1 * var(--header-h, 92px)) calc(50% - 50vw) 0; padding: calc(var(--header-h, 92px) + 12vh) max(50px, calc(50vw - 550px)) 10vh; color: var(--foreground); }
 @media (max-width: 700px) { .home-cover { min-height: 88svh; padding-left: 22px; padding-right: 22px; padding-bottom: 8vh; } }
 .blue-photos { position: absolute; inset: 0; overflow: hidden; background: #0c1734; }
-.blue-photos img { object-fit: cover; opacity: 0; transition: opacity 2.6s ease; }
-.blue-photos img.is-current { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) { .blue-photos img.is-current { animation: ken-burns 22s ease-out both; } }
-@keyframes ken-burns { from { scale: 1.04; } to { scale: 1.14; translate: -1.5% -1%; } }
+/* Hidden photos are visibility:hidden (nothing to composite); the outgoing one stays visible until its fade ends. */
+.blue-photos img { object-fit: cover; opacity: 0; visibility: hidden; will-change: opacity, transform; transition: opacity 2.6s ease, visibility 0s linear 2.6s; }
+.blue-photos img.is-current { opacity: 1; visibility: visible; transition: opacity 2.6s ease, visibility 0s; }
+/* The push-in never stops or restarts, so a photo never jumps in size when it arrives or leaves. */
+@media (prefers-reduced-motion: no-preference) { .blue-photos img { animation: ken-burns 30s ease-in-out var(--kb-delay, 0s) infinite alternate; } }
+@keyframes ken-burns { from { scale: 1.04; translate: 0 0; } to { scale: 1.14; translate: -1.5% -1%; } }
 .cover-photos { z-index: -3; }
 .cover-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgb(6 12 30 / .55) 0, rgb(6 12 30 / .08) 28%, rgb(6 12 30 / .05) 50%, rgb(6 12 30 / .62) 100%); }
 .home-cover .hero-sky { color: #fff; z-index: -1; -webkit-mask-image: linear-gradient(#000 0 55%, transparent 85%); mask-image: linear-gradient(#000 0 55%, transparent 85%); }
@@ -636,7 +639,8 @@ html { overflow-x: clip; }
 .home-cover .hero-bottom p { color: var(--muted); }
 .home-cover .home-greeting { margin: 0 0 6px; color: var(--muted); }
 .home-cover .text-link { color: #fff; }
-.home-cover h1, .home-cover .hero-title-line { text-shadow: 0 2px 30px rgb(0 10 40 / .35); }
+/* A tight shadow: a 30 px blur behind 96 px characters was the most expensive thing on the page to paint. */
+.home-cover h1, .home-cover .hero-title-line { text-shadow: 0 1px 2px rgb(0 10 40 / .28), 0 2px 14px rgb(0 10 40 / .26); }
 .home-cover .hero-emphasis { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; }
 .cover-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; font-size: 11px; letter-spacing: .04em; color: rgb(232 238 255 / .6); }
 .cover-credit:hover { color: #fff; }
@@ -647,7 +651,8 @@ html { overflow-x: clip; }
 .title-cycler h1 { margin: 0; padding: 16px 0 26px; font-size: clamp(46px, 7vw, 96px); line-height: 1.28; letter-spacing: .01em; }
 .title-cycler .hero-title-line { display: block; animation: none; }
 .cycle-char { display: inline-block; }
-@media (prefers-reduced-motion: no-preference) { .cycle-char { animation: char-rise .9s var(--ease-out) both; animation-delay: calc(var(--i) * 34ms); } }
+/* "backwards", not "both": once a character has risen it stops being its own animated layer. */
+@media (prefers-reduced-motion: no-preference) { .cycle-char { animation: char-rise .9s var(--ease-out) backwards; animation-delay: calc(var(--i) * 34ms); } }
 .title-cycler-hint { position: absolute; right: 0; bottom: 30px; font-size: 12px; letter-spacing: .06em; color: var(--muted); opacity: 0; translate: 0 6px; transition: opacity .35s ease, translate .35s var(--ease-out); }
 .title-cycler:hover .title-cycler-hint, .title-cycler:focus-visible .title-cycler-hint { opacity: 1; translate: none; }
 .title-cycler:focus-visible { outline-offset: 10px; border-radius: 12px; }
@@ -680,7 +685,8 @@ html[data-theme="blue"] .featured-grid { background-color: transparent; }
 html[data-theme="blue"] .site-header { backdrop-filter: blur(8px); background: rgb(10 20 46 / .78); }
 html[data-theme="blue"][data-cover] .site-header:not(:has(.mobile-nav)) { backdrop-filter: none; background: transparent; }
 .blue-hour-scene { contain: strict; transform: translateZ(0); }
-.blue-hour-scene .blue-photos img { animation: none !important; transition-duration: 3.2s; will-change: opacity; }
+.blue-hour-scene .blue-photos img { animation: none !important; will-change: opacity; transition: opacity 3.2s ease, visibility 0s linear 3.2s; }
+.blue-hour-scene .blue-photos img.is-current { transition: opacity 3.2s ease, visibility 0s; }
 
 /* ==========================================================================
    Your place in the cosmos
@@ -1086,7 +1092,7 @@ html[data-theme="blue"] .home-cover dialog { --foreground: #edf1fb; --muted: #ae
 /* The paper grain is one fixed layer; dark mode inverted it with a filter, now a lighter grain is drawn directly. */
 html[data-theme="dark"] body::after { filter: none; opacity: .05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 /* Cover photos and the hero picture get their own layers up front instead of mid-scroll. */
-.blue-photos img.is-current, .hero-image img { will-change: transform; }
+.hero-image img { will-change: transform; }
 
 /* ---- Home · Moments in light: a magazine spread of the latest photographs ---- */
 .moments-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: clamp(150px, 16vw, 210px) clamp(150px, 16vw, 210px) clamp(170px, 18vw, 240px); gap: 14px;
