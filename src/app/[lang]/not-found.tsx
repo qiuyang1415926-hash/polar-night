@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";
+import { useLocale, useT } from "@/components/locale-provider";
+export default function NotFound() { const locale=useLocale(),t=useT(); return <section className="signin-page not-found lost-in-space"><div className="lost-planet" aria-hidden="true"><span className="lost-ring"/><span className="lost-moon"/></div><p className="eyebrow">404 / LOST IN SPACE</p><h1>{locale==="en"?<>This path drifted<br />off the star chart.</>:<>这条小径，<br />飘出了星图。</>}</h1><p>{t("页面不存在，或已经移至别处。也许换个方向，会遇到别的星星。","The page doesn't exist, or it has moved. Another direction may lead to other stars.")}</p><div className="lost-links"><Link href="/" className="text-link">{t("回到首页 ↗","Back home ↗")}</Link><Link href="/explore" className="text-link">{t("在星空里漫游 ↗","Wander the sky ↗")}</Link><a href="/random" className="text-link">{t("随便去一处 ↗","Somewhere random ↗")}</a></div></section>; }

@@ -15,12 +15,12 @@ const icon: Record<BoardFormat, string> = { poem: "✒️", prose: "📜", artic
 export function BoardNav({ days, selected }: { days: BoardDay[]; selected: string }) {
   const t = useT(), en = useLocale() === "en", router = useRouter(), strip = useRef<HTMLOListElement>(null);
   const index = days.findIndex(day => day.date === selected);
-  const go = (date: string | undefined) => { if (date && date !== selected) router.push(`/board?date=${date}`, { scroll: false }); };
+  const go = (date: string | undefined) => { if (date && date !== selected) router.push(`/board/${date}`, { scroll: false }); };
 
   useEffect(() => { strip.current?.querySelector<HTMLElement>("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }, [selected]);
   useEffect(() => {
     // Neighbouring days load in the background, so stepping through feels instant.
-    for (const step of [-1, 1]) { const day = days[index + step]; if (day) router.prefetch(`/board?date=${day.date}`); }
+    for (const step of [-1, 1]) { const day = days[index + step]; if (day) router.prefetch(`/board/${day.date}`); }
     const key = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || (event.target as HTMLElement).closest?.("input,textarea,select,[contenteditable]")) return;
       if (event.key === "ArrowLeft") go(days[index - 1]?.date);
@@ -43,7 +43,7 @@ export function BoardNav({ days, selected }: { days: BoardDay[]; selected: strin
         const d = new Date(`${day.date}T12:00:00`);
         return <li key={day.date} className={showMonth ? "has-month" : ""}>
           {showMonth && <span className="board-month">{monthOf(day.date)}</span>}
-          <Link href={`/board?date=${day.date}`} scroll={false} aria-current={day.date === selected ? "date" : undefined} aria-label={`${day.date} · ${day.formats.length}`}>
+          <Link href={`/board/${day.date}`} scroll={false} aria-current={day.date === selected ? "date" : undefined} aria-label={`${day.date} · ${day.formats.length}`}>
             <small>{d.toLocaleDateString(en ? "en-GB" : "zh-CN", { weekday: "short" })}</small>
             <strong>{d.getDate()}</strong>
             <span className="board-strip-icons" aria-hidden="true">{day.formats.slice(0, 3).map(format => <i key={format}>{icon[format]}</i>)}</span>
