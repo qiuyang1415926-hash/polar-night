@@ -26,19 +26,17 @@ export default async function ElainaSpace({params}:{params:LangParams}) {
     <span className="elaina-sparkles" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
     <section className="elaina-hero">
       <Link href="/aesthetics" className="text-link">{t("← 返回影像","← Back to Images")}</Link>
-      <p className="eyebrow">{t("魔女的旅行手帐","A travelling witch's journal")}</p>
       <h1 aria-label="elaina’s space"><SplitTitle text="elaina’s"/> <em>space</em></h1>
-      <p className="elaina-lede">{t("那些故事，仍在心里旅行。这里收藏喜欢的番剧、漫画与角色，也记下一个镜头、一句对白，和故事结束后仍未散去的心情。","Those stories are still travelling inside me. A corner for favourite anime, manga and characters — a shot, a line, and the feeling that lingers after the end.")}</p>
       <dl className="elaina-passport">{passport.map(stamp => <div key={stamp.label}><dd>{stamp.value}</dd><dt>{stamp.label}</dt></div>)}</dl>
     </section>
     <QuoteOfTheDay items={stories} seed={day}/>
     <section className="elaina-section" aria-labelledby="stories-title">
-      <div className="section-heading"><h2 id="stories-title">{t("番剧与漫画推荐","Anime & manga, recommended")}</h2><span className="section-aside">{t("贴上胶带的，都是愿意推荐给你的","Taped in: the ones I'd hand to you")}</span></div>
+      <div className="section-heading"><h2 id="stories-title">{t("番剧与漫画推荐","Anime & manga, recommended")}</h2></div>
       <StoryShelf items={stories}/>
       {wanted.length>0&&<aside className="elaina-wishlist"><h3>{t("想看清单","Want to watch")}</h3><ul>{wanted.map(item=><li key={item.slug}><span aria-hidden="true">☐</span>{item.link?<a href={item.link} target="_blank" rel="noopener noreferrer">{item.title}</a>:item.title}<small>{typeLabel(item.type,locale)}</small></li>)}</ul></aside>}
     </section>
     <section className="elaina-section" aria-labelledby="notes-title">
-      <div className="section-heading"><h2 id="notes-title">{t("观后手记","Viewing notes")}</h2><span className="section-aside">{t(`来自想象世界的来信 · ${posts.length}`,`Letters from imagined worlds · ${posts.length}`)}</span></div>
+      <div className="section-heading"><h2 id="notes-title">{t("观后手记","Viewing notes")}</h2></div>
       {posts.length ? <div className="elaina-posts">{posts.map(post=>{
         const cover=post.body.split(/\n\s*\n/).map(parseArticleImage).find(Boolean);
         return <Link className="elaina-post" key={post.slug} href={`/aesthetics/elaina/${post.slug}`}>{cover&&<div className="elaina-cover"><Image src={cover.src} alt={cover.alt} fill sizes="(max-width:700px) 100vw, 540px" unoptimized/></div>}<div className="elaina-post-copy"><time className="eyebrow">{post.date} / {readingLabel(post.readingTime,locale)}</time><Morph name={morphName("elaina",post.slug)}><h2>{post.title}</h2></Morph><p>{post.excerpt}</p><span className="text-link">{t("翻开这则笔记 ↗","Open this note ↗")}</span></div></Link>;

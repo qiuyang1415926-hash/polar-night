@@ -63,7 +63,7 @@ export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:s
    <div className="letter-compose-actions postcard-actions"><button type="button" className="outline-button" disabled={busy} onClick={()=>file.current?.click()}>📷 {image?t('换一张照片','Change photo'):t('贴一张照片','Add a photo')}</button><Link className="postcard-who" href="/account">{profile?.display_name?t('署名：','Signed: ')+profile.display_name:t('设置昵称与头像','Set a name and avatar')}</Link><span>{draft.length} / 2000</span><button className="solid-button" disabled={busy||(!message.trim()&&!image)}>{operation==='publish'?t('正在投递…','Posting…'):t('寄出 ✉','Send it ✉')}</button></div>
    <input className="sr-only" ref={file} type="file" accept=".jpg,.jpeg,.png,.webp" aria-label={t('选择留言照片','Choose a photo')} onChange={event=>{const image=event.target.files?.[0];event.target.value='';if(!image)return;if(image.size>3*1024*1024){setError(t('照片请控制在 3 MB 以内。','Please keep photos under 3 MB.'));return;}setError('');setNotice('');setImage(image);setPreview(URL.createObjectURL(image));}}/>
    <p className="compose-disclosure">{t('明信片、昵称、头像与照片会公开展示。照片支持 JPEG、PNG、WebP，最多 3 MB。','Postcards, names, avatars and photos are shown publicly. Photos: JPEG, PNG or WebP, up to 3 MB.')}</p>
-  </form>:<div className="postcard-invite"><span className="postcard-stamp" aria-hidden="true">💌</span><div><p>{t('这些明信片，是寄给路过的你的。','These postcards are addressed to you, whoever you are.')}</p><p className="quiet-note">{t('几句话、一张照片、一个小问题的回答。随手抽一张，就当是今天收到的信。','A few words, a photo, an answer to a little question. Pull one at random and keep it as today’s mail.')}</p></div>{letters.length>0&&<button type="button" className="solid-button" onClick={drawRandom}>🎲 {t('抽一张给我','Pull one for me')}</button>}</div>}
+  </form>:<div className="postcard-invite"><span className="postcard-stamp" aria-hidden="true">💌</span><div><p>{t('这些明信片，是寄给路过的你的。','These postcards are addressed to you, whoever you are.')}</p></div>{letters.length>0&&<button type="button" className="solid-button" onClick={drawRandom}>🎲 {t('抽一张给我','Pull one for me')}</button>}</div>}
 
   {error&&<p className="auth-error" role="alert">{error}</p>}{notice&&<p role="status" className="letter-notice">{notice}</p>}
 
@@ -76,7 +76,7 @@ export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:s
    {body&&<p className="postcard-body"><LinkedText text={body}/></p>}
    <footer><div className="letter-avatar">{letter.profile?.avatar_path?<Image unoptimized src={memberAvatarUrl(letter.profile)} alt={t(`${who}的头像`,`${who}’s avatar`)} width={56} height={56}/>:<span>{Array.from(who)[0]}</span>}</div><div><strong>— {who}</strong><time dateTime={letter.created_at}>{formatDay(letter.created_at,locale)}</time></div>{letter.author_id===userId&&<button disabled={busy} onClick={()=>withdraw(letter.id)} className="text-link">{t('取下','Take down')}</button>}</footer>
   </article>;})}</div>
-  {!letters.length&&!error&&<div className="mailbox-empty"><p>{t('墙上还空着，第一张明信片留给你。','The wall is still empty. The first postcard is yours.')}</p><span>Somewhere, a light is waiting.</span></div>}
+  {!letters.length&&!error&&<div className="mailbox-empty"><p>{t('墙上还空着，第一张明信片留给你。','The wall is still empty. The first postcard is yours.')}</p></div>}
   {more&&<button className="outline-button" disabled={busy} onClick={load}>{t('再看几张','Show a few more')}</button>}
  </section>;
 }

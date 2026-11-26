@@ -74,7 +74,7 @@ export function TagCloud({ tags }: { tags: string[] }) {
   }, []);
 
   return <section className="identity-tags-section" id="about-tags" aria-label={t("个人标签", "Tags")}>
-    <div className="about-mini-heading"><h3># Tags</h3>{moved ? <button type="button" className="about-tags-hint" onClick={reset}>↺ {t("归位", "Tidy up")}</button> : <span className="about-tags-hint" aria-hidden="true">{t("拖一拖，随便放", "Drag them anywhere")}</span>}</div>
+    <div className="about-mini-heading"><h3># Tags</h3>{moved ? <button type="button" className="about-tags-hint" onClick={reset}>↺ {t("归位", "Tidy up")}</button> : null}</div>
     <ul className="identity-tags tag-field" ref={field} aria-describedby="tag-field-help">{tags.map((tag, index) => <li key={tag} tabIndex={0} onPointerDown={grab} onKeyDown={nudge} style={{ "--hue": index % 6, "--i": index, "--tilt": `${((index * 37) % 7) - 3}deg` } as CSSProperties}>{tag}</li>)}</ul>
     <p id="tag-field-help" className="sr-only">{t("可以用方向键移动选中的标签。", "Use the arrow keys to move a focused tag.")}</p>
   </section>;
