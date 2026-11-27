@@ -175,3 +175,6 @@ html:is([data-theme="dark"], [data-theme="blue"]) .about-contact { background:
 
 /* The cover photographs are shared under CC licences: their credits stay one quiet link away. */
 .about-credits { margin: 48px 0 0; text-align: center; font-size: 12px; opacity: .6; }
+.identity-avatar-fallback { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 28px; background: var(--surface); font-size: 64px; color: var(--muted); rotate: -2deg; }
+/* The portrait is shown whole, in its own proportions: never cropped to a square. */
+.space-identity .identity-avatar img { aspect-ratio: auto; height: auto; max-height: 420px; object-fit: contain; }

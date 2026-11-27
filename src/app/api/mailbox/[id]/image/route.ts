@@ -1,3 +1,4 @@
-import {createClient} from '@/lib/supabase/server';
+import {publicClient} from '@/lib/cms/public-client';
 import {validId} from '@/lib/cms/validation';
-export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!validId(id))return new Response(null,{status:404});const client=await createClient();if(!client)return new Response(null,{status:404});const {data}=await client.from('site_letters').select('image_path').eq('id',id).eq('status','visible').maybeSingle();if(!data?.image_path)return new Response(null,{status:404});const file=await client.storage.from('site-community').download(data.image_path);if(file.error)return new Response(null,{status:404});return new Response(file.data,{headers:{'Content-Type':file.data.type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
+import {communityFile,missing} from '@/lib/community/image-response';
+export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!validId(id))return missing();const client=publicClient();if(!client)return missing();const {data}=await client.from('site_letters').select('image_path').eq('id',id).eq('status','visible').maybeSingle();return data?.image_path?communityFile(data.image_path):missing();}

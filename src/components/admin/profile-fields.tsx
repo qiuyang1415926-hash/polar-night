@@ -1,13 +1,13 @@
 "use client";
 import { useRef, useState, type ChangeEvent } from "react";
-import { squareAvatar } from "@/lib/client-image";
+import { compressPhoto } from "@/lib/client-image";
 import { avatarPhotoTitle } from "@/lib/cms/avatar";
 import type { Picture } from "@/lib/cms/types";
 import { studioFetch } from "./api";
 
 /**
- * The About page's portrait, uploaded straight from the computer: the browser crops it square and
- * shrinks it, then it is stored in the photo library as a published photo titled 关于页头像, which the
+ * The About page's portrait, uploaded straight from the computer: the browser shrinks it (whole, never
+ * cropped), then it is stored in the photo library as a published photo titled 关于页头像, which the
  * public gallery leaves out. The field keeps only its /api/media/… address.
  */
 export function AvatarField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
@@ -17,7 +17,7 @@ export function AvatarField({ value, onChange }: { value: string; onChange: (val
     const original = event.target.files?.[0]; event.target.value = ""; if (!original) return;
     setBusy(true); setError("");
     try {
-      const file = await squareAvatar(original), form = new FormData(); form.set("file", file);
+      const file = await compressPhoto(original), form = new FormData(); form.set("file", file);
       const { photo } = await studioFetch<{ photo: Picture }>("/api/admin/photos", { method: "POST", body: form });
       await studioFetch(`/api/admin/photos/${photo.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: avatarPhotoTitle, english: "", alt: "头像", note: "了解页面的头像，不会出现在影像画廊。", place_label: "", latitude: null, longitude: null, sort_order: 100000, status: "published", updated_at: photo.updated_at }) });
       setLocal(current => { if (current) URL.revokeObjectURL(current); return URL.createObjectURL(file); });
@@ -35,7 +35,7 @@ export function AvatarField({ value, onChange }: { value: string; onChange: (val
       <div className="avatar-field-actions">
         <button type="button" className="outline-button" onClick={() => input.current?.click()} disabled={busy}>{busy ? "正在上传…" : shown ? "换一张" : "从电脑上传"}</button>
         {shown && !busy && <button type="button" className="text-link" onClick={() => { setLocal(""); onChange(""); }}>移除头像</button>}
-        <small>JPEG、PNG 或 WebP。会自动裁成正方形并压缩，保存或发布介绍后生效。</small>
+        <small>JPEG、PNG 或 WebP。会完整保留并自动压缩，保存或发布介绍后生效。</small>
       </div>
       <input ref={input} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} tabIndex={-1} aria-hidden="true" />
     </div>
