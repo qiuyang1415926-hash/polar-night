@@ -28,6 +28,7 @@ export default async function Account() {
       <Link href="/admin" className="desk-tile desk-primary"><span className="desk-icon" aria-hidden="true">✦</span><span className="desk-kicker">Content studio</span><strong>管理网站内容</strong><span className="desk-note">文章、照片、音乐、随记、首页与了解页，都在这张书桌上。</span><span className="desk-go" aria-hidden="true">→</span></Link>
       <Link href="/admin?tab=personal" className="desk-tile desk-personal"><span className="desk-icon" aria-hidden="true">🔒</span><span className="desk-kicker">Personal</span><strong>写给自己的随记</strong><span className="desk-note">不发布、不公开，只有你能看到。</span><span className="desk-go" aria-hidden="true">→</span></Link>
       <nav className="desk-tile desk-quick" aria-label="快捷入口"><span className="desk-kicker">Quick</span><ul>
+        <li><Link href="/admin?tab=fitness"><span aria-hidden="true">🏓</span>运动记录</Link></li>
         <li><Link href="/admin?tab=journal"><span aria-hidden="true">📔</span>每日随记</Link></li>
         <li><Link href="/mailbox"><span aria-hidden="true">💌</span>寄一张明信片</Link></li>
         <li><Link href="/admin?tab=photos"><span aria-hidden="true">📷</span>上传照片</Link></li>
