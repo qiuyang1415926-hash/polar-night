@@ -134,31 +134,130 @@ a.desk-tile:hover .desk-go { translate: 4px 0; }
 .studio-file-field small { color: var(--muted); }
 @media (max-width: 700px) { .file-view iframe { height: 70vh; } }
 
-/* 🔒 运动: the private fitness log. */
-.fitness { padding: 28px 0 40px; max-width: 960px; }
-.fitness-entry { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; align-items: start; }
-.fitness-form { padding: 18px 20px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel, var(--background)); box-shadow: 0 16px 34px -30px rgb(0 0 0 / .5); }
-.fitness-form h3 { margin: 0 0 12px; font-size: 15px; }
-.fitness-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px 12px; }
-.fitness-weight .fitness-fields { grid-template-columns: 1fr; }
-.fitness-fields label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
-.fitness-fields label.is-wide { grid-column: span 2; }
-.fitness-fields input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--surface); color: var(--foreground); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
-.fitness-form .personal-composer-bar { margin-top: 14px; justify-content: flex-end; }
-.fitness-period { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 30px 0 14px; }
-.fitness-period-nav { display: flex; align-items: center; gap: 10px; }
-.fitness-period-nav h3 { margin: 0; font-size: 17px; min-width: 9em; text-align: center; }
-.fitness-period-nav > button:not(.text-link) { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--foreground); cursor: pointer; }
-.fitness-period-nav > button:disabled { opacity: .35; cursor: default; }
-.fitness-totals { flex-wrap: wrap; }
-.fitness-table-wrap { overflow-x: auto; margin-top: 16px; }
-.fitness-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-.fitness-table th, .fitness-table td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.fitness-table th:first-child { text-align: left; }
-.fitness-table thead th { font-size: 12px; font-weight: 400; color: var(--muted); }
-.fitness-weight-line { margin: 16px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
-.fitness-weight-line span { color: var(--muted); }
-.fitness-workout-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.fitness-workout-line span, .fitness-workout-line time { color: var(--muted); font-size: 13px; }
-.fitness-workout-line time { margin-left: auto; }
-@media (max-width: 760px) { .fitness-entry { grid-template-columns: 1fr; } .fitness-fields label.is-wide { grid-column: 1 / -1; } }
+/* 🔒 运动: the private fitness log, laid out like an instrument panel — square modules on one grid,
+   small grey labels, large figures, one signal orange that only ever means "time spent moving". */
+.fit { --fit-hot: #f06a24; --fit-ink-hot: #2b1206; --fit-gap: 10px; padding: 28px 0 48px; max-width: 1040px; }
+html:is([data-theme="dark"], [data-theme="blue"]) .fit { --fit-hot: #ff8f52; }
+.fit button { font-family: inherit; }
+.fit-bar { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
+.fit-bar h2 { margin: 0 6px 0 0; font-size: 30px; letter-spacing: .02em; }
+.fit-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.fit-switch button { min-width: 42px; padding: 6px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; transition: background .2s, color .2s; }
+.fit-switch button[aria-pressed="true"] { background: var(--panel, var(--background)); color: var(--foreground); box-shadow: 0 1px 0 var(--line), 0 4px 10px -6px rgb(0 0 0 / .35); }
+.fit-period { display: flex; align-items: center; gap: 8px; }
+.fit-period h3 { margin: 0; min-width: 9.5em; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fit-period button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel, var(--background)); color: var(--foreground); cursor: pointer; transition: border-color .2s; }
+.fit-period button:hover:not(:disabled) { border-color: var(--foreground); }
+.fit-period button:disabled { opacity: .3; cursor: default; }
+.fit-add { margin-left: auto; padding: 9px 18px; border: 0; border-radius: 12px; background: var(--foreground); color: var(--background); font-size: 13px; cursor: pointer; transition: transform .15s; }
+.fit-add:active { transform: scale(.97); }
+
+/* Entry form: a module of its own, inputs as flat wells. */
+.fit-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel, var(--background)); animation: fit-in .25s ease-out; }
+.fit-form label, .fit-weight label { display: grid; gap: 6px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.fit-form label.is-wide { grid-column: span 2; }
+.fit-form input, .fit-weight input { width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid transparent; border-radius: 10px; background: var(--surface); color: var(--foreground); font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; transition: border-color .2s, background .2s; }
+.fit-form input:focus, .fit-weight input:focus { outline: none; border-color: var(--foreground); background: var(--panel, var(--background)); }
+.fit-form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+
+/* Tiles: the headline figures for the period. */
+.fit-panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--fit-gap); margin-top: 22px; }
+.fit-tile, .fit-module { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--panel, var(--background)); animation: fit-in .35s ease-out both; }
+.fit-tile { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 124px; padding: 16px 18px; }
+.fit-tile:nth-child(2) { animation-delay: .03s; } .fit-tile:nth-child(3) { animation-delay: .06s; } .fit-tile:nth-child(4) { animation-delay: .09s; } .fit-tile:nth-child(5) { animation-delay: .12s; }
+.fit-tile.is-hero { grid-column: span 2; grid-row: span 2; background: var(--surface); border-color: transparent; }
+.fit-tile.is-hero::after { content: ""; position: absolute; top: 20px; right: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--fit-hot); box-shadow: 0 0 0 4px color-mix(in oklab, var(--fit-hot) 22%, transparent); }
+.fit-label { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.fit-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 4px; margin: 0; line-height: 1; }
+.fit-value b { font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
+.fit-value small { margin-right: 8px; font-size: 12px; color: var(--muted); }
+.fit-value b.is-empty { color: var(--line); }
+.fit-tile.is-hero .fit-value b { font-size: clamp(56px, 8vw, 84px); letter-spacing: -.03em; }
+.fit-tile.is-hero .fit-value small { font-size: 15px; }
+.fit-note { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fit-panel.is-loading .fit-tile { animation: fit-pulse 1.2s ease-in-out infinite alternate; background: var(--surface); border-color: transparent; }
+.fit-panel.is-loading .fit-tile:first-child { grid-column: span 2; grid-row: span 2; }
+
+/* Modules: the day grid, the chosen day, and one per activity. */
+.fit-board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--fit-gap); margin-top: var(--fit-gap); align-items: start; }
+.fit-module { min-width: 0; padding: 16px 18px 18px; animation-delay: .1s; }
+.fit-module-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.fit-module-head strong { font-size: 16px; }
+.fit-legend { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); }
+.fit-legend i { width: 10px; height: 10px; border-radius: 3px; margin: 0 1px; }
+.fit-legend i:first-of-type { margin-left: 5px; } .fit-legend i:last-of-type { margin-right: 5px; }
+
+.fit-day, .fit-legend i { background: var(--surface); }
+:is(.fit-day, .fit-legend i)[data-level="1"] { background: color-mix(in oklab, var(--fit-hot) 24%, var(--surface)); }
+:is(.fit-day, .fit-legend i)[data-level="2"] { background: color-mix(in oklab, var(--fit-hot) 46%, var(--surface)); }
+:is(.fit-day, .fit-legend i)[data-level="3"] { background: color-mix(in oklab, var(--fit-hot) 68%, var(--surface)); }
+:is(.fit-day, .fit-legend i)[data-level="4"] { background: color-mix(in oklab, var(--fit-hot) 88%, var(--surface)); }
+.fit-day { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 0; border: 0; border-radius: 10px; color: var(--foreground); text-align: left; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.fit-day[data-level="3"], .fit-day[data-level="4"] { color: var(--fit-ink-hot); }
+.fit-day:hover:not(:disabled) { transform: translateY(-1px); }
+.fit-day[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--panel, var(--background)), 0 0 0 4px var(--foreground); }
+.fit-day:disabled { opacity: .35; cursor: default; }
+.fit-day[data-today]::after { content: ""; position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--foreground); }
+.fit-day:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.fit-day-date { font-size: 11px; opacity: .7; }
+.fit-days { display: grid; gap: 6px; }
+.fit-days.is-week { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.fit-day.is-large { aspect-ratio: 1 / 1.25; padding: 10px; border-radius: 12px; }
+.fit-day-body { display: grid; gap: 4px; min-width: 0; }
+.fit-day-body strong { font-size: 22px; font-weight: 600; line-height: 1; }
+.fit-day-body strong small { margin-left: 2px; font-size: 10px; font-weight: 400; opacity: .75; }
+.fit-day-body span { overflow: hidden; font-size: 10px; line-height: 1.3; opacity: .8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fit-days.is-month { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.fit-weekdays { display: contents; }
+.fit-weekdays span { font-size: 11px; color: var(--muted); text-align: center; padding-bottom: 2px; }
+.fit-day.is-medium { aspect-ratio: 1; padding: 7px 8px; }
+.fit-days.is-year { display: block; overflow-x: auto; padding-bottom: 4px; }
+.fit-year-months, .fit-year-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+.fit-year-months span { overflow: visible; height: 16px; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.fit-year-week { display: grid; gap: 3px; }
+.fit-year-week > span, .fit-day.is-small { aspect-ratio: 1; border-radius: 2px; }
+.fit-day.is-small[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--foreground); }
+.fit-day.is-small[data-today]::after { top: 50%; right: 50%; width: 3px; height: 3px; transform: translate(50%, -50%); }
+
+.fit-main { display: grid; gap: var(--fit-gap); min-width: 0; }
+.fit-detail { position: sticky; top: 88px; }
+.fit-entries { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fit-entries li { padding: 12px 14px; border-radius: 12px; background: var(--surface); transition: opacity .2s; }
+.fit-entries li[aria-current] { box-shadow: inset 0 0 0 1px var(--foreground); }
+.fit-entries li[aria-busy] { opacity: .55; }
+.fit-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.fit-entry-head strong { font-size: 15px; }
+.fit-entry-head time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fit-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; }
+.fit-readout div { display: grid; gap: 2px; }
+.fit-readout dt { font-size: 11px; color: var(--muted); }
+.fit-readout dd { margin: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.fit-entry-note { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.fit-entry-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; font-size: 12px; }
+.fit-quiet { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.fit-weight { display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.fit-weight label { flex: 1; }
+.fit-weight .outline-button { padding: 9px 16px; }
+
+.fit-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--fit-gap); }
+.fit-activity { display: grid; gap: 12px; aspect-ratio: 1; align-content: space-between; }
+.fit-activity .fit-module-head { margin: 0; }
+.fit-count { padding: 3px 9px; border-radius: 999px; background: var(--surface); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fit-activity .fit-value b { font-size: 30px; }
+.fit-share { height: 4px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.fit-share i { display: block; height: 100%; border-radius: inherit; background: var(--fit-hot); }
+
+@keyframes fit-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fit-pulse { from { opacity: .45; } to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .fit *, .fit { animation: none !important; transition: none !important; } }
+@media (max-width: 860px) { .fit-board { grid-template-columns: 1fr; } .fit-detail { position: static; grid-row: 1; } .fit-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .fit-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fit-add { margin-left: 0; }
+  .fit-day.is-large { aspect-ratio: auto; min-height: 76px; padding: 7px; }
+  .fit-day-body strong { font-size: 16px; }
+  .fit-day-body span { display: none; }
+  .fit-activity { aspect-ratio: auto; }
+  .fit-year-months, .fit-year-grid { grid-auto-columns: 7px; gap: 2px; }
+  .fit-modules { grid-template-columns: 1fr; }
+}
