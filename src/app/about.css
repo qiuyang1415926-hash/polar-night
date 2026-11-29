@@ -177,4 +177,7 @@ html:is([data-theme="dark"], [data-theme="blue"]) .about-contact { background:
 .about-credits { margin: 48px 0 0; text-align: center; font-size: 12px; opacity: .6; }
 .identity-avatar-fallback { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 28px; background: var(--surface); font-size: 64px; color: var(--muted); rotate: -2deg; }
 /* The portrait is shown whole, in its own proportions: never cropped to a square. */
-.space-identity .identity-avatar img { aspect-ratio: auto; height: auto; max-height: 420px; object-fit: contain; }
+.space-identity .identity-avatar img { aspect-ratio: auto; height: auto; max-height: 420px; object-fit: contain; border-radius: 10px; filter: none; }
+/* Nothing sits on the portrait: the wave hangs just below it, so every corner of the photo stays in view. */
+.space-identity .identity-avatar { display: flex; flex-direction: column; align-items: flex-start; }
+.space-identity .identity-avatar .about-wave { position: relative; right: auto; bottom: auto; margin-top: 14px; align-self: flex-end; }
