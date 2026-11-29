@@ -6,7 +6,7 @@ import { useLocale, useT } from "@/components/locale-provider";
 import type { BoardFormat } from "@/lib/cms/documents";
 
 export type BoardDay = { date: string; formats: BoardFormat[] };
-const icon: Record<BoardFormat, string> = { poem: "✒️", prose: "📜", article: "📰", quote: "❝", picture: "🖼️" };
+const icon: Record<BoardFormat, string> = { poem: "✒️", prose: "📜", article: "📰", quote: "❝", picture: "🖼️", plan: "📋" };
 
 /**
  * A filmstrip of the days that have something on the board, oldest on the left.

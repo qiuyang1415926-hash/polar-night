@@ -93,6 +93,19 @@ figure.board-picture figcaption strong { font-size: 18px; font-family: var(--hea
 figure.board-picture figcaption small { opacity: .6; }
 .board-piece.board-picture .board-extras { padding: 0 26px 22px; }
 
+/* Plan: a to-do card, ticked off line by line. The newest one stays pinned on later days. */
+.board-piece.board-plan { background: repeating-linear-gradient(transparent 0 35px, color-mix(in srgb, #6d8fc7 16%, transparent) 35px 36px), var(--paper); background-position: 0 12px; }
+.board-plan-since { font-size: 12px; opacity: .6; }
+.board-plan-count { margin: 0 0 12px; font-size: 12px; letter-spacing: .06em; opacity: .6; }
+.board-plan-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.board-plan-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; line-height: 1.9; }
+.board-plan-list li.board-plan-heading { margin-top: 14px; font-size: 12px; letter-spacing: .12em; opacity: .6; }
+.board-plan-list li.board-plan-heading:first-child { margin-top: 0; }
+.board-plan-box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: .4em; border-radius: 6px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); font-size: 13px; line-height: 1; }
+.board-plan-list li.is-done > span:last-child { text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); opacity: .55; }
+.board-plan-list li.is-done .board-plan-box { background: currentColor; border-color: currentColor; }
+.board-plan-list li.is-done .board-plan-box::before { content: "✓"; color: var(--paper); }
+
 /* Glossary words in the text, the word list, the curator's note. */
 .board-gloss { position: relative; text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; cursor: help; }
 .board-gloss::after { content: attr(data-meaning); position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 4px; padding: 4px 10px; border-radius: 8px; background: #1d2030; color: #fff; font-size: 12px; font-family: var(--sans); font-style: normal; line-height: 1.5; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, translate .15s; z-index: 2; text-indent: 0; }

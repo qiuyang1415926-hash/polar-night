@@ -15,7 +15,7 @@ export type ReadingType="book"|"article"|"paper"|"film"|"anime"|"manga";
 export const readingTypes:ReadingType[]=["book","article","paper","film","anime","manga"];
 export const isStory=(type:string)=>type==="anime"||type==="manga";
 /** The Board: a daily exhibition of short pieces, read in full on /board without clicking in. */
-export const boardFormats=["poem","prose","article","quote","picture"] as const;
+export const boardFormats=["poem","prose","article","quote","picture","plan"] as const;
 export type BoardFormat=typeof boardFormats[number];
 export type BoardPiece={title:string;date:string;format:BoardFormat;author:string;source:string;body:string;translation:string;words:string;note:string;image:string;link:string;objectPath?:string;fileUrl?:string};
 export type Reading={title:string;author:string;type:ReadingType;date:string;link:string;cover:string;rating:string;note:string;quote?:string;status?:string};
