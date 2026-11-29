@@ -4,6 +4,7 @@ import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
 import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes, boardFormats, type BoardFormat } from "./documents";
 import { InputError,articleExcerpt } from "./validation";
+import { linkName } from "../links";
 export function safeExternalUrl(value:string){
  try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password;}catch{return false;}
 }
@@ -72,6 +73,10 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const body=field("body","正文",40000,format!=="picture"&&!objectPath);
   const title=optional("title","标题",180)||(format==="plan"?"最近想做的事":"")||Array.from(body.split("\n")[0]).slice(0,40).join("")||"无题";
   result={format,date,title,body,author:optional("author","作者",180),source:optional("source","出处",300),translation:optional("translation","译文",40000),words:optional("words","生词注释",4000),note:optional("note","博主按语",3000),image,link,...(objectPath?{objectPath}:{})};
+ }else if(kind==="link"){
+  const url=field("url","网址",2000);if(!safeExternalUrl(url))throw new InputError("网址请填写完整的 HTTPS 地址。");
+  const optional=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);
+  result={title:optional("title","名称",180)||linkName(url),url,tag:optional("tag","标签",60),note:optional("note","介绍",5000)};
  }else if(kind==="journal"){
   const date=field("date","随记日期",10);if(!validDate(date))throw new InputError("请填写有效的随记日期。");
   result={title:field("title","随记标题",180),date,body:field("body","随记内容",10000)};

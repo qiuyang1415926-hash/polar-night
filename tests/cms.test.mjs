@@ -37,3 +37,10 @@ test("article images accept only local media and Elaina notes use a distinct sec
  assert.equal(isElainaPost({category:"elaina's space"}),true);
  assert.equal(isElainaPost({category:'生活随笔'}),false);
 });
+test("links need an HTTPS address and fall back to the GitHub project or host for a name",async()=>{
+ const {validateDocument}=await import("../src/lib/cms/document-validation.ts");
+ assert.equal(validateDocument("link",{order:0,data:{url:"https://github.com/vercel/next.js",title:"",tag:"",note:"React 框架"}}).data.title,"next.js");
+ assert.equal(validateDocument("link",{order:0,data:{url:"https://www.example.org/tools",note:""}}).data.title,"example.org");
+ assert.throws(()=>validateDocument("link",{order:0,data:{url:"http://example.org"}}));
+ assert.throws(()=>validateDocument("link",{order:0,data:{url:""}}));
+});

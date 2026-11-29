@@ -9,6 +9,7 @@ import "./about.css";
 import "./mailbox.css";
 import "./studio.css";
 import "./board.css";
+import "./links.css";
 import {Suspense} from "react";
 import {BlueHourScene} from "@/components/site/blue-hour";
 import {Pulse} from "@/components/site/pulse";

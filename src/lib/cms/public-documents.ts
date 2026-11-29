@@ -40,3 +40,5 @@ export async function getPublicResearchGroups(){return researchGroups((await get
 
 /** Board pieces that are on show: published, and dated today or earlier (later dates wait for their day). */
 export async function getBoardPieces(){const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai"}).format(new Date());return (await getPublicDocumentEntries("board")).map(entry=>({...entry.document.data as import("./documents").BoardPiece,slug:entry.slug,order:entry.document.order,fileUrl:(entry.document.data as import("./documents").BoardPiece).objectPath?`/api/resources/${entry.slug}`:undefined})).filter(piece=>piece.date<=today).sort((a,b)=>b.date.localeCompare(a.date)||a.order-b.order);}
+
+export async function getPublishedLinks(){return (await getPublicDocumentEntries("link")).map(entry=>({...entry.document.data as import("./documents").LinkCard,slug:entry.slug}));}
