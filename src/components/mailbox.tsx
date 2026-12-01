@@ -9,7 +9,7 @@ import {studioFetch} from './admin/api';
 import {LinkedText} from './linked-text';
 import {useLocale} from './locale-provider';
 import {formatDay,translator} from '@/lib/i18n';
-import {ALL_PROMPTS,PROMPT_THEMES,pickPrompts,promptKey,type PromptTheme} from '@/lib/mailbox-prompts';
+import {PROMPT_THEMES,REACTIONS,buildBank,dailyPrompt,flatten,pickPrompts,promptKey,type CustomPrompt,type PromptTheme,type ReactionKind} from '@/lib/mailbox-prompts';
 
 /** The mailbox is a wall of postcards anyone can write: short, playful, picture-first, unlike the dated
  *  journal or long-form writing. Visitors post under a nickname, comment under any card, and can attach a photo.
@@ -22,7 +22,7 @@ const look=(id:string)=>{const h=hash(id);return {stamp:STAMPS[h%STAMPS.length],
 function splitPrompt(message:string){if(!message.startsWith(PROMPT_MARK))return {prompt:'',body:message};const end=message.indexOf('\n');return end<0?{prompt:message.slice(2),body:''}:{prompt:message.slice(2,end).trim(),body:message.slice(end+1).trim()};}
 function postmark(iso:string){const date=new Date(iso);return Number.isNaN(date.getTime())?'':date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();}
 
-const NAME_KEY='mailbox-name',DRAFT_KEY='mailbox-draft';
+const NAME_KEY='mailbox-name',DRAFT_KEY='mailbox-draft',DEVICE_KEY='mailbox-device',REACTED_KEY='mailbox-reacted';
 /** ⌘/Ctrl + Enter sends, as in most messaging apps. */
 const sendOnShortcut=(event:KeyboardEvent<HTMLTextAreaElement>)=>{if(event.key==='Enter'&&(event.metaKey||event.ctrlKey)){event.preventDefault();event.currentTarget.form?.requestSubmit();}};
 type Sender={owner:boolean;name:string;setName:(value:string)=>void};
@@ -38,18 +38,43 @@ function NameField({sender,id}:{sender:Sender;id:string}){const t=translator(use
 /** Hidden from people; bots that fill every field give themselves away. */
 const Honeypot=()=><input className="sr-only" tabIndex={-1} aria-hidden="true" autoComplete="off" name="website" defaultValue=""/>;
 
+/** This browser's own random id, so a visitor can leave each mark once per postcard (and take it back). */
+function deviceId(){let id=localStorage.getItem(DEVICE_KEY);if(!id||!/^[0-9a-f-]{36}$/i.test(id)){id=crypto.randomUUID();localStorage.setItem(DEVICE_KEY,id);}return id;}
+function readReacted():string[]{try{const list=JSON.parse(localStorage.getItem(REACTED_KEY)??'[]');return Array.isArray(list)?list.filter(item=>typeof item==='string'):[];}catch{return [];}}
+function rememberReacted(key:string,on:boolean){try{const list=readReacted().filter(item=>item!==key);if(on)list.push(key);localStorage.setItem(REACTED_KEY,JSON.stringify(list.slice(-2000)));}catch{/* private mode */}}
+
+/** A quiet way to answer a postcard without writing anything: 🌙 read it, 🫂 a hug, and so on. */
+function Reactions({letter}:{letter:Letter}){
+ const t=translator(useLocale());const [counts,setCounts]=useState<Partial<Record<string,number>>>(letter.reactions??{}),[mine,setMine]=useState<ReadonlySet<string>>(new Set()),[pending,setPending]=useState<ReactionKind|null>(null),[error,setError]=useState('');
+ useEffect(()=>{const prefix=`${letter.id}:`;const kinds=readReacted().filter(item=>item.startsWith(prefix)).map(item=>item.slice(prefix.length));if(kinds.length)queueMicrotask(()=>setMine(new Set(kinds)));},[letter.id]);
+ async function toggle(kind:ReactionKind){
+  if(pending)return;const was=mine.has(kind),before=counts[kind]??0;setPending(kind);setError('');
+  const apply=(on:boolean,total:number)=>{setMine(current=>{const next=new Set(current);if(on)next.add(kind);else next.delete(kind);return next;});setCounts(current=>({...current,[kind]:total}));};
+  apply(!was,Math.max(0,before+(was?-1:1)));
+  try{const data=await studioFetch<{active:boolean;total:number}>(`/api/mailbox/${letter.id}/reactions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,device:deviceId()})});apply(data.active,data.total);rememberReacted(`${letter.id}:${kind}`,data.active);}
+  catch(error){apply(was,before);setError((error as Error).message);}finally{setPending(null);}
+ }
+ return <div className="postcard-reactions" role="group" aria-label={t('回应','Reactions')}>
+  {REACTIONS.map(item=>{const count=counts[item.kind]??0,label=t(item.zh,item.en);return <button type="button" key={item.kind} className={count?'has-count':undefined} aria-pressed={mine.has(item.kind)} title={label} aria-label={count?`${label} ${count}`:label} disabled={pending===item.kind} onClick={()=>toggle(item.kind)}><span aria-hidden="true">{item.mark}</span>{count>0&&<small>{count}</small>}</button>;})}
+  {error&&<p className="postcard-reaction-error" role="alert">{error}</p>}
+ </div>;
+}
+
 function Comments({letter,sender,busy,onHide}:{letter:Letter;sender:Sender;busy:boolean;onHide:(comment:LetterComment)=>void}){
  const locale=useLocale(),t=translator(locale);const [open,setOpen]=useState(false),[items,setItems]=useState(letter.comments??[]),[text,setText]=useState(''),[image,setImage]=useState<File|null>(null),[preview,setPreview]=useState(''),[sending,setSending]=useState(false),[error,setError]=useState('');const file=useRef<HTMLInputElement>(null);
  useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
  async function pick(chosen:File|undefined){if(!chosen)return;setError('');try{const ready=await preparePhoto(chosen);setImage(ready);setPreview(URL.createObjectURL(ready));}catch(error){setError((error as Error).message);}}
  async function send(event:FormEvent<HTMLFormElement>){event.preventDefault();if(sending)return;setSending(true);setError('');try{const form=new FormData(event.currentTarget);form.set('message',text);if(!sender.owner)form.set('name',sender.name.trim());if(image)form.set('file',image);const data=await studioFetch<{comment:LetterComment}>(`/api/mailbox/${letter.id}/comments`,{method:'POST',body:form});setItems(current=>[...current,data.comment]);setText('');setImage(null);setPreview('');}catch(error){setError((error as Error).message);}finally{setSending(false);}}
  async function hide(comment:LetterComment){try{await studioFetch(`/api/mailbox/comments/${comment.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'hidden'})});setItems(current=>current.filter(item=>item.id!==comment.id));onHide(comment);}catch(error){setError((error as Error).message);}}
+ /* Only the blogger signs in, so a comment with an author is the blogger's reply: it stays in view even while the thread is folded. */
+ const reply=[...items].reverse().find(item=>item.author_id);
  return <div className="postcard-comments">
+  {!open&&reply&&<button type="button" className="postcard-reply-peek" onClick={()=>setOpen(true)}><span>{t('回信','Reply')}</span>{reply.message||t('一张照片','A photo')}</button>}
   <button type="button" className="postcard-comments-toggle" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>💬 {items.length?items.length:t('评论','Comment')}</button>
   {open&&<>
-   {items.length>0&&<ol>{items.map(comment=>{const who=authorName(comment,t('旅人','Traveller'));return <li key={comment.id}>
+   {items.length>0&&<ol>{items.map(comment=>{const who=authorName(comment,t('旅人','Traveller'));return <li key={comment.id} className={comment.author_id?'is-reply':undefined}>
     <Avatar item={comment} who={who} size={48}/>
-    <div><p><strong>{who}</strong><time dateTime={comment.created_at}>{formatDay(comment.created_at,locale)}</time></p>
+    <div><p><strong>{who}</strong>{comment.author_id&&<span className="postcard-reply-tag">{t('回信','Reply')}</span>}<time dateTime={comment.created_at}>{formatDay(comment.created_at,locale)}</time></p>
      {comment.message&&<p className="postcard-comment-text">{comment.author_id?<LinkedText text={comment.message}/>:comment.message}</p>}
      {comment.image_path&&<a className="postcard-comment-photo" href={`/api/mailbox/comments/${comment.id}/image`} target="_blank" rel="noopener noreferrer"><Image unoptimized src={`/api/mailbox/comments/${comment.id}/image`} alt={comment.message.slice(0,120)||t('评论里的照片','A photo in a comment')} width={480} height={360} loading="lazy" decoding="async"/></a>}
     </div>
@@ -69,10 +94,11 @@ function Comments({letter,sender,busy,onHide}:{letter:Letter;sender:Sender;busy:
  </div>;
 }
 
-export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:string|null;loadError?:string}){
+export function Mailbox({initial,userId,loadError='',custom=[],day=0}:{initial:Letter[];userId:string|null;loadError?:string;custom?:CustomPrompt[];day?:number}){
  const locale=useLocale(),t=translator(locale);const owner=userId!==null;const [letters,setLetters]=useState(initial),[profile,setProfile]=useState<MemberProfile|null>(null),[guest,setGuest]=useState(''),[message,setMessage]=useState(''),[image,setImage]=useState<File|null>(null),[preview,setPreview]=useState(''),[error,setError]=useState(loadError),[notice,setNotice]=useState(''),[operation,setOperation]=useState<'publish'|'withdraw'|'load'|null>(null),[page,setPage]=useState(0),[more,setMore]=useState(initial.length===20);const file=useRef<HTMLInputElement>(null),writing=useRef<HTMLTextAreaElement>(null);const busy=operation!==null;
  const [prompt,setPrompt]=useState(''),[theme,setTheme]=useState<PromptTheme>('all'),[seed,setSeed]=useState(initial.length*7919+1),[picked,setPicked]=useState<string|null>(null),[sent,setSent]=useState<string|null>(null),[filter,setFilter]=useState<string|null>(null);
  const restored=useRef(false);
+ const bank=buildBank(custom),all=flatten(bank),today=dailyPrompt(day,bank);
  const draft=prompt?`${PROMPT_MARK}${prompt}\n${message}`:message;
  useEffect(()=>{try{const saved=localStorage.getItem(NAME_KEY);if(saved)queueMicrotask(()=>setGuest(saved));const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)??'null') as {prompt?:string;message?:string}|null;if(draft&&(draft.message||draft.prompt))queueMicrotask(()=>{setPrompt(draft.prompt??'');setMessage(draft.message??'');});}catch{/* private mode */}queueMicrotask(()=>{restored.current=true;});},[]);
  /* An unsent postcard survives a closed tab: it is kept on this device until it is sent or cleared. */
@@ -84,8 +110,8 @@ export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:s
  async function load(){if(busy)return;setOperation('load');setNotice('');setError('');try{const data=await studioFetch<{letters:Letter[]}>(`/api/mailbox?page=${page+1}`);setPage(value=>value+1);setMore(data.letters.length===20);setLetters(current=>[...current,...data.letters.filter(item=>!current.some(existing=>existing.id===item.id))]);}catch(error){setError((error as Error).message);}finally{setOperation(null);}}
  async function pick(chosen:File|undefined){if(!chosen)return;setError('');setNotice('');try{const ready=await preparePhoto(chosen);setImage(ready);setPreview(URL.createObjectURL(ready));}catch(error){setError((error as Error).message);}}
  /** "Me too": take the question off someone's card and start an answer to it. */
- function answerToo(asked:string){const pair=ALL_PROMPTS.find(([zh,en])=>zh===asked||en===asked);setPrompt(pair?t(...pair):asked);document.querySelector('.postcard-compose')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>writing.current?.focus({preventScroll:true}),400);}
- const shown=filter?letters.filter(item=>{const {prompt:asked}=splitPrompt(item.message);return asked&&promptKey(asked)===filter;}):letters;
+ function answerToo(asked:string){const pair=all.find(([zh,en])=>zh===asked||en===asked);setPrompt(pair?t(...pair):asked);document.querySelector('.postcard-compose')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>writing.current?.focus({preventScroll:true}),400);}
+ const shown=filter?letters.filter(item=>{const {prompt:asked}=splitPrompt(item.message);return asked&&promptKey(asked,all)===filter;}):letters;
  function drawRandom(){if(!shown.length)return;const pool=shown.length>1?shown.filter(item=>item.id!==picked):shown;const choice=pool[Math.floor(Math.random()*pool.length)];setPicked(choice.id);document.getElementById(`postcard-${choice.id}`)?.scrollIntoView({behavior:'smooth',block:'center'});}
  const name=owner?profile?.display_name||t('旅人','Traveller'):guest.trim()||t('路过的你','You'),myStamp=look(userId??(guest||'guest')).stamp;
 
@@ -93,7 +119,7 @@ export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:s
   <form className="postcard-compose" onSubmit={send}>
    <Honeypot/>
    <div className="postcard-themes" role="group" aria-label={t('问题的类别','Kinds of question')}><span>{t('不知道写什么？挑一个小问题：','Need an idea? Pick a little question:')}</span>{PROMPT_THEMES.map(item=><button type="button" key={item.id} aria-pressed={theme===item.id} onClick={()=>{setTheme(item.id);setSeed(value=>value+1);}}>{t(item.zh,item.en)}</button>)}</div>
-   <div className="postcard-prompts">{pickPrompts(theme,seed).map(pair=>{const text=t(...pair);return <button type="button" key={pair[0]} aria-pressed={prompt===text} onClick={()=>setPrompt(current=>current===text?'':text)}>{text}</button>;})}<button type="button" className="postcard-reroll" onClick={()=>setSeed(value=>value+1)} aria-label={t('换一组问题','Other questions')}>🎲</button></div>
+   <div className="postcard-prompts">{today&&(()=>{const text=t(...today);return <button type="button" className="is-today" aria-pressed={prompt===text} onClick={()=>setPrompt(current=>current===text?'':text)}><b>{t('今日','Today')}</b>{text}</button>;})()}{pickPrompts(theme,seed,3,bank).filter(pair=>pair[0]!==today?.[0]).map(pair=>{const text=t(...pair);return <button type="button" key={pair[0]} aria-pressed={prompt===text} onClick={()=>setPrompt(current=>current===text?'':text)}>{text}</button>;})}<button type="button" className="postcard-reroll" onClick={()=>setSeed(value=>value+1)} aria-label={t('换一组问题','Other questions')}>🎲</button></div>
    <div className="postcard-paper">
     <div className="postcard-write">
      {prompt&&<p className="postcard-prompt-tag">{PROMPT_MARK}{prompt}<button type="button" onClick={()=>setPrompt('')} aria-label={t('不回答这个问题','Drop this question')}>×</button></p>}
@@ -114,15 +140,16 @@ export function Mailbox({initial,userId,loadError=''}:{initial:Letter[];userId:s
 
   {error&&<p className="auth-error" role="alert">{error}</p>}{notice&&<p role="status" className="letter-notice">{notice}</p>}
 
-  {letters.length>0&&<div className="postcard-toolbar">{filter?<p className="postcard-filter"><span>{PROMPT_MARK}{t(...(ALL_PROMPTS.find(pair=>pair[0]===filter)??[filter,filter]))}</span><strong>{shown.length}</strong> {t('个回答',shown.length===1?'answer':'answers')}<button type="button" className="text-link" onClick={()=>answerToo(filter)}>{t('我也答','Answer it too')}</button><button type="button" className="window-x" aria-label={t('看全部明信片','Show every postcard')} onClick={()=>setFilter(null)}>×</button></p>:<p><strong>{letters.length}{more?'+':''}</strong> {t('张明信片贴在墙上',letters.length===1&&!more?'postcard on the wall':'postcards on the wall')}</p>}<button type="button" className="outline-button" onClick={drawRandom}>🎲 {t('随手抽一张','Pull a random one')}</button></div>}
+  {letters.length>0&&<div className="postcard-toolbar">{filter?<p className="postcard-filter"><span>{PROMPT_MARK}{t(...(all.find(pair=>pair[0]===filter)??[filter,filter]))}</span><strong>{shown.length}</strong> {t('个回答',shown.length===1?'answer':'answers')}<button type="button" className="text-link" onClick={()=>answerToo(filter)}>{t('我也答','Answer it too')}</button><button type="button" className="window-x" aria-label={t('看全部明信片','Show every postcard')} onClick={()=>setFilter(null)}>×</button></p>:<p><strong>{letters.length}{more?'+':''}</strong> {t('张明信片贴在墙上',letters.length===1&&!more?'postcard on the wall':'postcards on the wall')}</p>}<button type="button" className="outline-button" onClick={drawRandom}>🎲 {t('随手抽一张','Pull a random one')}</button></div>}
   <div className="postcard-wall">{shown.map((letter,index)=>{const {stamp,hue,tilt}=look(letter.id),{prompt:asked,body}=splitPrompt(letter.message),who=authorName(letter,t('旅人','Traveller'));return <article id={`postcard-${letter.id}`} className={`postcard${picked===letter.id?' is-picked':''}${sent===letter.id?' is-new':''}${letter.image_path?' has-photo':''}`} key={letter.id} style={{'--hue':hue,'--tilt':`${tilt}deg`,'--i':Math.min(index,12)} as CSSProperties}>
    {letter.image_path&&<a className="postcard-photo" href={`/api/mailbox/${letter.id}/image`} target="_blank" rel="noopener noreferrer"><Image unoptimized src={`/api/mailbox/${letter.id}/image`} alt={body.slice(0,160)||t('明信片上的照片','A photo on a postcard')} width={1200} height={900} loading={index<3?'eager':'lazy'} decoding="async"/></a>}
    <span className="postcard-stamp" aria-hidden="true">{stamp}</span>
    <span className="postcard-postmark" aria-hidden="true">{postmark(letter.created_at)}</span>
-   {asked&&<p className="postcard-asked"><button type="button" onClick={()=>{setFilter(promptKey(asked));setPicked(null);}} title={t('看看大家怎么答','See how others answered')}>{PROMPT_MARK}{asked}</button><button type="button" className="postcard-also" onClick={()=>answerToo(asked)}>{t('我也答','Me too')}</button></p>}
+   {asked&&<p className="postcard-asked"><button type="button" onClick={()=>{setFilter(promptKey(asked,all));setPicked(null);}} title={t('看看大家怎么答','See how others answered')}>{PROMPT_MARK}{asked}</button><button type="button" className="postcard-also" onClick={()=>answerToo(asked)}>{t('我也答','Me too')}</button></p>}
    {/* Guests' links stay plain text, so the wall cannot be used to spread links. */}
    {body&&<p className="postcard-body">{letter.author_id?<LinkedText text={body}/>:body}</p>}
    <footer><Avatar item={letter} who={who} size={56}/><div><strong>— {who}</strong><time dateTime={letter.created_at}>{formatDay(letter.created_at,locale)}</time></div>{owner&&<button disabled={busy} onClick={()=>withdraw(letter.id)} className="text-link">{t('取下','Take down')}</button>}</footer>
+   <Reactions letter={letter}/>
    <Comments letter={letter} sender={sender} busy={busy} onHide={()=>setNotice(t('评论已取下。','Comment hidden.'))}/>
   </article>;})}</div>
   {!letters.length&&!error&&<div className="mailbox-empty"><p>{t('墙上还空着，第一张明信片留给你。','The wall is still empty. The first postcard is yours.')}</p></div>}

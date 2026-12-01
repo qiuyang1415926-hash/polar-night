@@ -228,3 +228,22 @@ html[data-theme="blue"] .hero-image {opacity:.9}
 
 .external-video-placeholder {position:absolute;inset:0;background:var(--surface);}
 .media-viewer-stage .external-video {position:absolute;inset:0;margin:auto;width:max-content;height:max-content;}
+/* Studio: the mailbox's little questions. */
+.admin-prompts {margin-bottom:50px}
+.admin-prompts-add {display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:end;margin-top:20px}
+.admin-prompts-add label {display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.admin-prompts-add select,.admin-prompts-add textarea {font:inherit;font-size:14px;color:var(--foreground);background:var(--panel,var(--background));border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.admin-prompts-add textarea {resize:vertical;line-height:1.7}
+.admin-prompts-search {margin:20px 0 10px;max-width:320px}
+.admin-prompts-themes {display:grid;gap:10px}
+.admin-prompts-themes details {border:1px solid var(--line);border-radius:20px;padding:12px 18px}
+.admin-prompts-themes summary {display:flex;gap:12px;align-items:baseline;cursor:pointer;font-size:14px}
+.admin-prompts-themes summary span {color:var(--muted);font-size:12px}
+.admin-prompts-themes ul {list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:2px}
+.admin-prompts-themes li {display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.admin-prompts-themes li>span {flex:1;min-width:0}
+.admin-prompts-themes li small {display:block;font-size:11px;color:var(--muted)}
+.admin-prompts-themes li .text-link {font-size:12px}
+.admin-prompts-themes li.is-mine>span::before {content:"✦ ";color:var(--muted)}
+.admin-prompts-themes li.is-hidden>span {opacity:.45;text-decoration:line-through}
+@media (max-width:700px){.admin-prompts-add {grid-template-columns:1fr}}

@@ -98,16 +98,64 @@ export const PROMPT_BANK:Record<Exclude<PromptTheme,'all'>,Prompt[]>={
  ],
 };
 
-const THEMES=Object.keys(PROMPT_BANK) as Exclude<PromptTheme,'all'>[];
-export const ALL_PROMPTS:Prompt[]=THEMES.flatMap(theme=>PROMPT_BANK[theme]);
-export const promptsFor=(theme:PromptTheme)=>theme==='all'?ALL_PROMPTS:PROMPT_BANK[theme];
+export type BankTheme=Exclude<PromptTheme,'all'>;
+export type Bank=Record<BankTheme,Prompt[]>;
+export const BANK_THEMES=Object.keys(PROMPT_BANK) as BankTheme[];
+export const ALL_PROMPTS:Prompt[]=BANK_THEMES.flatMap(theme=>PROMPT_BANK[theme]);
+const BUILT_IN=new Set(ALL_PROMPTS.map(pair=>pair[0]));
+export const isBuiltIn=(zh:string)=>BUILT_IN.has(zh);
+
+/** A question the blogger added in the studio, or a hidden built-in one (status 'hidden', same zh). */
+export type CustomPrompt={id:string;theme:BankTheme;zh:string;en:string;status:'visible'|'hidden';created_at?:string};
+/** The built-in questions, minus the ones the blogger hid, plus the ones they added (an empty English falls back to the Chinese). */
+export function buildBank(custom:CustomPrompt[]=[]):Bank{
+ const hidden=new Set(custom.filter(item=>item.status==='hidden').map(item=>item.zh));
+ const bank={} as Bank;
+ for(const theme of BANK_THEMES){
+  const added=custom.filter(item=>item.status==='visible'&&item.theme===theme&&!BUILT_IN.has(item.zh)).map(item=>[item.zh,item.en||item.zh] as Prompt);
+  bank[theme]=[...PROMPT_BANK[theme].filter(pair=>!hidden.has(pair[0])),...added];
+ }
+ return bank;
+}
+export const flatten=(bank:Bank)=>BANK_THEMES.flatMap(theme=>bank[theme]);
+export const promptsFor=(theme:PromptTheme,bank:Bank=PROMPT_BANK)=>theme==='all'?flatten(bank):bank[theme];
 
 /** Three different prompts from a theme, the same three for the same seed (so the server and browser agree). */
-export function pickPrompts(theme:PromptTheme,seed:number,count=3):Prompt[]{
- const pool=promptsFor(theme),out:number[]=[];let value=seed>>>0;
+export function pickPrompts(theme:PromptTheme,seed:number,count=3,bank:Bank=PROMPT_BANK):Prompt[]{
+ const pool=promptsFor(theme,bank),out:number[]=[];let value=seed>>>0;
  while(out.length<Math.min(count,pool.length)){value=(Math.imul(value,1103515245)+12345)>>>0;const index=(value>>>8)%pool.length;if(!out.includes(index))out.push(index);}
  return out.map(index=>pool[index]);
 }
 
+/** Today's question: everyone sees the same one all day (days counted in Beijing/Taipei time), and it changes daily. */
+export function dailyPrompt(day:number,bank:Bank=PROMPT_BANK):Prompt|null{
+ const pool=flatten(bank);if(!pool.length)return null;
+ // Walk the bank with a stride coprime to its size (about the golden ratio of it): every question comes up once
+ // per round, and neighbouring days land far apart in the list.
+ const size=pool.length,gcd=(a:number,b:number):number=>b?gcd(b,a%b):a;let step=Math.max(1,Math.round(size*.618));while(size>1&&gcd(step,size)!==1)step++;
+ return pool[(((day*step)%size)+size)%size];
+}
+
 /** A question written in either language, as one key: so Chinese and English answers to it gather together. */
-export function promptKey(text:string){const found=ALL_PROMPTS.find(([zh,en])=>zh===text||en===text);return found?found[0]:text;}
+export function promptKey(text:string,all:Prompt[]=ALL_PROMPTS){const found=all.find(([zh,en])=>zh===text||en===text);return found?found[0]:text;}
+
+/** Checks what the studio sends for a new question. */
+export function promptInput(raw:unknown):Omit<CustomPrompt,'id'|'created_at'>{
+ const value=(raw&&typeof raw==='object'?raw:{}) as Record<string,unknown>;
+ const theme=String(value.theme??''),zh=String(value.zh??'').trim(),en=String(value.en??'').trim(),status=value.status==='hidden'?'hidden':'visible';
+ if(!(BANK_THEMES as string[]).includes(theme))throw new Error('请选择问题的类别。');
+ if(!zh||zh.length>80||/[\u0000-\u001f]/.test(zh))throw new Error('中文问题请写 1–80 个字。');
+ if(en.length>160||/[\u0000-\u001f]/.test(en))throw new Error('英文问题请控制在 160 个字符以内。');
+ return {theme:theme as BankTheme,zh,en,status};
+}
+
+/** Quick marks a visitor can leave on a postcard, instead of writing a comment. */
+export const REACTIONS=[
+ {kind:'moon',mark:'🌙',zh:'读到了',en:'Read it'},
+ {kind:'hug',mark:'🫂',zh:'抱抱',en:'A hug'},
+ {kind:'spark',mark:'✨',zh:'喜欢',en:'Love this'},
+ {kind:'laugh',mark:'😄',zh:'笑了',en:'Made me smile'},
+ {kind:'sprout',mark:'🌱',zh:'加油',en:'Keep going'},
+] as const;
+export type ReactionKind=typeof REACTIONS[number]['kind'];
+export const isReaction=(value:unknown):value is ReactionKind=>REACTIONS.some(item=>item.kind===value);
