@@ -4,8 +4,8 @@ import { validId } from "@/lib/cms/validation";
 import {downloadImageKit} from "@/lib/cms/imagekit";
 import {thumbnailWidth} from "@/lib/imagekit-reference";
 import {cachedPublic} from "@/lib/cms/public-cache";
-/** Where a published photo lives. Cached with the rest of the published content, so a photo the edge has not seen yet skips one database round trip. */
-const publishedPhoto=cachedPublic("photo-path",async(id:string)=>{const client=publicClient();if(!client)return null;const {data,error}=await client.from("site_photos").select("object_path").eq("id",id).eq("status","published").maybeSingle();if(error)throw Error(error.message);return data as {object_path:string}|null;});
+/** Where a published photo lives (or a draft one that a published album shows: the database only lets visitors see those). Cached with the rest of the published content, so a photo the edge has not seen yet skips one database round trip. */
+const publishedPhoto=cachedPublic("photo-path",async(id:string)=>{const client=publicClient();if(!client)return null;const {data,error}=await client.from("site_photos").select("object_path").eq("id",id).in("status",["published","draft"]).maybeSingle();if(error)throw Error(error.message);return data as {object_path:string}|null;});
 // A photo's bytes never change under its id, so the browser and Vercel's CDN keep published photos
 // for a day and the CDN may serve a stale copy while it refreshes in the background: repeat visits
 // and other visitors get them straight from the edge instead of waiting on storage. The cost: a

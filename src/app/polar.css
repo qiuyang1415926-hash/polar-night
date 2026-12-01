@@ -247,3 +247,4 @@ html[data-theme="blue"] .hero-image {opacity:.9}
 .admin-prompts-themes li.is-mine>span::before {content:"✦ ";color:var(--muted)}
 .admin-prompts-themes li.is-hidden>span {opacity:.45;text-decoration:line-through}
 @media (max-width:700px){.admin-prompts-add {grid-template-columns:1fr}}
+.album-upload {margin:10px 0 6px}
