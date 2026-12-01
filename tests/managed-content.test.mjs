@@ -124,7 +124,7 @@ test('PDF resources preserve attachments and remain compatible with link and tex
  assert.equal(document.data.objectPath,objectPath);
  assert.deepEqual(parseDocument('resource',JSON.stringify(document)),document);
  assert.equal(validateDocument('resource',{data:{...data,body:'说明',url:'https://example.com'},order:0}).data.body,'说明');
- for(const path of ['../private.pdf',objectPath.replace('.pdf','.html'),'https://example.com/file.pdf'])assert.throws(()=>validateDocument('resource',{data:{...data,objectPath:path},order:0}));
+ for(const path of ['../private.pdf',objectPath.replace('.pdf','.exe'),'https://example.com/file.pdf'])assert.throws(()=>validateDocument('resource',{data:{...data,objectPath:path},order:0}));
  assert.throws(()=>validateDocument('resource',{data:{...data,objectPath:''},order:0}));
  assert.equal(validateDocument('resource',{data:{...data,objectPath:undefined,body:'正文'},order:0}).data.body,'正文');
 });

@@ -3,7 +3,8 @@ export const RESOURCE_LIMIT = 50 * 1024 * 1024;
 export const PDF_LIMIT = RESOURCE_LIMIT;
 
 type Signature = "pdf" | "zip" | "ole" | "rtf" | "text";
-type Format = { label: string; mime: string; signature: Signature; inline?: boolean };
+/** inline: the browser shows it as is (PDF). page: a web page, shown sandboxed through /api/resources/[slug]/page. */
+type Format = { label: string; mime: string; signature: Signature; inline?: boolean; page?: boolean };
 
 /** What the library accepts. The extension picks the format; the file's own bytes must agree. */
 export const resourceFormats: Record<string, Format> = {
@@ -25,6 +26,9 @@ export const resourceFormats: Record<string, Format> = {
   md: { label: "Markdown", mime: "text/markdown", signature: "text" },
   txt: { label: "TXT", mime: "text/plain", signature: "text" },
   csv: { label: "CSV", mime: "text/csv", signature: "text" },
+  // Stored as plain text on purpose: storage never serves it as a live page. Only the site's own
+  // route renders it, as text/html under a sandbox CSP, so its scripts never touch the site.
+  html: { label: "HTML", mime: "text/plain", signature: "text", page: true },
 };
 
 const extensions = Object.keys(resourceFormats);
@@ -83,7 +87,7 @@ const TEXT_LIMIT = 200_000;
  */
 export function readableText(name: string, bytes: Uint8Array): string {
   const extension = resourceExtension(name);
-  if (!extension || resourceFormats[extension].signature !== "text" || bytes.length > TEXT_LIMIT) return "";
+  if (!extension || resourceFormats[extension].signature !== "text" || resourceFormats[extension].page || bytes.length > TEXT_LIMIT) return "";
   let text: string;
   try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/^﻿/, "").replace(/\r\n?/g, "\n").trim(); }
   catch { return ""; }

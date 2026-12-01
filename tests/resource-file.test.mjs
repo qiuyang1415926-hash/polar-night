@@ -42,3 +42,13 @@ test("resource files: text formats become readable content",()=>{
  assert.equal(readableText("a.pdf",bytes("%PDF-1.7\n")),"");
  assert.equal(readableText("a.txt",bytes([0xff,0xfe])),"");
 });
+
+test("resource files: HTML is a sandboxed page, never shown as text or served by storage as HTML",async()=>{
+ const {readFileSync}=await import("node:fs");
+ assert.equal(resourceFormat("lecture.html").page,true);
+ assert.equal(resourceFormat("lecture.html").mime,"text/plain");
+ assert.equal(matchesResourceFormat("lecture.html",bytes("<!DOCTYPE html><title>讲义</title>")),true);
+ assert.equal(readableText("lecture.html",bytes("<!DOCTYPE html><p>讲义</p>")),"");
+ // public/fonts/rounded.css is the copy HTML resources load; keep it identical to the site's own.
+ assert.equal(readFileSync("public/fonts/rounded.css","utf8"),readFileSync("src/app/fonts.css","utf8"));
+});

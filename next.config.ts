@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   allowedDevOrigins: ["127.0.0.1"],
   experimental: { staleTimes: { dynamic: 30 } },
+  async headers() {
+    // HTML resources run in a sandbox (an opaque origin), so loading the rounded font is a cross-origin request.
+    return [{ source: "/fonts/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }];
+  },
   async redirects() {
     // The board used to take its day as ?date=; each day now has its own cacheable address.
     return [{ source: "/board", has: [{ type: "query", key: "date", value: "(?<day>\\d{4}-\\d{2}-\\d{2})" }], destination: "/board/:day", permanent: true }];

@@ -128,6 +128,10 @@ a.desk-tile:hover .desk-go { translate: 4px 0; }
 .file-view { margin: 28px 0; }
 .file-view iframe { display: block; width: 100%; height: min(82vh, 1000px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .file-view figcaption { margin-top: 10px; font-size: 13px; text-align: end; }
+/* An HTML resource: wider than the reading column, as tall as its own page, no inner scrollbar. */
+.page-view { margin-inline: calc(50% - min(580px, 50vw - 20px)); }
+.page-view figcaption { margin: 0 0 12px; }
+.page-view iframe { height: 85vh; border: 0; border-radius: 22px; overflow: hidden; background: var(--background); }
 .file-download { margin: 24px 0; }
 .studio-file-field { display: grid; gap: 8px; justify-items: start; }
 .studio-file-field > span { font-size: 13px; }

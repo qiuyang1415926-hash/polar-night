@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算机入门——从设计一个自己的网站开始</title>
+<style>
+/* VOICE: a calm, patient lecture; sparse words, nothing shouts.
+   IDEA: the site's polar night: every layer of a computer stacked like strata under a night sky.
+   PICTURE: a stack of rounded layers, hardware at the base, AI on top, an aurora behind.
+   COLOUR and TYPE: the site's own: white / #191b1d, ink #202020 / #e9e7e2, one aurora teal; rounded face throughout.
+   LAYOUT: cover band, then one reading column; a section index beside it on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191b1d);--panel:light-dark(#f6f6f4,#24272a);--ink:light-dark(#202020,#e9e7e2);--muted:light-dark(#6c6c6c,#aaa9a4);--line:light-dark(#e2e2df,#3d4143);--accent:light-dark(#1f7a6a,#8fd3c1);--night:#101418;--round:"PolarRounded","Yuanti SC","Hiragino Maru Gothic ProN","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 var(--round);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.cover{background:radial-gradient(120% 90% at 80% 0%,#1d3a3a 0%,transparent 55%),radial-gradient(90% 70% at 10% 10%,#1b2436 0%,transparent 60%),var(--night);color:#eef1ee;padding:clamp(36px,6vw,80px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 .3em;font-weight:600;text-wrap:balance}
+.cover h1 small{display:block;font-size:.5em;font-weight:400;color:#b9c7c2;margin-top:.5em}
+.cover p{color:#c7cfcc;margin:0;max-width:34em}
+.cover svg{width:100%;height:auto;max-height:340px}
+.cover svg text{font:600 12.5px var(--round);text-anchor:middle;fill:#0f1416}
+.s0{fill:#e9e7e2}.s1{fill:#cfe7df}.s2{fill:#a9d9cb}.s3{fill:#8fd3c1}
+.aurora{fill:none;stroke:#8fd3c1;stroke-width:2;opacity:.5;stroke-linecap:round}
+.stars circle{fill:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:56px;padding:clamp(28px,4vw,56px) max(5vw,18px) 96px}
+nav.index{display:none}
+@media(min-width:1180px){.wrap{grid-template-columns:200px minmax(0,760px)}nav.index{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:13.5px;line-height:1.5}nav.index a{display:block;padding:5px 10px;border-radius:10px;color:var(--muted);text-decoration:none}nav.index a:hover{color:var(--ink)}nav.index a.on{color:var(--ink);background:var(--panel)}}
+article h2{font-size:28px;line-height:1.25;margin:2.4em 0 .7em;padding-top:1.2em;border-top:1px solid var(--line);font-weight:600}
+article h2:first-of-type{margin-top:0;border:0;padding:0}
+article h3{font-size:20px;margin:1.9em 0 .5em;font-weight:600}
+article p,article li{max-width:42em}
+article a{color:var(--accent);text-underline-offset:3px}
+article strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 22%,transparent) 0)}
+blockquote{margin:1.4em 0;padding:14px 20px;border-radius:16px;background:var(--panel);color:var(--muted)}
+blockquote p{margin:.3em 0}
+hr{display:none}
+.scroll{overflow-x:auto;margin:1.2em 0;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.code{position:relative;margin:1.2em 0;background:var(--panel);border-radius:16px}
+.code pre{margin:0;padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.65}
+.code pre code{background:none;padding:0;overflow-wrap:normal;font-size:inherit}
+.code .lang{position:absolute;top:8px;left:20px;font-size:12px;color:var(--muted)}
+.code:has(.lang) pre{padding-top:32px}
+.copy{position:absolute;top:6px;right:8px;font:13px var(--round);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:30px;cursor:pointer}
+.copy:hover,.copy:focus-visible{color:var(--ink);outline:none;border-color:var(--muted)}
+.diagram{margin:1.4em 0;padding:18px;border:1px solid var(--line);border-radius:18px;overflow-x:auto;text-align:center}
+.diagram pre.mermaid{margin:0;font-family:var(--round);color:var(--muted);white-space:pre;text-align:left;font-size:13px}
+.diagram pre.mermaid[data-processed]{text-align:center;white-space:normal}
+.diagram svg{max-width:100%;height:auto}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:0 18px 48px}
+@media(max-width:700px){.diagram svg{min-width:520px}.cover{grid-template-columns:1fr}.cover svg{max-height:240px}article h2{font-size:24px}body{font-size:16px}table{font-size:13.5px}th,td{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.aurora{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(14px);opacity:.25}}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div><h1>计算机入门<small>从设计一个自己的网站开始</small></h1><p>以「星球的极夜」（blog.yangplanet.top）为样本，把一个真实网站拆开，顺着它认识计算机。</p><p>零基础可读。每个新词第一次出现时加粗并解释。文中代码大多取自本仓库。</p></div>
+  <svg viewBox="0 0 340 290" role="img" aria-label="从硬件到人工智能的八层">
+    <g class="stars"><circle cx="0" cy="0" r="1.4" opacity="0.3"/><circle cx="97" cy="53" r="0.8" opacity="0.425"/><circle cx="194" cy="106" r="0.8" opacity="0.55"/><circle cx="291" cy="39" r="1.4" opacity="0.675"/><circle cx="48" cy="92" r="0.8" opacity="0.8"/><circle cx="145" cy="25" r="0.8" opacity="0.3"/><circle cx="242" cy="78" r="1.4" opacity="0.425"/><circle cx="339" cy="11" r="0.8" opacity="0.55"/><circle cx="96" cy="64" r="0.8" opacity="0.675"/><circle cx="193" cy="117" r="1.4" opacity="0.8"/><circle cx="290" cy="50" r="0.8" opacity="0.3"/><circle cx="47" cy="103" r="0.8" opacity="0.425"/><circle cx="144" cy="36" r="1.4" opacity="0.55"/><circle cx="241" cy="89" r="0.8" opacity="0.675"/><circle cx="338" cy="22" r="0.8" opacity="0.8"/><circle cx="95" cy="75" r="1.4" opacity="0.3"/><circle cx="192" cy="8" r="0.8" opacity="0.425"/><circle cx="289" cy="61" r="0.8" opacity="0.55"/><circle cx="46" cy="114" r="1.4" opacity="0.675"/><circle cx="143" cy="47" r="0.8" opacity="0.8"/><circle cx="240" cy="100" r="0.8" opacity="0.3"/><circle cx="337" cy="33" r="1.4" opacity="0.425"/><circle cx="94" cy="86" r="0.8" opacity="0.55"/><circle cx="191" cy="19" r="0.8" opacity="0.675"/><circle cx="288" cy="72" r="1.4" opacity="0.8"/><circle cx="45" cy="5" r="0.8" opacity="0.3"/></g>
+    <path class="aurora" d="M10 40 C 90 0, 160 80, 330 22"/><path class="aurora" d="M0 70 C 120 30, 210 100, 340 52" style="animation-delay:-4s"/>
+    <rect x="20" y="250" width="300" height="22" rx="11" class="s0"/><text x="170" y="265.5">硬件</text><rect x="31" y="223" width="278" height="22" rx="11" class="s1"/><text x="170" y="238.5">操作系统</text><rect x="42" y="196" width="256" height="22" rx="11" class="s2"/><text x="170" y="211.5">编程语言</text><rect x="53" y="169" width="234" height="22" rx="11" class="s3"/><text x="170" y="184.5">网页与框架</text><rect x="64" y="142" width="212" height="22" rx="11" class="s0"/><text x="170" y="157.5">前后端</text><rect x="75" y="115" width="190" height="22" rx="11" class="s1"/><text x="170" y="130.5">网络</text><rect x="86" y="88" width="168" height="22" rx="11" class="s2"/><text x="170" y="103.5">云与部署</text><rect x="97" y="61" width="146" height="22" rx="11" class="s3"/><text x="170" y="76.5">人工智能</text>
+  </svg>
+</header>
+<div class="wrap">
+  <nav class="index" aria-label="章节"></nav>
+  <article><hr/>
+<h2 id="目录">目录</h2>
+<ol start="0">
+<li><a href="#0-%E4%B8%80%E6%AC%A1%E8%AE%BF%E9%97%AE%E8%83%8C%E5%90%8E%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88">一次访问背后发生了什么</a></li>
+<li><a href="#1-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%80%E5%8F%B0%E5%8F%AA%E8%AE%A4-0-%E5%92%8C-1-%E7%9A%84%E6%9C%BA%E5%99%A8">计算机：一台只认 0 和 1 的机器</a></li>
+<li><a href="#2-%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E4%BA%BA%E5%92%8C%E6%9C%BA%E5%99%A8%E4%B9%8B%E9%97%B4%E7%9A%84%E7%BF%BB%E8%AF%91">编程语言：人和机器之间的翻译</a></li>
+<li><a href="#3-%E7%A8%8B%E5%BA%8F%E6%80%8E%E6%A0%B7%E8%BF%90%E8%A1%8C">程序怎样运行</a></li>
+<li><a href="#4-%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86%E4%B8%80%E5%88%87%E7%9A%84%E7%A8%8B%E5%BA%8F">操作系统：管理一切的程序</a></li>
+<li><a href="#5-%E7%BD%91%E9%A1%B5%E4%B8%89%E4%BB%B6%E5%A5%97htmlcssjavascript">网页三件套：HTML、CSS、JavaScript</a></li>
+<li><a href="#6-%E6%A1%86%E6%9E%B6react-%E4%B8%8E-nextjs">框架：React 与 Next.js</a></li>
+<li><a href="#7-%E5%89%8D%E7%AB%AF%E4%B8%8E%E5%90%8E%E7%AB%AF">前端与后端</a></li>
+<li><a href="#8-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C">计算机网络</a></li>
+<li><a href="#9-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8E%E4%BA%91">服务器与云</a></li>
+<li><a href="#10-%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E5%AE%89%E5%85%A8">数据库与安全</a></li>
+<li><a href="#11-git-%E4%B8%8E%E9%83%A8%E7%BD%B2">Git 与部署</a></li>
+<li><a href="#12-%E5%B7%A5%E7%A8%8B%E8%B4%A8%E9%87%8F%E5%8C%85%E7%B1%BB%E5%9E%8B%E6%B5%8B%E8%AF%95">工程质量：包、类型、测试</a></li>
+<li><a href="#13-%E5%A4%9A%E7%A7%8D%E8%AF%AD%E8%A8%80%E5%A6%82%E4%BD%95%E5%8D%8F%E4%BD%9C">多种语言如何协作</a></li>
+<li><a href="#14-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%BB%8E%E6%95%B0%E5%AD%97%E5%88%B0%E4%BC%9A%E5%86%99%E5%AD%97">人工智能：从数字到「会写字」</a></li>
+<li><a href="#15-%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%E4%B8%8E%E6%9C%AF%E8%AF%AD%E8%A1%A8">知识地图与术语表</a></li>
+</ol>
+<hr/>
+<h2 id="0-一次访问背后发生了什么">0. 一次访问背后发生了什么</h2>
+<p>在浏览器地址栏输入 <code>blog.yangplanet.top/writing</code>，按回车。不到一秒，页面出现。这一秒里：</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  A[你的浏览器] --&gt;|1 问：域名对应哪台机器？| B[DNS]
+  B --&gt;|2 答：一个 IP 地址| A
+  A --&gt;|3 加密连接 + 请求页面| C[Vercel 边缘节点]
+  C --&gt;|4 取已生成的页面 / 运行代码| D[Next.js 程序]
+  D --&gt;|5 需要数据时查询| E[(Supabase 数据库)]
+  E --&gt; D --&gt; C
+  C --&gt;|6 返回 HTML/CSS/JS| A
+  A --&gt;|7 解析、排版、绘制| F[屏幕上的页面]</pre></figure>
+<p>这张图里的每个方框，都是本讲义的一章。网站只是入口；读完后你会知道每一步「为什么这样设计」。</p>
+<div class="scroll"><table><thead><tr><th>步骤</th><th>涉及知识</th><th>章节</th></tr></thead><tbody><tr><td>浏览器把文字画到屏幕</td><td>HTML/CSS/JS、渲染</td><td>5</td></tr><tr><td>域名 → IP</td><td>DNS</td><td>8</td></tr><tr><td>加密传输</td><td>TCP、TLS、HTTPS</td><td>8</td></tr><tr><td>服务器生成页面</td><td>Next.js、Node.js、服务器</td><td>6、7、9</td></tr><tr><td>读取文章</td><td>数据库、SQL</td><td>10</td></tr><tr><td>代码如何上线</td><td>Git、CI/CD</td><td>11</td></tr></tbody></table></div>
+<hr/>
+<h2 id="1-计算机一台只认-0-和-1-的机器">1. 计算机：一台只认 0 和 1 的机器</h2>
+<h3 id="11-为什么是二进制">1.1 为什么是二进制</h3>
+<p>计算机由数十亿个<strong>晶体管</strong>组成。晶体管是一个电控开关：通电 / 断电，只有两种状态。用 1 和 0 表示这两种状态，就是<strong>二进制</strong>。</p>
+<ul>
+<li>一个 0 或 1 叫 <strong>位（bit）</strong>。</li>
+<li>8 位叫 <strong>字节（byte）</strong>，能表示 2⁸ = 256 种情况。</li>
+<li>1 KB ≈ 1000 字节，1 MB ≈ 100 万字节，1 GB ≈ 10 亿字节。</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>十进制</th><th>二进制</th><th>十六进制</th></tr></thead><tbody><tr><td>0</td><td>0000 0000</td><td>00</td></tr><tr><td>5</td><td>0000 0101</td><td>05</td></tr><tr><td>255</td><td>1111 1111</td><td>FF</td></tr></tbody></table></div>
+<p><strong>十六进制</strong>（0–9、A–F）是二进制的简写：每 4 位正好对应 1 个十六进制数字。CSS 里的颜色 <code>#FFFFFF</code>（白）就是三个字节：红 255、绿 255、蓝 255。</p>
+<h3 id="12-一切都是数字">1.2 一切都是数字</h3>
+<div class="scroll"><table><thead><tr><th>东西</th><th>如何变成数字</th></tr></thead><tbody><tr><td>文字</td><td>每个字符一个编号（编码）</td></tr><tr><td>颜色</td><td>红、绿、蓝三个 0–255 的数</td></tr><tr><td>图片</td><td>由像素组成，每个像素一个颜色</td></tr><tr><td>声音</td><td>每秒采样几万次空气振动的强度</td></tr><tr><td>程序</td><td>一串指令，每条指令也是数字</td></tr></tbody></table></div>
+<p><strong>文字编码</strong>：<strong>Unicode</strong> 给世界上几乎所有字符一个编号，比如「星」是 U+661F。<strong>UTF-8</strong> 规定这个编号怎样存成字节：英文 1 字节，汉字通常 3 字节。</p>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>&quot;星&quot;  →  Unicode 编号 0x661F  →  UTF-8 字节 E6 98 9F</code></pre></div>
+<p>本站 <code>poetry/src/text.c</code> 写诗前的第一步，就是把 UTF-8 字节解码成字符编号——机器处理文字，本质是处理数字。</p>
+<h3 id="13-计算机的组成">1.3 计算机的组成</h3>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  CPU[CPU 处理器&lt;br/&gt;做计算] &lt;--&gt; RAM[内存 RAM&lt;br/&gt;快、断电即失]
+  RAM &lt;--&gt; Disk[硬盘 SSD&lt;br/&gt;慢、永久保存]
+  CPU &lt;--&gt; GPU[GPU 显卡&lt;br/&gt;大量并行计算]
+  IO[键盘 / 屏幕 / 网卡] &lt;--&gt; CPU</pre></figure>
+<div class="scroll"><table><thead><tr><th>部件</th><th>作用</th><th>类比</th></tr></thead><tbody><tr><td><strong>CPU</strong>（中央处理器）</td><td>一条条执行指令：加法、比较、跳转</td><td>厨师</td></tr><tr><td><strong>内存</strong>（RAM）</td><td>存正在用的数据，速度快，断电清空</td><td>操作台</td></tr><tr><td><strong>硬盘</strong>（SSD）</td><td>长期保存文件，速度慢</td><td>冰箱</td></tr><tr><td><strong>GPU</strong>（图形处理器）</td><td>成千上万个小核同时算简单题</td><td>一群帮厨</td></tr><tr><td><strong>网卡</strong></td><td>与其他计算机交换数据</td><td>送餐员</td></tr></tbody></table></div>
+<p>速度差距很大：CPU 读内存约 100 纳秒，读 SSD 约 100 微秒（慢 1000 倍），跨洋网络往返约 150 毫秒（再慢 1000 倍）。<strong>后面很多设计（缓存、CDN、预加载）都是为了躲开慢的那一层。</strong></p>
+<h3 id="14-cpu-怎样工作">1.4 CPU 怎样工作</h3>
+<p>CPU 只会做极简单的事，但每秒做几十亿次。它反复执行一个循环：</p>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>取指令 → 解码（这条要做什么） → 执行 → 写回结果 → 下一条</code></pre></div>
+<p>一条 <strong>机器指令</strong> 可能是「把内存某处的数放进寄存器」「两个寄存器相加」「如果结果为 0，跳到某处」。<strong>寄存器</strong>是 CPU 内部极少量、极快的存储格子。</p>
+<p>所有复杂软件——浏览器、数据库、AI——最终都被拆成这样的指令。</p>
+<hr/>
+<h2 id="2-编程语言人和机器之间的翻译">2. 编程语言：人和机器之间的翻译</h2>
+<h3 id="21-从机器码到高级语言">2.1 从机器码到高级语言</h3>
+<p>直接写 0 和 1 太难，于是有了一层层抽象：</p>
+<div class="scroll"><table><thead><tr><th>层级</th><th>例子</th><th>特点</th></tr></thead><tbody><tr><td>机器码</td><td><code>10110000 01100001</code></td><td>CPU 直接执行，人几乎无法读写</td></tr><tr><td>汇编</td><td><code>mov al, 0x61</code></td><td>机器码的助记符，一条对一条</td></tr><tr><td>系统语言</td><td>C、Rust</td><td>接近硬件，快，需要自己管理内存</td></tr><tr><td>应用语言</td><td>Java、Go、C#</td><td>自动管理内存，适合大型服务</td></tr><tr><td>脚本语言</td><td>Python、JavaScript</td><td>写得快，生态丰富</td></tr><tr><td>声明式语言</td><td>SQL、HTML、CSS</td><td>描述「要什么」，不写「怎么做」</td></tr></tbody></table></div>
+<p><strong>抽象</strong>：隐藏细节，只暴露需要的部分。你开车不需要懂发动机，写 Python 也不需要知道寄存器。</p>
+<h3 id="22-编译与解释">2.2 编译与解释</h3>
+<p>CPU 只懂机器码，所以高级语言必须被翻译。翻译有两种方式：</p>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+  subgraph 编译
+    S1[源代码 .c] --&gt; C1[编译器] --&gt; B1[可执行文件&lt;br/&gt;机器码] --&gt; R1[直接运行]
+  end
+  subgraph 解释
+    S2[源代码 .py] --&gt; I2[解释器&lt;br/&gt;边读边执行] --&gt; R2[运行]
+  end</pre></figure>
+<div class="scroll"><table><thead><tr><th></th><th>编译型</th><th>解释型</th></tr></thead><tbody><tr><td>比喻</td><td>整本书译好再出版</td><td>同声传译</td></tr><tr><td>何时翻译</td><td>运行之前一次性</td><td>运行时逐句</td></tr><tr><td>速度</td><td>快</td><td>较慢</td></tr><tr><td>出错发现</td><td>编译时就能发现很多错误</td><td>运行到那一行才报错</td></tr><tr><td>代表</td><td>C、C++、Rust、Go</td><td>Python、Ruby、早期 JavaScript</td></tr></tbody></table></div>
+<p>现代语言常常混合：</p>
+<ul>
+<li><strong>JIT（即时编译）</strong>：JavaScript 引擎 V8 先解释执行，发现某段代码被反复运行，就当场把它编译成机器码。兼得启动快和运行快。</li>
+<li><strong>字节码</strong>：Java、Python 先编译成一种中间格式，再由<strong>虚拟机</strong>执行。</li>
+<li><strong>转译（transpile）</strong>：把一种高级语言翻成另一种。TypeScript → JavaScript 就是转译。</li>
+</ul>
+<p>本站两种都有：</p>
+<div class="code"><span class="lang">bash</span><button type="button" class="copy">复制</button><pre><code># 编译：C 程序 → 机器码
+cc -std=c11 -O2 poetry/src/*.c -o poetry/build/poetry
+
+# 解释 / JIT：Node.js 直接运行 JavaScript
+node scripts/check-content.mjs</code></pre></div>
+<h3 id="23-本站用到的语言">2.3 本站用到的语言</h3>
+<p>打开仓库，你会发现一个「个人网站」里有 9 种语言：</p>
+<div class="scroll"><table><thead><tr><th>语言</th><th>文件</th><th>在本站做什么</th><th>类型</th></tr></thead><tbody><tr><td>TypeScript / TSX</td><td><code>src/**/*.ts(x)</code></td><td>页面、组件、接口——主体</td><td>带类型的 JS</td></tr><tr><td>JavaScript</td><td><code>scripts/*.mjs</code></td><td>小工具脚本</td><td>解释 + JIT</td></tr><tr><td>CSS</td><td><code>src/app/*.css</code></td><td>外观、动画</td><td>声明式样式</td></tr><tr><td>HTML</td><td>由 TSX 生成</td><td>页面结构</td><td>标记语言</td></tr><tr><td>SQL</td><td><code>supabase/migrations/*.sql</code></td><td>建表、权限</td><td>声明式查询</td></tr><tr><td>C</td><td><code>poetry/src/*.c</code></td><td>写诗模型</td><td>编译型</td></tr><tr><td>Makefile</td><td><code>poetry/Makefile</code></td><td>描述如何编译 C</td><td>构建脚本</td></tr><tr><td>JSON</td><td><code>content/media.json</code> 等</td><td>数据交换</td><td>数据格式</td></tr><tr><td>Markdown</td><td><code>content/articles/*.md</code></td><td>文章，本讲义</td><td>轻量标记</td></tr></tbody></table></div>
+<h3 id="24-怎样选语言">2.4 怎样选语言</h3>
+<p>没有最好的语言，只有最合适的。</p>
+<div class="scroll"><table><thead><tr><th>需求</th><th>常见选择</th><th>原因</th></tr></thead><tbody><tr><td>网页交互</td><td>JavaScript / TypeScript</td><td>浏览器只原生执行 JS（和 WebAssembly）</td></tr><tr><td>网站后端</td><td>TypeScript、Python、Go、Java</td><td>生态、团队熟悉度</td></tr><tr><td>数据分析、AI</td><td>Python</td><td>库最多（NumPy、PyTorch）</td></tr><tr><td>操作系统、嵌入式</td><td>C、Rust</td><td>贴近硬件、无额外开销</td></tr><tr><td>高性能计算</td><td>C++、CUDA</td><td>速度</td></tr><tr><td>iOS / Android</td><td>Swift / Kotlin</td><td>平台官方</td></tr><tr><td>查数据</td><td>SQL</td><td>数据库的通用语言</td></tr></tbody></table></div>
+<p>本站选 TypeScript 全栈：前端、后端一种语言，类型检查减少错误。写诗模型选 C：为了贴近底层、看清每一步计算。</p>
+<h3 id="25-同一件事不同语言">2.5 同一件事，不同语言</h3>
+<p>「把 1 到 100 相加」：</p>
+<div class="code"><span class="lang">c</span><button type="button" class="copy">复制</button><pre><code>// C：要声明类型，编译后运行
+#include &lt;stdio.h&gt;
+int main(void) {
+    int sum = 0;
+    for (int i = 1; i &lt;= 100; i++) sum += i;
+    printf(&quot;%d\n&quot;, sum);
+    return 0;
+}</code></pre></div>
+<div class="code"><span class="lang">python</span><button type="button" class="copy">复制</button><pre><code># Python：简洁，解释执行
+print(sum(range(1, 101)))</code></pre></div>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>// TypeScript：类型标注 + 函数式写法
+const sum: number = Array.from({ length: 100 }, (_, i) =&gt; i + 1).reduce((a, b) =&gt; a + b, 0);
+console.log(sum);</code></pre></div>
+<div class="code"><span class="lang">sql</span><button type="button" class="copy">复制</button><pre><code>-- SQL：不写循环，只描述结果
+select sum(n) from generate_series(1, 100) as n;</code></pre></div>
+<p>结果都是 5050。差别在于：你需要告诉机器多少细节。</p>
+<hr/>
+<h2 id="3-程序怎样运行">3. 程序怎样运行</h2>
+<h3 id="31-程序的基本元素">3.1 程序的基本元素</h3>
+<p>无论哪种语言，核心概念都相同：</p>
+<div class="scroll"><table><thead><tr><th>概念</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td><strong>变量</strong></td><td>有名字的存储格子</td><td><code>let count = 0</code></td></tr><tr><td><strong>类型</strong></td><td>数据是什么种类</td><td>数字、字符串、布尔值</td></tr><tr><td><strong>条件</strong></td><td>根据情况走不同分支</td><td><code>if (kg === null) ...</code></td></tr><tr><td><strong>循环</strong></td><td>重复执行</td><td><code>for (...)</code></td></tr><tr><td><strong>函数</strong></td><td>打包好、可复用的一段逻辑</td><td><code>weightInput(data)</code></td></tr><tr><td><strong>数据结构</strong></td><td>组织数据的方式</td><td>数组、对象、表</td></tr></tbody></table></div>
+<p>本站真实例子——校验体重输入（<code>src/lib/fitness.ts</code>）：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>export function weightInput(input: unknown) {
+  const data = record(input);
+  const day = typeof data.day === &quot;string&quot; ? data.day : &quot;&quot;;
+  if (!isDay(day)) throw new InputError(&quot;日期格式不正确。&quot;);   // 条件 + 报错
+  const kg = number(data, &quot;kg&quot;, &quot;体重（kg）&quot;, 20, 300);          // 只接受 20–300
+  return { day, kg: kg === null ? null : Math.round(kg * 100) / 100 };
+}</code></pre></div>
+<h3 id="32-算法与复杂度">3.2 算法与复杂度</h3>
+<p><strong>算法</strong>：解决问题的明确步骤。写诗模型的抽样（<code>poetry/src/model.c</code>）：</p>
+<div class="code"><span class="lang">c</span><button type="button" class="copy">复制</button><pre><code>/* 把 [0,1) 按概率切成小段，随机扔一个点，落在哪段就选哪个字 */
+double r = rng_uniform(rng);
+double cumulative = 0.0;
+for (int j = 0; j &lt; count; j++) {
+    cumulative += probs[j];
+    if (r &lt; cumulative) return j;
+}</code></pre></div>
+<p><strong>时间复杂度</strong>描述「数据变多时，耗时怎样增长」，用 <strong>O(·)</strong> 表示：</p>
+<div class="scroll"><table><thead><tr><th>复杂度</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td>O(1)</td><td>与数据量无关</td><td>按编号取数组元素</td></tr><tr><td>O(log n)</td><td>数据翻倍，只多一步</td><td>二分查找、数据库索引</td></tr><tr><td>O(n)</td><td>线性增长</td><td>上面的抽样循环</td></tr><tr><td>O(n²)</td><td>平方增长</td><td>两两比较所有元素</td></tr></tbody></table></div>
+<p>数据库为 <code>started_at</code> 建<strong>索引</strong>（第 10 章），就是把 O(n) 的查找变成 O(log n)。</p>
+<h3 id="33-内存栈与堆">3.3 内存：栈与堆</h3>
+<p>程序运行时，内存分区使用：</p>
+<div class="scroll"><table><thead><tr><th>区域</th><th>存什么</th><th>特点</th></tr></thead><tbody><tr><td><strong>栈</strong>（stack）</td><td>函数的局部变量</td><td>自动分配、自动释放，快</td></tr><tr><td><strong>堆</strong>（heap）</td><td>大小不定、长期存在的数据</td><td>需要管理</td></tr></tbody></table></div>
+<ul>
+<li>C 语言：用 <code>malloc</code> 申请堆内存，用 <code>free</code> 归还。忘了归还叫<strong>内存泄漏</strong>，归还后再用叫<strong>悬垂指针</strong>——许多安全漏洞的来源。</li>
+<li>JavaScript、Python：<strong>垃圾回收（GC）</strong> 自动找出不再使用的数据并释放。方便，代价是偶尔的停顿。</li>
+<li>Rust：编译器在编译时检查所有权，既不需要 GC，也不怕泄漏。</li>
+</ul>
+<h3 id="34-同步与异步">3.4 同步与异步</h3>
+<p>网络请求要等上百毫秒。如果程序原地等，界面就会卡死。JavaScript 的方案是<strong>事件循环</strong>：发出请求后先去做别的，结果回来时再接着处理。</p>
+<figure class="diagram"><pre class="mermaid">sequenceDiagram
+  participant 代码
+  participant 事件循环
+  participant 网络
+  代码-&gt;&gt;网络: fetch(&quot;/poetry/lines.json&quot;)
+  代码-&gt;&gt;事件循环: 先去处理别的（点击、动画）
+  网络--&gt;&gt;事件循环: 数据到了
+  事件循环-&gt;&gt;代码: 从 await 处继续</pre></figure>
+<p>本站 <code>src/components/lab/poetry.tsx</code>：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>async function write() {
+  batch.current ??= fetch(&quot;/poetry/lines.json&quot;).then(r =&gt; r.json()); // 只下载一次
+  const pool = (await batch.current).orders[&quot;2&quot;];                      // await：等结果，但不卡界面
+}</code></pre></div>
+<p><code>async/await</code> 让异步代码读起来像顺序代码。</p>
+<hr/>
+<h2 id="4-操作系统管理一切的程序">4. 操作系统：管理一切的程序</h2>
+<h3 id="41-为什么需要操作系统">4.1 为什么需要操作系统</h3>
+<p>一台电脑上同时运行浏览器、编辑器、音乐。谁用 CPU？内存怎么分？文件存哪？<strong>操作系统（OS）</strong> 就是负责分配和隔离的「管家」。</p>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+  App[应用程序&lt;br/&gt;浏览器 / VS Code / Node.js] --&gt; SC[系统调用]
+  SC --&gt; K[内核 Kernel]
+  K --&gt; HW[硬件 CPU · 内存 · 硬盘 · 网卡]</pre></figure>
+<div class="scroll"><table><thead><tr><th>职责</th><th>说明</th></tr></thead><tbody><tr><td><strong>进程管理</strong></td><td>每个运行中的程序是一个进程，OS 轮流给它们分配 CPU 时间（每次几毫秒，快到像同时运行）</td></tr><tr><td><strong>内存管理</strong></td><td>每个进程有自己的虚拟地址空间，互相看不见，一个崩溃不影响别人</td></tr><tr><td><strong>文件系统</strong></td><td>把硬盘上的字节组织成文件和文件夹</td></tr><tr><td><strong>设备驱动</strong></td><td>统一操作各种硬件</td></tr><tr><td><strong>权限</strong></td><td>谁能读写哪个文件</td></tr></tbody></table></div>
+<p><strong>内核</strong>是 OS 的核心，拥有最高权限。普通程序要读文件、发网络包，都要通过<strong>系统调用</strong>请内核代办。</p>
+<p>常见系统：macOS 与 Linux 同属 Unix 家族；Windows 另成一系；绝大多数服务器跑 Linux。</p>
+<h3 id="42-进程与线程">4.2 进程与线程</h3>
+<ul>
+<li><strong>进程</strong>：一个运行中的程序，拥有独立内存。运行 <code>npm run dev</code> 就启动了一个 Node.js 进程。</li>
+<li><strong>线程</strong>：进程内的执行流，共享同一份内存。浏览器用多个线程分别负责解析、绘制、运行 JS。</li>
+</ul>
+<h3 id="43-终端与-shell">4.3 终端与 Shell</h3>
+<p><strong>终端</strong>是输入文字命令的窗口，<strong>Shell</strong>（如 zsh、bash）是解释这些命令的程序。</p>
+<div class="code"><span class="lang">bash</span><button type="button" class="copy">复制</button><pre><code>cd ~/Documents/personal-website   # 进入目录
+ls                                # 列出文件
+npm run dev                       # 启动开发服务器
+cat package.json                  # 查看文件内容</code></pre></div>
+<p>图形界面适合浏览，命令行适合自动化：命令能写进脚本反复执行，这是第 11 章自动部署的基础。</p>
+<h3 id="44-文件路径与环境变量">4.4 文件、路径与环境变量</h3>
+<ul>
+<li><strong>路径</strong>：<code>/Users/.../personal-website/src/app/layout.tsx</code>，从根目录 <code>/</code> 一层层往下。</li>
+<li><strong>环境变量</strong>：OS 给进程的一组「键=值」配置。本站把数据库地址放在 <code>.env.local</code>：</li>
+</ul>
+<div class="code"><span class="lang">dotenv</span><button type="button" class="copy">复制</button><pre><code>NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...</code></pre></div>
+<p>为什么不写进代码？代码会公开到仓库；配置因环境（本机 / 线上）而不同。<strong>代码与配置分离</strong>是工程常识。<code>.env.local</code> 被写进 <code>.gitignore</code>，不会上传。</p>
+<hr/>
+<h2 id="5-网页三件套htmlcssjavascript">5. 网页三件套：HTML、CSS、JavaScript</h2>
+<p>浏览器只认三种东西，各管一件事：</p>
+<div class="scroll"><table><thead><tr><th>语言</th><th>管什么</th><th>类比</th></tr></thead><tbody><tr><td><strong>HTML</strong></td><td>结构与内容</td><td>房子的骨架</td></tr><tr><td><strong>CSS</strong></td><td>外观</td><td>装修</td></tr><tr><td><strong>JavaScript</strong></td><td>行为、交互</td><td>水电</td></tr></tbody></table></div>
+<h3 id="51-html结构">5.1 HTML：结构</h3>
+<p>HTML 用<strong>标签</strong>标出每段内容的身份：</p>
+<div class="code"><span class="lang">html</span><button type="button" class="copy">复制</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+  &lt;head&gt;
+    &lt;title&gt;星球的极夜&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;article&gt;
+      &lt;h1&gt;简单规则之后，世界开始生长&lt;/h1&gt;
+      &lt;p&gt;生命游戏没有传统意义上的玩家。&lt;/p&gt;
+      &lt;a href=&quot;/writing&quot;&gt;← 返回全部文字&lt;/a&gt;
+    &lt;/article&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p><code>&lt;h1&gt;</code> 是标题，<code>&lt;p&gt;</code> 是段落，<code>&lt;a&gt;</code> 是链接。用对标签叫<strong>语义化</strong>：读屏软件、搜索引擎靠它理解页面。</p>
+<h3 id="52-css样式">5.2 CSS：样式</h3>
+<p>CSS 由「<strong>选择器</strong> + 规则」组成：</p>
+<div class="code"><span class="lang">css</span><button type="button" class="copy">复制</button><pre><code>:root { --round: &quot;Resource Han Rounded&quot;, sans-serif; }  /* 变量 */
+body  { font-family: var(--round); background: #000; color: #fff; }
+.poetry-line { font-size: 1.25rem; line-height: 1.8; }
+@media (max-width: 640px) { .poetry-line { font-size: 1rem; } }  /* 小屏幕 */</code></pre></div>
+<ul>
+<li><strong>CSS 变量</strong>：本站所有文字统一用 <code>var(--round)</code> 圆体。</li>
+<li><strong>媒体查询</strong>：屏幕窄时换一套规则，这叫<strong>响应式设计</strong>。</li>
+<li><strong>Tailwind CSS</strong>：把常用规则做成短类名（<code>flex</code>、<code>p-4</code>），直接写在 HTML 上。</li>
+</ul>
+<p><strong>字体分片</strong>：中文字体有上万字，整包几十 MB。本站把圆体切成 <code>public/fonts/resource-rounded/400-0.woff2 … 400-58.woff2</code> 等几十片，浏览器只下载页面实际用到的字所在的那几片。</p>
+<h3 id="53-javascript交互">5.3 JavaScript：交互</h3>
+<div class="code"><span class="lang">js</span><button type="button" class="copy">复制</button><pre><code>const button = document.querySelector(&quot;button&quot;);
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  document.querySelector(&quot;.poetry-line&quot;).textContent = &quot;新的一句&quot;;
+});</code></pre></div>
+<p>浏览器把 HTML 解析成一棵树，叫 <strong>DOM</strong>（文档对象模型）。JS 通过修改 DOM 来改变页面。</p>
+<h3 id="54-浏览器怎样画出页面">5.4 浏览器怎样画出页面</h3>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  H[HTML] --&gt; DOM[DOM 树]
+  C[CSS] --&gt; CSSOM[样式树]
+  DOM --&gt; RT[渲染树]
+  CSSOM --&gt; RT
+  RT --&gt; L[布局&lt;br/&gt;算位置大小] --&gt; P[绘制&lt;br/&gt;填像素] --&gt; CP[合成&lt;br/&gt;图层叠加] --&gt; S[屏幕]
+  JS[JavaScript] -.修改.-&gt; DOM</pre></figure>
+<p><strong>性能要点</strong>：改宽高会触发重新布局，代价高；只改 <code>transform</code>、<code>opacity</code> 只需重新合成，可交给 GPU，很便宜。本站相册封面的滚动入场动画就专门改成了「只动 transform/opacity」，以保持流畅（见提交记录 3c65123）。</p>
+<hr/>
+<h2 id="6-框架react-与-nextjs">6. 框架：React 与 Next.js</h2>
+<h3 id="61-为什么需要框架">6.1 为什么需要框架</h3>
+<p>页面一复杂，手动改 DOM 就会失控：一个数据变了，要记得更新五处界面。<strong>框架</strong>提供一套约定和工具，把重复问题统一解决。</p>
+<div class="scroll"><table><thead><tr><th>层次</th><th>名称</th><th>解决什么</th></tr></thead><tbody><tr><td><strong>库</strong>（library）</td><td>React</td><td>你调用它：描述界面</td></tr><tr><td><strong>框架</strong>（framework）</td><td>Next.js</td><td>它调用你：路由、渲染、构建、部署都按它的规则</td></tr></tbody></table></div>
+<h3 id="62-react界面--函数数据">6.2 React：界面 = 函数(数据)</h3>
+<p>React 的核心思想：<strong>界面是数据的函数</strong>。你只描述「数据是这样时，界面长这样」，数据变了 React 自动更新 DOM。</p>
+<ul>
+<li><strong>组件</strong>：返回界面的函数，可以像积木一样组合。</li>
+<li><strong>JSX / TSX</strong>：在 JS 里写类似 HTML 的语法。</li>
+<li><strong>状态（state）</strong>：组件记住的、会变化的数据。</li>
+</ul>
+<p>本站写诗组件（精简）：</p>
+<div class="code"><span class="lang">tsx</span><button type="button" class="copy">复制</button><pre><code>&quot;use client&quot;;                                   // 这个组件在浏览器运行
+import { useState } from &quot;react&quot;;
+
+export function Poetry() {
+  const [line, setLine] = useState&lt;string | null&gt;(null);   // 状态
+  async function write() {
+    const data = await fetch(&quot;/poetry/lines.json&quot;).then(r =&gt; r.json());
+    const pool = data.orders[&quot;2&quot;];
+    setLine(pool[Math.floor(Math.random() * pool.length)].text); // 改状态 → 界面自动刷新
+  }
+  return (
+    &lt;section&gt;
+      &lt;p&gt;{line ?? &quot;……&quot;}&lt;/p&gt;
+      &lt;button onClick={write}&gt;写一句&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+<h3 id="63-nextjs文件即路由">6.3 Next.js：文件即路由</h3>
+<p>Next.js 在 React 之上加了：路由、服务端渲染、接口、构建优化。<strong>文件夹结构就是网址结构</strong>：</p>
+<div class="scroll"><table><thead><tr><th>文件</th><th>网址</th></tr></thead><tbody><tr><td><code>src/app/[lang]/page.tsx</code></td><td><code>/</code></td></tr><tr><td><code>src/app/[lang]/writing/page.tsx</code></td><td><code>/writing</code></td></tr><tr><td><code>src/app/[lang]/writing/[slug]/page.tsx</code></td><td><code>/writing/simple-rules</code></td></tr><tr><td><code>src/app/api/mailbox/route.ts</code></td><td><code>/api/mailbox</code>（接口）</td></tr></tbody></table></div>
+<p>方括号 <code>[slug]</code> 是<strong>动态段</strong>：一个文件服务所有文章，<code>slug</code> 是网址里那段文字。</p>
+<p>文章页（精简）：</p>
+<div class="code"><span class="lang">tsx</span><button type="button" class="copy">复制</button><pre><code>export default async function Article({ params }) {
+  const { slug } = await params;
+  const articles = await getPublishedArticles();       // 在服务器上读数据
+  const article = articles.find(a =&gt; a.slug === slug);
+  if (!article) notFound();                             // 404
+  return &lt;article&gt;&lt;h1&gt;{article.title}&lt;/h1&gt;&lt;ArticleBody body={article.body} /&gt;&lt;/article&gt;;
+}</code></pre></div>
+<h3 id="64-页面在哪里生成">6.4 页面在哪里生成</h3>
+<p>同一个页面可以在不同时间、不同地点生成：</p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>何时生成</th><th>适合</th><th>本站</th></tr></thead><tbody><tr><td><strong>静态生成 SSG</strong></td><td>构建时</td><td>内容少变</td><td>各栏目页，中英文各生成一份</td></tr><tr><td><strong>服务端渲染 SSR</strong></td><td>每次请求时</td><td>个性化、实时</td><td>后台 <code>/admin</code></td></tr><tr><td><strong>客户端渲染 CSR</strong></td><td>在浏览器里</td><td>强交互</td><td>写诗、生命游戏</td></tr><tr><td><strong>增量缓存</strong></td><td>首次生成后缓存一段时间</td><td>内容会更新</td><td>公开文章列表</td></tr></tbody></table></div>
+<p>Next.js 把组件分成两类：</p>
+<div class="scroll"><table><thead><tr><th></th><th>服务端组件（默认）</th><th>客户端组件（<code>&quot;use client&quot;</code>）</th></tr></thead><tbody><tr><td>在哪运行</td><td>服务器</td><td>浏览器</td></tr><tr><td>能做什么</td><td>读数据库、读文件</td><td>响应点击、使用状态</td></tr><tr><td>是否发给浏览器</td><td>只发结果 HTML</td><td>连代码一起发</td></tr></tbody></table></div>
+<p>原则：能放服务器就放服务器，浏览器下载的 JS 越少，页面越快。</p>
+<h3 id="65-中英双语怎么做">6.5 中英双语怎么做</h3>
+<p><code>next.config.ts</code> 用**重写（rewrite）**规则：地址保持 <code>/writing</code>，按 cookie 悄悄取 <code>/zh/writing</code> 或 <code>/en/writing</code>：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>const choices = [
+  [[{ type: &quot;cookie&quot;, key: &quot;site-lang&quot;, value: &quot;en&quot; }], &quot;en&quot;],
+  [[{ type: &quot;cookie&quot;, key: &quot;site-lang&quot;, value: &quot;zh&quot; }], &quot;zh&quot;],
+  [[], &quot;en&quot;],                                  // 默认英文
+];</code></pre></div>
+<p><strong>cookie</strong>：服务器让浏览器保存的小段文字，之后每次请求都带上，用来记住语言、登录状态等。</p>
+<hr/>
+<h2 id="7-前端与后端">7. 前端与后端</h2>
+<h3 id="71-分工">7.1 分工</h3>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  subgraph 前端 · 浏览器
+    UI[页面 · 按钮 · 表单]
+  end
+  subgraph 后端 · 服务器
+    API[接口 API] --&gt; Logic[校验 · 权限 · 业务逻辑]
+  end
+  subgraph 数据层
+    DB[(数据库)]
+    Store[(文件存储)]
+  end
+  UI --&gt;|HTTP 请求 JSON| API
+  API --&gt;|JSON 响应| UI
+  Logic --&gt; DB
+  Logic --&gt; Store</pre></figure>
+<div class="scroll"><table><thead><tr><th></th><th>前端</th><th>后端</th></tr></thead><tbody><tr><td>运行在</td><td>用户的浏览器</td><td>服务器</td></tr><tr><td>关心</td><td>好看、好用、快</td><td>正确、安全、可靠</td></tr><tr><td>能否信任</td><td><strong>不能</strong>——用户可以随意修改</td><td>可以——代码在你手里</td></tr><tr><td>本站</td><td><code>src/components/</code></td><td><code>src/app/api/</code>、<code>src/lib/</code></td></tr></tbody></table></div>
+<p><strong>核心原则：永远不要信任前端传来的数据。</strong> 前端的输入框限制只是体验，真正的校验必须在后端。</p>
+<h3 id="72-api-与-http">7.2 API 与 HTTP</h3>
+<p><strong>API</strong>（应用程序接口）：程序之间约定好的对话方式。网站 API 一般基于 <strong>HTTP</strong>：</p>
+<div class="code"><span class="lang">http</span><button type="button" class="copy">复制</button><pre><code>PUT /api/admin/fitness/weights HTTP/1.1
+Content-Type: application/json
+
+{&quot;day&quot;: &quot;2026-12-01&quot;, &quot;kg&quot;: 60.5}</code></pre></div>
+<div class="scroll"><table><thead><tr><th>HTTP 方法</th><th>含义</th><th>本站例子</th></tr></thead><tbody><tr><td>GET</td><td>读取</td><td>打开文章</td></tr><tr><td>POST</td><td>新建</td><td>信箱发一条新留言</td></tr><tr><td>PUT</td><td>整体替换</td><td>保存当天体重</td></tr><tr><td>PATCH</td><td>部分修改</td><td>改文章标题</td></tr><tr><td>DELETE</td><td>删除</td><td>删除一条运动记录</td></tr></tbody></table></div>
+<p>响应带一个<strong>状态码</strong>：</p>
+<div class="scroll"><table><thead><tr><th>状态码</th><th>含义</th></tr></thead><tbody><tr><td>200</td><td>成功</td></tr><tr><td>301 / 308</td><td>永久搬家，去新地址</td></tr><tr><td>400</td><td>你发的数据有问题</td></tr><tr><td>401</td><td>没登录</td></tr><tr><td>403</td><td>登录了但没权限</td></tr><tr><td>404</td><td>不存在</td></tr><tr><td>500</td><td>服务器出错</td></tr></tbody></table></div>
+<p><strong>JSON</strong> 是前后端交换数据的通用格式：</p>
+<div class="code"><span class="lang">json</span><button type="button" class="copy">复制</button><pre><code>{ &quot;weight&quot;: { &quot;day&quot;: &quot;2026-12-01&quot;, &quot;kg&quot;: 60.5 } }</code></pre></div>
+<h3 id="73-一个真实接口的完整流程">7.3 一个真实接口的完整流程</h3>
+<p><code>src/app/api/admin/fitness/weights/route.ts</code>：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>export async function PUT(request: NextRequest) {
+  try {
+    checkOrigin(request);                         // 1. 请求来自本站吗（防跨站伪造）
+    const { client } = await requireAdmin();      // 2. 是博主本人吗
+    const { day, kg } = weightInput(await request.json()); // 3. 数据合法吗
+    const { data, error } = await client
+      .from(&quot;site_fitness_weights&quot;)
+      .upsert({ day, kg }, { onConflict: &quot;day&quot; }) // 4. 写库：当天已有就覆盖
+      .select(&quot;day,kg&quot;).single();
+    if (error) databaseError(error.code);
+    return json({ weight: toWeight(data), day }); // 5. 返回结果
+  } catch (error) { return fail(error); }         // 任何一步失败 → 统一错误响应
+}</code></pre></div>
+<p><strong>来源 → 身份 → 数据 → 存储 → 响应</strong>，几乎所有后端接口都是这五步。</p>
+<h3 id="74-proxy请求的门卫">7.4 Proxy：请求的门卫</h3>
+<p><code>src/proxy.ts</code> 在请求到达页面之前运行（Next.js 16 起叫 proxy，旧版叫 middleware）：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>export async function proxy(request) {
+  // 访问 /admin 等私有路径但没登录 → 跳去登录页
+  if (ownerPath(request.nextUrl.pathname) &amp;&amp; !loggedIn) {
+    return NextResponse.redirect(new URL(&quot;/sign-in&quot;, request.url));
+  }
+  return NextResponse.next();       // 放行
+}</code></pre></div>
+<hr/>
+<h2 id="8-计算机网络">8. 计算机网络</h2>
+<h3 id="81-分层模型">8.1 分层模型</h3>
+<p>网络通信太复杂，于是分层，每层只关心自己的事：</p>
+<div class="scroll"><table><thead><tr><th>层</th><th>协议</th><th>解决什么</th><th>类比：寄信</th></tr></thead><tbody><tr><td>应用层</td><td>HTTP、DNS</td><td>说什么内容</td><td>信的内容</td></tr><tr><td>安全层</td><td>TLS</td><td>防偷看、防篡改</td><td>密封信封</td></tr><tr><td>传输层</td><td>TCP、UDP</td><td>可靠送达、对应哪个程序</td><td>挂号、收件人</td></tr><tr><td>网络层</td><td>IP</td><td>跨网络找路</td><td>邮编地址</td></tr><tr><td>链路 / 物理层</td><td>Wi-Fi、以太网、光纤</td><td>相邻设备间传比特</td><td>卡车、飞机</td></tr></tbody></table></div>
+<p>发送时每层加一个「信封」，接收时每层拆一个。</p>
+<h3 id="82-ip-与-dns">8.2 IP 与 DNS</h3>
+<ul>
+<li><strong>IP 地址</strong>：网络上每台机器的编号，如 <code>76.76.21.21</code>（IPv4），或更长的 IPv6。</li>
+<li><strong>域名</strong>：人类好记的名字，如 <code>blog.yangplanet.top</code>。</li>
+<li><strong>DNS</strong>：把域名翻译成 IP 的全球分布式「电话簿」。</li>
+</ul>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  B[浏览器] --&gt;|blog.yangplanet.top?| R[本地 DNS 解析器]
+  R --&gt;|.top 归谁管?| Root[根服务器]
+  R --&gt;|yangplanet.top 归谁管?| TLD[.top 服务器]
+  R --&gt;|blog 是什么?| NS[NameSilo 名称服务器]
+  NS --&gt;|CNAME → Vercel 地址| R
+  R --&gt;|最终 IP| B</pre></figure>
+<p>本站的 DNS 只加了一条记录（<code>docs/deployment.md</code>）：</p>
+<div class="scroll"><table><thead><tr><th>类型</th><th>名称</th><th>指向</th></tr></thead><tbody><tr><td>CNAME</td><td>blog</td><td>Vercel 分配的地址</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>记录类型</th><th>作用</th></tr></thead><tbody><tr><td>A</td><td>域名 → IPv4</td></tr><tr><td>AAAA</td><td>域名 → IPv6</td></tr><tr><td>CNAME</td><td>域名 → 另一个域名（别名）</td></tr><tr><td>TXT</td><td>任意文字，常用于验证所有权</td></tr><tr><td>MX</td><td>邮件服务器</td></tr></tbody></table></div>
+<p>用 CNAME 而不是 A 记录的好处：Vercel 换 IP 时你不用改任何东西。结果会被各级缓存，缓存时长叫 <strong>TTL</strong>——所以改 DNS 后要等它「传播」。</p>
+<h3 id="83-tcp可靠传输">8.3 TCP：可靠传输</h3>
+<p>数据被切成<strong>数据包</strong>分别发送，可能丢失、乱序。<strong>TCP</strong> 负责：</p>
+<ol>
+<li><strong>三次握手</strong>建立连接：「能听到吗」「能，你呢」「能」。</li>
+<li>给每个包编号，接收方确认，没确认的重发。</li>
+<li>按编号重新排序，交给应用。</li>
+</ol>
+<p><strong>UDP</strong> 不保证送达，但更快，适合视频通话、游戏。新一代 HTTP/3 基于 UDP 上的 QUIC，自己实现可靠性，握手更少。</p>
+<p><strong>端口</strong>：一台机器上有很多程序，端口号区分交给谁。HTTP 默认 80，HTTPS 默认 443，本地开发服务器用 3000（<code>localhost:3000</code>）。</p>
+<h3 id="84-https-与-tls">8.4 HTTPS 与 TLS</h3>
+<p>HTTP 是明文，路过的任何设备都能看到、修改。<strong>HTTPS = HTTP + TLS 加密</strong>。</p>
+<p>TLS 的两个关键技术：</p>
+<div class="scroll"><table><thead><tr><th>技术</th><th>原理</th><th>用途</th></tr></thead><tbody><tr><td><strong>非对称加密</strong></td><td>一对钥匙：公钥加密，只有私钥能解</td><td>安全地商量出一把临时密钥</td></tr><tr><td><strong>对称加密</strong></td><td>同一把钥匙加解密，速度快</td><td>加密后续所有数据</td></tr><tr><td><strong>证书</strong></td><td>权威机构签名证明「这个公钥确实属于这个域名」</td><td>防止有人冒充网站</td></tr></tbody></table></div>
+<p>Vercel 自动为 <code>blog.yangplanet.top</code> 申请和续期证书，所以地址栏有小锁。</p>
+<h3 id="85-cdn-与边缘">8.5 CDN 与边缘</h3>
+<p>光在光纤里绕地球半圈也要约 100 毫秒。<strong>CDN</strong>（内容分发网络）在全球放很多副本节点，用户连最近的那个。</p>
+<p>本站 <code>next.config.ts</code> 的注释写道：页面按语言提前生成，放在 Vercel 的边缘节点，「靠近访客，而不是每次都在大洋彼岸的服务器上现做」。</p>
+<h3 id="86-完整的一次请求">8.6 完整的一次请求</h3>
+<figure class="diagram"><pre class="mermaid">sequenceDiagram
+  participant B as 浏览器
+  participant D as DNS
+  participant E as Vercel 边缘
+  participant F as 函数（服务器代码）
+  participant S as Supabase
+  B-&gt;&gt;D: blog.yangplanet.top 的 IP?
+  D--&gt;&gt;B: IP
+  B-&gt;&gt;E: TCP 握手 + TLS 握手
+  B-&gt;&gt;E: GET /writing（带 cookie: site-lang=zh）
+  E-&gt;&gt;E: 重写为 /zh/writing，查缓存
+  alt 缓存命中
+    E--&gt;&gt;B: 直接返回 HTML
+  else 未命中
+    E-&gt;&gt;F: 运行 Next.js
+    F-&gt;&gt;S: 查询已发布文章
+    S--&gt;&gt;F: 数据
+    F--&gt;&gt;E: HTML（并缓存）
+    E--&gt;&gt;B: HTML
+  end
+  B-&gt;&gt;E: 再请求 CSS、JS、字体、图片</pre></figure>
+<hr/>
+<h2 id="9-服务器与云">9. 服务器与云</h2>
+<h3 id="91-服务器是什么">9.1 服务器是什么</h3>
+<p><strong>服务器</strong>就是一台一直开着、联网、等待请求的计算机。它和你的电脑没有本质区别，只是通常没有屏幕，跑 Linux，放在机房。</p>
+<p>「服务器」也指<strong>服务器程序</strong>：监听某个端口、收到请求就回应的程序。<code>npm run dev</code> 就在你的电脑上启动了一个服务器程序。</p>
+<h3 id="92-托管方式的演变">9.2 托管方式的演变</h3>
+<div class="scroll"><table><thead><tr><th>方式</th><th>你负责</th><th>平台负责</th><th>例子</th></tr></thead><tbody><tr><td>自己的物理机</td><td>一切</td><td>无</td><td>家里的旧电脑</td></tr><tr><td>云虚拟机 IaaS</td><td>系统、软件、程序</td><td>硬件、机房</td><td>AWS EC2、阿里云 ECS</td></tr><tr><td>容器</td><td>程序及其依赖</td><td>运行环境</td><td>Docker、Kubernetes</td></tr><tr><td>平台 PaaS / Serverless</td><td>只写代码</td><td>服务器、扩容、证书</td><td><strong>Vercel</strong>、Cloudflare</td></tr><tr><td>后端即服务 BaaS</td><td>只写规则</td><td>数据库、登录、存储</td><td><strong>Supabase</strong>、Firebase</td></tr></tbody></table></div>
+<ul>
+<li><strong>虚拟机</strong>：在一台物理机上用软件模拟出多台独立电脑。</li>
+<li><strong>容器</strong>：比虚拟机更轻，共享内核，只打包程序和依赖。解决「在我电脑上能跑」的问题。</li>
+<li><strong>Serverless（无服务器）</strong>：仍然有服务器，只是你看不见。代码平时不运行，有请求时才启动一个<strong>函数</strong>，按次计费。</li>
+</ul>
+<p>本站的架构：</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  U[访客] --&gt; V[Vercel&lt;br/&gt;托管 Next.js]
+  V --&gt; SB[Supabase&lt;br/&gt;Postgres 数据库 · 登录 · 文件]
+  V --&gt; IK[ImageKit&lt;br/&gt;图片处理与分发]
+  N[NameSilo&lt;br/&gt;域名] -.DNS.-&gt; V
+  G[GitHub&lt;br/&gt;源代码] -.推送触发部署.-&gt; V</pre></figure>
+<p>个人网站不需要租一台服务器，几个免费套餐组合起来就够了。</p>
+<h3 id="93-构建build">9.3 构建（build）</h3>
+<p>开发时写的代码不能直接上线。<code>npm run build</code> 会：</p>
+<ol>
+<li>把 TypeScript 转成 JavaScript。</li>
+<li>把成百个文件<strong>打包</strong>成少量文件，删掉没用到的代码。</li>
+<li><strong>压缩</strong>：去空格、缩短变量名。</li>
+<li>提前生成静态页面。</li>
+</ol>
+<p>开发模式（<code>npm run dev</code>）为改了立刻看到效果而优化；生产构建为用户访问快而优化。</p>
+<p>注意：<code>NEXT_PUBLIC_</code> 开头的环境变量在构建时被写进发给浏览器的代码，所以改了必须重新构建，而且<strong>绝不能放秘密</strong>。</p>
+<hr/>
+<h2 id="10-数据库与安全">10. 数据库与安全</h2>
+<h3 id="101-为什么需要数据库">10.1 为什么需要数据库</h3>
+<p>文章可以放在 <code>content/articles/*.md</code> 文件里，但当你需要：</p>
+<ul>
+<li>在手机后台随时发布，不改代码；</li>
+<li>多人同时写入而不互相覆盖；</li>
+<li>「按日期找最近 10 条运动记录」这样的快速查询；</li>
+<li>精确控制谁能读、谁能写——</li>
+</ul>
+<p>就需要<strong>数据库</strong>：专门存储、查询、保护数据的软件。</p>
+<div class="scroll"><table><thead><tr><th>类型</th><th>数据形态</th><th>代表</th><th>适合</th></tr></thead><tbody><tr><td><strong>关系型</strong></td><td>表格，行与列，表之间有关系</td><td>PostgreSQL、MySQL、SQLite</td><td>结构清晰的业务数据</td></tr><tr><td>文档型</td><td>JSON 文档</td><td>MongoDB</td><td>结构多变</td></tr><tr><td>键值型</td><td>键 → 值</td><td>Redis</td><td>缓存、计数</td></tr><tr><td>向量数据库</td><td>高维向量</td><td>pgvector</td><td>AI 语义搜索</td></tr></tbody></table></div>
+<p>本站用 Supabase 提供的 <strong>PostgreSQL</strong>。</p>
+<h3 id="102-表行列">10.2 表、行、列</h3>
+<p>运动记录表就像一张 Excel：</p>
+<div class="scroll"><table><thead><tr><th>id</th><th>started_at</th><th>activity</th><th>duration_min</th><th>kcal</th></tr></thead><tbody><tr><td>3f2a…</td><td>2026-11-30 07:10</td><td>跑步</td><td>32.5</td><td>310</td></tr><tr><td>8c1d…</td><td>2026-12-01 18:40</td><td>游泳</td><td>45.0</td><td>420</td></tr></tbody></table></div>
+<ul>
+<li><strong>主键</strong>：唯一标识一行，不能重复（<code>id</code>）。</li>
+<li><strong>约束</strong>：数据库层面的规则，坏数据根本写不进去。</li>
+<li><strong>索引</strong>：额外的排序结构，让查询从「翻遍全表」变成「直接定位」。</li>
+</ul>
+<h3 id="103-sql">10.3 SQL</h3>
+<p><strong>SQL</strong> 是关系型数据库的语言。建表（<code>supabase/migrations/20261129_fitness.sql</code>，精简）：</p>
+<div class="code"><span class="lang">sql</span><button type="button" class="copy">复制</button><pre><code>create table public.site_fitness_workouts (
+  id           uuid primary key default gen_random_uuid(),
+  started_at   timestamptz not null,
+  activity     text not null check (length(trim(activity)) between 1 and 40),
+  duration_min numeric(6,1) not null check (duration_min &gt; 0 and duration_min &lt;= 1440),
+  avg_hr       smallint check (avg_hr between 20 and 250)
+);
+create index on public.site_fitness_workouts (started_at desc);</code></pre></div>
+<p>增删改查（<strong>CRUD</strong>）：</p>
+<div class="code"><span class="lang">sql</span><button type="button" class="copy">复制</button><pre><code>insert into site_fitness_workouts (started_at, activity, duration_min) values (now(), &#x27;跑步&#x27;, 30);
+select activity, sum(duration_min) from site_fitness_workouts
+  where started_at &gt;= &#x27;2026-11-01&#x27; group by activity;            -- 本月每项运动总时长
+update site_fitness_workouts set duration_min = 35 where id = &#x27;...&#x27;;
+delete from site_fitness_workouts where id = &#x27;...&#x27;;</code></pre></div>
+<p>注意 <code>check (avg_hr between 20 and 250)</code>：后端 TypeScript 已经校验过，数据库再校验一次。<strong>多层防御</strong>——任何一层出错，下一层兜底。</p>
+<h3 id="104-事务与迁移">10.4 事务与迁移</h3>
+<ul>
+<li><strong>事务</strong>：一组操作要么全部成功，要么全部撤销。迁移文件开头 <code>begin;</code> 结尾 <code>commit;</code> 就是一个事务，不会出现「建了一半」的状态。</li>
+<li><strong>迁移（migration）</strong>：用带日期的 SQL 文件记录数据库结构的每一次变化（<code>20261022_…</code> 到 <code>20261202_…</code>）。按顺序执行，任何一台新数据库都能复现同样的结构。它就是数据库的版本历史。</li>
+</ul>
+<h3 id="105-行级安全-rls">10.5 行级安全 RLS</h3>
+<p>本站的浏览器代码直接持有一把<strong>公开</strong>的数据库钥匙。那为什么别人不能删光数据？因为 <strong>RLS（行级安全）</strong>：数据库对每一行检查「当前用户有没有权限」。</p>
+<div class="code"><span class="lang">sql</span><button type="button" class="copy">复制</button><pre><code>alter table site_fitness_workouts enable row level security;
+create policy &quot;admin manages workouts&quot; on site_fitness_workouts
+  for all to authenticated
+  using (public.is_site_admin())           -- 读：必须是博主
+  with check (public.is_site_admin());     -- 写：必须是博主
+
+-- is_site_admin()：当前登录用户是否在管理员名单里
+select exists (select 1 from site_admins where user_id = auth.uid());</code></pre></div>
+<p>于是：接口代码有 bug、甚至有人绕过网站直连数据库，没有权限的请求依然被拒。<strong>权限放在离数据最近的地方。</strong></p>
+<h3 id="106-登录证明我是我">10.6 登录：证明「我是我」</h3>
+<div class="scroll"><table><thead><tr><th>概念</th><th>回答的问题</th></tr></thead><tbody><tr><td><strong>认证</strong>（Authentication）</td><td>你是谁？</td></tr><tr><td><strong>授权</strong>（Authorization）</td><td>你能做什么？</td></tr></tbody></table></div>
+<p>本站博主登录支持两种方式，都不需要密码：</p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>原理</th></tr></thead><tbody><tr><td><strong>Passkey（指纹）</strong></td><td>设备生成一对密钥，公钥交给网站，私钥锁在设备的安全芯片里。登录时网站出一道随机题，设备用私钥签名（指纹解锁私钥），网站用公钥验证。私钥从不离开设备，所以无法被钓鱼</td></tr><tr><td><strong>动态码（TOTP）</strong></td><td>网站和手机 App 共享一个密钥。双方都计算 <code>HMAC(密钥, 当前时间 ÷ 30 秒)</code> 取 6 位数字，结果一致即通过。每 30 秒一换</td></tr></tbody></table></div>
+<p><strong>哈希（hash）</strong>：把任意数据压缩成固定长度「指纹」的单向函数，无法反推原文，原文改一个字指纹就完全不同。HMAC 是带密钥的哈希。密码存储、Git 提交编号、TLS 都依赖它。</p>
+<p>登录成功后，服务器发一个签名过的<strong>令牌</strong>存进 cookie，之后的请求凭它证明身份（第 7.4 节的 proxy 就在检查它）。</p>
+<hr/>
+<h2 id="11-git-与部署">11. Git 与部署</h2>
+<h3 id="111-git代码的时光机">11.1 Git：代码的时光机</h3>
+<p><strong>版本控制</strong>：记录文件的每一次修改，随时回到任意版本、看清谁改了什么。<strong>Git</strong> 是最流行的版本控制工具。</p>
+<div class="scroll"><table><thead><tr><th>概念</th><th>含义</th></tr></thead><tbody><tr><td><strong>仓库</strong> repository</td><td>被 Git 管理的项目文件夹（含 <code>.git</code> 历史）</td></tr><tr><td><strong>提交</strong> commit</td><td>一张快照 + 说明，有唯一编号（哈希）</td></tr><tr><td><strong>分支</strong> branch</td><td>一条独立的开发线，<code>main</code> 是主线</td></tr><tr><td><strong>远程</strong> remote</td><td>放在服务器上的仓库副本，如 GitHub</td></tr><tr><td><strong>推送</strong> push / <strong>拉取</strong> pull</td><td>上传 / 下载提交</td></tr><tr><td><strong>合并</strong> merge</td><td>把一条分支的修改并入另一条</td></tr></tbody></table></div>
+<div class="code"><span class="lang">bash</span><button type="button" class="copy">复制</button><pre><code>git status                       # 改了什么
+git diff                         # 具体改了哪几行
+git add src/components/lab/poetry.tsx
+git commit -m &quot;Add poetry to the curiosity lab&quot;
+git push                         # 推到 GitHub
+git log --oneline                # 查看历史</code></pre></div>
+<p>本站的历史（<code>git log --oneline</code>）：</p>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>822114d Add poetry to the curiosity lab: a C character n-gram model ...
+3c65123 Smoother album covers: compositor-only scroll-in animation ...
+6b6a059 Albums take draft photos: upload straight into an album ...</code></pre></div>
+<p>好的提交说明写「做了什么、为什么」，半年后的你会感谢现在的你。</p>
+<figure class="diagram"><pre class="mermaid">gitGraph
+  commit id: &quot;初始&quot;
+  commit id: &quot;文章页&quot;
+  branch feature-poetry
+  commit id: &quot;C 模型&quot;
+  commit id: &quot;网页组件&quot;
+  checkout main
+  commit id: &quot;修复样式&quot;
+  merge feature-poetry
+  commit id: &quot;上线&quot;</pre></figure>
+<h3 id="112-cicd推送即上线">11.2 CI/CD：推送即上线</h3>
+<p><strong>CI</strong>（持续集成）：每次提交自动构建、检查。<strong>CD</strong>（持续部署）：通过后自动上线。</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  A[本机修改] --&gt; B[npm run lint&lt;br/&gt;npm test&lt;br/&gt;npm run build]
+  B --&gt; C[git commit + push]
+  C --&gt; D[GitHub main 分支]
+  D --&gt;|Webhook 通知| E[Vercel 拉取代码]
+  E --&gt; F{构建成功?}
+  F --&gt;|是| G[新版本上线&lt;br/&gt;blog.yangplanet.top]
+  F --&gt;|否| H[保留旧版本&lt;br/&gt;继续服务]</pre></figure>
+<p><strong>Webhook</strong>：一个服务在某事件发生时主动通知另一个服务的 HTTP 请求。</p>
+<p>关键设计：构建失败时，旧版本继续服务——网站永远不会因一次坏提交而挂掉。每个部署都保留，出问题可一键回滚。</p>
+<h3 id="113-代码和内容分开更新">11.3 代码和内容分开更新</h3>
+<div class="scroll"><table><thead><tr><th>改什么</th><th>怎么改</th><th>是否需要部署</th></tr></thead><tbody><tr><td>样式、功能</td><td>改代码 → push</td><td>是</td></tr><tr><td>文章、照片、运动记录</td><td>网站后台 <code>/admin</code></td><td>否，写入数据库，刷新即见</td></tr><tr><td>写诗句库</td><td><code>npm run poetry:web</code> 重新生成 JSON → push</td><td>是</td></tr></tbody></table></div>
+<p>把「常变的内容」放数据库、「少变的逻辑」放代码，是大多数网站的基本结构。</p>
+<hr/>
+<h2 id="12-工程质量包类型测试">12. 工程质量：包、类型、测试</h2>
+<h3 id="121-包管理">12.1 包管理</h3>
+<p>没人从零写一切。<strong>包</strong>是别人写好、可复用的代码；<strong>包管理器</strong> npm 负责下载和管理。</p>
+<p><code>package.json</code> 是项目的清单：</p>
+<div class="code"><span class="lang">json</span><button type="button" class="copy">复制</button><pre><code>{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;next dev --webpack&quot;,
+    &quot;build&quot;: &quot;next build --webpack&quot;,
+    &quot;test&quot;: &quot;node --experimental-strip-types --test tests/*.test.mjs&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;next&quot;: &quot;16.4.6&quot;,
+    &quot;react&quot;: &quot;19.3.0&quot;,
+    &quot;@supabase/supabase-js&quot;: &quot;^2.118.0&quot;,
+    &quot;katex&quot;: &quot;^0.19.0&quot;
+  }
+}</code></pre></div>
+<ul>
+<li><code>dependencies</code>：运行时需要的包。<code>devDependencies</code>：只在开发时用（TypeScript、ESLint）。</li>
+<li><strong>版本号</strong> <code>主.次.补丁</code>：<code>^2.118.0</code> 表示接受 2.x 中更新的版本，不接受 3.0（主版本变化可能不兼容）。这叫<strong>语义化版本</strong>。</li>
+<li><code>package-lock.json</code>：锁定每个包的精确版本，保证所有机器装出来一模一样。</li>
+<li><code>node_modules/</code>：下载下来的包，体积巨大，不提交到 Git，随时可用 <code>npm install</code> 重建。</li>
+</ul>
+<h3 id="122-类型系统">12.2 类型系统</h3>
+<p>JavaScript 不检查类型，<code>&quot;5&quot; + 1</code> 得到 <code>&quot;51&quot;</code>。<strong>TypeScript</strong> 在 JS 上加类型标注，在运行前发现错误：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>type Line = { text: string; copied: boolean };
+
+function show(line: Line) { return line.text.toUpperCase(); }
+show({ text: &quot;星&quot;, copied: false });  // ✓
+show({ txt: &quot;星&quot; });                  // ✗ 编辑器立刻标红：缺少 text</code></pre></div>
+<p>类型只在开发时存在。转成 JavaScript 时类型被擦掉——本站测试命令里的 <code>--experimental-strip-types</code> 就是让 Node.js 直接剥掉类型后运行。</p>
+<div class="scroll"><table><thead><tr><th></th><th>静态类型</th><th>动态类型</th></tr></thead><tbody><tr><td>何时检查</td><td>运行前</td><td>运行时</td></tr><tr><td>代表</td><td>TypeScript、C、Rust、Java</td><td>JavaScript、Python</td></tr><tr><td>优点</td><td>错误早发现，编辑器提示好</td><td>写起来快</td></tr></tbody></table></div>
+<h3 id="123-测试与检查">12.3 测试与检查</h3>
+<div class="scroll"><table><thead><tr><th>工具</th><th>命令</th><th>检查什么</th></tr></thead><tbody><tr><td>类型检查</td><td><code>tsc</code> / 构建时</td><td>类型是否匹配</td></tr><tr><td><strong>Lint</strong></td><td><code>npm run lint</code></td><td>可疑写法、风格问题</td></tr><tr><td><strong>单元测试</strong></td><td><code>npm test</code></td><td>函数输出是否符合预期</td></tr><tr><td>内容检查</td><td><code>npm run content:check</code></td><td>文章字段、媒体文件是否齐全</td></tr><tr><td>构建</td><td><code>npm run build</code></td><td>整个项目能否生成</td></tr></tbody></table></div>
+<p>一个单元测试长这样：</p>
+<div class="code"><span class="lang">js</span><button type="button" class="copy">复制</button><pre><code>import { test } from &quot;node:test&quot;;
+import assert from &quot;node:assert&quot;;
+import { weightInput } from &quot;../src/lib/fitness.ts&quot;;
+
+test(&quot;体重保留两位小数&quot;, () =&gt; {
+  assert.deepEqual(weightInput({ day: &quot;2026-12-01&quot;, kg: 60.456 }), { day: &quot;2026-12-01&quot;, kg: 60.46 });
+});
+test(&quot;拒绝不合理的体重&quot;, () =&gt; {
+  assert.throws(() =&gt; weightInput({ day: &quot;2026-12-01&quot;, kg: 999 }));
+});</code></pre></div>
+<p>本站 <code>tests/</code> 有 19 个测试文件。测试的价值不在今天，而在三个月后你改了别处时，它告诉你有没有弄坏旧功能。</p>
+<hr/>
+<h2 id="13-多种语言如何协作">13. 多种语言如何协作</h2>
+<h3 id="131-协作的关键约定好的接口">13.1 协作的关键：约定好的接口</h3>
+<p>不同语言不能直接调用彼此的变量，它们通过<strong>共同理解的格式</strong>交流：文件、JSON、HTTP、SQL。</p>
+<p>本站的写诗功能横跨 5 种语言：</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  A[(数据库&lt;br/&gt;SQL)] --&gt;|已发布文章| B[poetry-corpus.mjs&lt;br/&gt;JavaScript]
+  B --&gt;|corpus.txt&lt;br/&gt;纯文本| C[poetry&lt;br/&gt;C 程序]
+  M[Makefile] -.编译.-&gt; C
+  C --&gt;|lines.json&lt;br/&gt;JSON| D[public/poetry/]
+  D --&gt;|HTTP GET| E[poetry.tsx&lt;br/&gt;TypeScript + React]
+  E --&gt;|HTML + CSS| F[浏览器]</pre></figure>
+<div class="scroll"><table><thead><tr><th>环节</th><th>语言</th><th>交接格式</th></tr></thead><tbody><tr><td>存文章</td><td>SQL</td><td>数据库表</td></tr><tr><td>导出语料</td><td>JavaScript</td><td>UTF-8 文本文件</td></tr><tr><td>统计 + 生成</td><td>C</td><td>JSON 文件</td></tr><tr><td>展示</td><td>TypeScript / CSS</td><td>HTTP + JSON</td></tr></tbody></table></div>
+<p>C 写的 JSON 和 TypeScript 读的 JSON，必须对上同一个结构：</p>
+<div class="code"><span class="lang">ts</span><button type="button" class="copy">复制</button><pre><code>type Batch = { characters: number; vocabulary: number; orders: Record&lt;string, Line[]&gt; };</code></pre></div>
+<p>这个类型就是两种语言之间的「合同」。</p>
+<p><strong>设计决定</strong>：句子由 C <strong>事先批量生成</strong>（每种 k 150 句），网页只是抽一句。好处是 Vercel 不需要编译 C、访客点按钮时零计算。代价是句子有限。这类「提前算 vs 现场算」的取舍在计算机里随处可见（缓存、静态生成、AI 预计算）。</p>
+<h3 id="132-其他常见协作方式">13.2 其他常见协作方式</h3>
+<div class="scroll"><table><thead><tr><th>方式</th><th>原理</th><th>例子</th></tr></thead><tbody><tr><td>文件 / JSON</td><td>一方写，一方读</td><td>本站 poetry</td></tr><tr><td>HTTP API</td><td>网络请求</td><td>前端 ↔ 后端，网站 ↔ Supabase</td></tr><tr><td>数据库</td><td>共享存储</td><td>Python 分析脚本读网站数据</td></tr><tr><td><strong>FFI</strong> 外部函数接口</td><td>一种语言直接调用另一种编译好的函数</td><td>Python 的 NumPy 内核是 C</td></tr><tr><td><strong>WebAssembly</strong></td><td>把 C/Rust 编译成浏览器能跑的格式</td><td>浏览器里跑图像处理、甚至跑 poetry</td></tr><tr><td>命令行 + 管道</td><td>一个程序的输出作为另一个的输入</td><td><code>cat corpus.txt | ./poetry</code></td></tr></tbody></table></div>
+<p>一个规律：<strong>上层用好写的语言（Python、TS）组织逻辑，底层用快的语言（C、C++、CUDA）做重计算。</strong> AI 是最典型的例子。</p>
+<hr/>
+<h2 id="14-人工智能从数字到会写字">14. 人工智能：从数字到「会写字」</h2>
+<h3 id="141-从本站的写诗模型说起">14.1 从本站的写诗模型说起</h3>
+<p><code>poetry/</code> 是一个<strong>字级 n 元马尔可夫链</strong>，只做三件事：</p>
+<ol>
+<li><strong>数数</strong>：前面是「光线」时，语料里后面跟过 斜 ×2、落 ×1、里 ×1。</li>
+<li><strong>变概率</strong>：斜 0.5，落 0.25，里 0.25。</li>
+<li><strong>抽样</strong>：按概率随机选一个，往后挪一格，重复。</li>
+</ol>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>k = 2   光线 → 斜(0.5) | 落(0.25) | 里(0.25)</code></pre></div>
+<p>用矩阵看：词表约 2600 个字，k = 1 时，所有「当前字 → 下一字」的概率排成一张 2600 × 2600 的<strong>转移矩阵</strong>。当前字用一个只有一位是 1 的向量（<strong>one-hot</strong>）表示，乘这个矩阵，就得到下一个字的概率分布。</p>
+<p><strong>这已经是语言模型的核心任务：给定前文，预测下一个字的概率。</strong> ChatGPT、Claude 做的是同一件事，只是做得好得多。</p>
+<h3 id="142-n-gram-的局限">14.2 n-gram 的局限</h3>
+<div class="scroll"><table><thead><tr><th>问题</th><th>表现</th></tr></thead><tbody><tr><td>看得太短</td><td>只看前 k 个字，写不出连贯的长句</td></tr><tr><td>k 一大就照抄</td><td>前 4 个字在语料里只出现过一次，只能照原文接</td></tr><tr><td>不懂意思</td><td>「猫」和「狗」在它眼里毫无关系</td></tr><tr><td>存储爆炸</td><td>k 每加 1，可能的组合乘以 2600</td></tr></tbody></table></div>
+<h3 id="143-神经网络从数数到学习">14.3 神经网络：从数数到学习</h3>
+<p><strong>神经网络</strong>不再查表，而是用一个可调参数的函数来<strong>近似</strong>「前文 → 下一个字的概率」：</p>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>输入（前文的数字表示） → [ 矩阵乘法 → 非线性函数 ] × 很多层 → 每个字的概率</code></pre></div>
+<ul>
+<li><strong>参数</strong>：矩阵里的数字，一开始随机。</li>
+<li><strong>训练</strong>：拿真实文本，让模型预测下一个字；猜错了，就计算每个参数该往哪个方向调一点（<strong>梯度</strong>），调一调（<strong>梯度下降</strong>）。重复几万亿次。</li>
+<li><strong>嵌入（embedding）</strong>：每个字/词变成一个几千维的向量。训练之后，意思相近的词向量也相近——「猫」和「狗」终于有了关系。</li>
+</ul>
+<h3 id="144-transformer-与大语言模型">14.4 Transformer 与大语言模型</h3>
+<p>2017 年的 <strong>Transformer</strong> 架构解决了「看得太短」：它的<strong>注意力机制</strong>让每个位置都能直接参考前文的所有位置，并自己学会该重点看哪里。</p>
+<div class="scroll"><table><thead><tr><th></th><th>本站 poetry</th><th>大语言模型（LLM）</th></tr></thead><tbody><tr><td>任务</td><td>预测下一个字</td><td>预测下一个 <strong>token</strong>（字或词的片段）</td></tr><tr><td>方法</td><td>统计次数</td><td>神经网络（Transformer）</td></tr><tr><td>上下文</td><td>1–4 个字</td><td>数十万 token</td></tr><tr><td>参数</td><td>一张计数表</td><td>数十亿到上万亿个浮点数</td></tr><tr><td>训练数据</td><td>本站几篇文章</td><td>互联网规模的文本</td></tr><tr><td>「理解」</td><td>无</td><td>在向量空间里学到了词义、语法和大量知识的统计结构</td></tr><tr><td>运行</td><td>一台笔记本，毫秒级</td><td>数据中心的 GPU 集群</td></tr><tr><td>生成方式</td><td>按概率抽样，一个字一个字</td><td><strong>相同</strong></td></tr></tbody></table></div>
+<p>大语言模型的回答，也是一个 token 一个 token 抽出来的。所谓「温度」参数，就是调节抽样时概率分布的平滑程度：温度高更随机，温度低更保守——和 poetry 里 k 的取舍是同一类问题。</p>
+<h3 id="145-底层计算为什么-ai-需要-gpu">14.5 底层计算：为什么 AI 需要 GPU</h3>
+<p>神经网络的计算几乎全是<strong>矩阵乘法</strong>：</p>
+<div class="code"><button type="button" class="copy">复制</button><pre><code>[1 × 4096] 的向量 × [4096 × 4096] 的矩阵 = 约 1600 万次乘加</code></pre></div>
+<p>一个大模型生成一个 token，要做几千亿次这样的乘加。关键在于：这些乘法<strong>互不依赖，可以同时算</strong>。</p>
+<div class="scroll"><table><thead><tr><th></th><th>CPU</th><th>GPU</th></tr></thead><tbody><tr><td>核心数</td><td>几个到几十个</td><td>上万个</td></tr><tr><td>每个核心</td><td>强大，擅长复杂逻辑与分支</td><td>简单，只擅长算术</td></tr><tr><td>擅长</td><td>一件复杂的事做得快</td><td>一万件简单的事同时做</td></tr><tr><td>类比</td><td>几位教授</td><td>一万名小学生</td></tr></tbody></table></div>
+<p>GPU 原本为游戏画面设计——每个像素的颜色也要同时计算——恰好适合 AI。之后还有专为矩阵运算设计的 <strong>TPU</strong> 等芯片。</p>
+<p><strong>浮点数</strong>：计算机表示小数的方式（类似科学计数法）。训练常用 16 位，推理常压缩到 8 位甚至 4 位（<strong>量化</strong>），以更少内存换取几乎不变的效果。</p>
+<p><strong>语言协作再次出现</strong>：研究者用 Python 写模型（PyTorch），PyTorch 把运算交给 C++ 内核，内核再调用 GPU 上用 CUDA 写的矩阵乘法程序。上层好写，底层飞快——正是第 13 章的规律。</p>
+<h3 id="146-训练与推理">14.6 训练与推理</h3>
+<div class="scroll"><table><thead><tr><th></th><th>训练</th><th>推理</th></tr></thead><tbody><tr><td>做什么</td><td>调整参数</td><td>用固定参数生成回答</td></tr><tr><td>频率</td><td>一次（数周到数月）</td><td>每次提问</td></tr><tr><td>成本</td><td>成千上万块 GPU</td><td>每次请求一小部分 GPU 时间</td></tr><tr><td>本站对应</td><td><code>make</code> + 统计计数</td><td>点「写一句」</td></tr></tbody></table></div>
+<h3 id="147-ai-与网站开发">14.7 AI 与网站开发</h3>
+<p>AI 已经是开发流程的一部分：解释报错、生成代码、写测试、审查改动。用好它的前提，恰恰是本讲义的内容——你需要知道前端后端、数据库权限、部署流程，才能判断 AI 给的方案对不对、安不安全。</p>
+<hr/>
+<h2 id="15-知识地图与术语表">15. 知识地图与术语表</h2>
+<h3 id="151-全书地图">15.1 全书地图</h3>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+  HW[硬件&lt;br/&gt;晶体管 · CPU · 内存 · GPU] --&gt; OS[操作系统&lt;br/&gt;进程 · 文件 · 权限]
+  HW --&gt; LANG[编程语言&lt;br/&gt;编译 · 解释 · 类型]
+  OS --&gt; RUN[程序运行&lt;br/&gt;内存 · 异步 · 算法]
+  LANG --&gt; RUN
+  RUN --&gt; WEB[网页&lt;br/&gt;HTML · CSS · JS]
+  WEB --&gt; FW[框架&lt;br/&gt;React · Next.js]
+  FW --&gt; FB[前后端&lt;br/&gt;API · HTTP · JSON]
+  FB --&gt; NET[网络&lt;br/&gt;DNS · TCP · TLS · CDN]
+  FB --&gt; DB[数据库&lt;br/&gt;SQL · RLS · 认证]
+  NET --&gt; CLOUD[服务器与云&lt;br/&gt;Serverless · 构建]
+  DB --&gt; CLOUD
+  CLOUD --&gt; GIT[Git 与部署&lt;br/&gt;CI/CD]
+  RUN --&gt; AI[人工智能&lt;br/&gt;概率 · 矩阵 · GPU]</pre></figure>
+<h3 id="152-学习路线建议">15.2 学习路线建议</h3>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>做什么</th><th>对应本站</th></tr></thead><tbody><tr><td>1</td><td>写一个纯 HTML + CSS 页面，用浏览器打开</td><td>理解第 5 章</td></tr><tr><td>2</td><td>加 JavaScript 交互（按钮、计数器）</td><td><code>poetry.tsx</code> 的简化版</td></tr><tr><td>3</td><td>学 Git，推到 GitHub，用 Vercel 部署</td><td>第 11 章</td></tr><tr><td>4</td><td>用 React / Next.js 重写，加几个页面</td><td><code>src/app/</code></td></tr><tr><td>5</td><td>接数据库，做一个留言板</td><td>信箱 <code>mailbox</code></td></tr><tr><td>6</td><td>加登录与权限</td><td>第 10 章 RLS</td></tr><tr><td>7</td><td>用 C 或 Python 写一个小模型，把结果接进网站</td><td><code>poetry/</code></td></tr><tr><td>8</td><td>读一门课：操作系统、网络、数据库、机器学习任选其一深入</td><td>全书</td></tr></tbody></table></div>
+<h3 id="153-术语表">15.3 术语表</h3>
+<div class="scroll"><table><thead><tr><th>术语</th><th>一句话解释</th></tr></thead><tbody><tr><td>位 / 字节</td><td>0 或 1 / 8 个位</td></tr><tr><td>UTF-8</td><td>把 Unicode 字符存成字节的规则</td></tr><tr><td>CPU / GPU</td><td>通用处理器 / 并行计算处理器</td></tr><tr><td>编译 / 解释</td><td>运行前整体翻译 / 运行时逐句翻译</td></tr><tr><td>JIT</td><td>运行中把热点代码编译成机器码</td></tr><tr><td>进程 / 线程</td><td>运行中的程序 / 程序内的执行流</td></tr><tr><td>栈 / 堆</td><td>自动管理的内存 / 手动或 GC 管理的内存</td></tr><tr><td>事件循环</td><td>JS 处理异步任务的调度机制</td></tr><tr><td>DOM</td><td>浏览器里的页面树</td></tr><tr><td>组件</td><td>可复用的界面单元</td></tr><tr><td>路由</td><td>网址 → 页面的对应关系</td></tr><tr><td>SSG / SSR / CSR</td><td>构建时 / 请求时 / 浏览器里生成页面</td></tr><tr><td>API</td><td>程序之间的约定接口</td></tr><tr><td>HTTP / HTTPS</td><td>网页传输协议 / 加密版</td></tr><tr><td>JSON</td><td>通用的数据交换格式</td></tr><tr><td>IP / DNS</td><td>机器地址 / 域名翻译系统</td></tr><tr><td>TCP / UDP</td><td>可靠传输 / 快速传输</td></tr><tr><td>TLS / 证书</td><td>加密协议 / 身份证明</td></tr><tr><td>CDN / 边缘</td><td>全球分布的就近副本</td></tr><tr><td>Serverless</td><td>按请求运行代码，无需管理服务器</td></tr><tr><td>环境变量</td><td>进程外部传入的配置</td></tr><tr><td>构建 / 打包</td><td>把源码处理成可上线文件</td></tr><tr><td>SQL</td><td>关系型数据库的查询语言</td></tr><tr><td>主键 / 索引</td><td>唯一标识 / 加速查询的结构</td></tr><tr><td>事务</td><td>全部成功或全部撤销的一组操作</td></tr><tr><td>迁移</td><td>数据库结构的版本记录</td></tr><tr><td>RLS</td><td>数据库按行检查权限</td></tr><tr><td>认证 / 授权</td><td>你是谁 / 你能做什么</td></tr><tr><td>哈希</td><td>单向、定长的数据指纹</td></tr><tr><td>Passkey / TOTP</td><td>公钥签名登录 / 时间动态码</td></tr><tr><td>Git commit / branch</td><td>一次快照 / 一条开发线</td></tr><tr><td>CI/CD</td><td>自动检查 / 自动上线</td></tr><tr><td>语义化版本</td><td>主.次.补丁 的版本号规则</td></tr><tr><td>n-gram</td><td>用前 n 个字统计下一个字</td></tr><tr><td>神经网络 / 参数</td><td>可学习的函数 / 其中的数字</td></tr><tr><td>嵌入</td><td>把词变成表示含义的向量</td></tr><tr><td>Transformer / 注意力</td><td>LLM 架构 / 让每个位置参考全部前文</td></tr><tr><td>token</td><td>模型处理文本的最小单位</td></tr><tr><td>训练 / 推理</td><td>调参数 / 用参数生成</td></tr><tr><td>量化</td><td>用更少位数存参数</td></tr></tbody></table></div>
+<hr/>
+<blockquote>
+<p>计算机的每一层都在做同一件事：<strong>把复杂藏在简单的接口后面</strong>。晶体管藏在指令后面，指令藏在语言后面，服务器藏在 <code>git push</code> 后面，几千亿次乘法藏在一句回答后面。学计算机，就是学会在需要时揭开其中任意一层。</p>
+</blockquote></article>
+</div>
+<footer>星球的极夜 · 讲义</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+<script>
+{
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", fontFamily: getComputedStyle(document.body).fontFamily, securityLevel: "strict", flowchart: { htmlLabels: true, curve: "basis" } });
+    mermaid.run({ querySelector: "pre.mermaid" }).catch(() => {});
+  }
+  for (const button of document.querySelectorAll(".copy")) button.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(button.parentElement.querySelector("code").textContent); button.textContent = "已复制"; }
+    catch { button.textContent = "请手动选择"; }
+    setTimeout(() => { button.textContent = "复制"; }, 1600);
+  });
+  const nav = document.querySelector("nav.index");
+  const sections = [...document.querySelectorAll("article h2")].filter(h => h.id !== "目录");
+  nav.innerHTML = sections.map(h => '<a href="#' + encodeURIComponent(h.id) + '"></a>').join("");
+  nav.querySelectorAll("a").forEach((a, i) => { a.textContent = sections[i].textContent; });
+  const links = [...nav.querySelectorAll("a")];
+  const spy = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) links.forEach((a, i) => a.classList.toggle("on", sections[i] === entry.target));
+  }, { rootMargin: "0px 0px -75% 0px" });
+  sections.forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>

@@ -144,13 +144,13 @@ Aesthetics 现在有两种浏览方式：
 
 ## 上传资料文件
 
-支持 PDF、Word（.doc / .docx）、PowerPoint（.ppt / .pptx）、Excel（.xls / .xlsx）、OpenDocument（.odt / .odp / .ods）、LaTeX（.tex / .bib）、Markdown、TXT、CSV、RTF、EPUB 和 ZIP（比如整个 LaTeX 项目），每个最大 50 MB。服务器会检查文件内容是否和扩展名一致。
+支持 PDF、Word（.doc / .docx）、PowerPoint（.ppt / .pptx）、Excel（.xls / .xlsx）、OpenDocument（.odt / .odp / .ods）、LaTeX（.tex / .bib）、Markdown、TXT、CSV、HTML、RTF、EPUB 和 ZIP（比如整个 LaTeX 项目），每个最大 50 MB。服务器会检查文件内容是否和扩展名一致。
 
 需要先在 Supabase SQL Editor 依次执行 `supabase/migrations/20261126_owner_passkeys.sql`（开放这些格式并把上限提到 50 MB）和 `20261127_board_files.sql`（让已发布展板的附件可被访客打开）；都可重复执行。未执行时只有 PDF 能上传。
 
 文件可以直接拖进后台任意位置：资料列表或展板编辑器打开时由它们接收，照片进入照片库，其他文件自动转到“资料”上传。
 
-显示方式：PDF 直接嵌在页面里；Markdown / TXT 读成正文显示；LaTeX、BibTeX、CSV 以源码块显示，同时可下载；Word、PPT 等显示下载按钮。展板编辑器也有“附件”，规则相同。
+显示方式：PDF 直接嵌在页面里；HTML 显示成完整网页（在隔离的沙盒中运行，读不到网站的登录信息，可点“在新页面打开”单独浏览）；Markdown / TXT 读成正文显示；LaTeX、BibTeX、CSV 以源码块显示，同时可下载；Word、PPT 等显示下载按钮。展板编辑器也有“附件”，规则相同。
 
 1. 进入后台“资料”，首次使用时点击“启用资料编辑”。
 2. 点击“上传文件”，可多选。
