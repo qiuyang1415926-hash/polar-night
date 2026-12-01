@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Public configuration template (contains no secrets)
 !.env.example
+
+# poetry (C)
+/poetry/build/
+/poetry/data/corpus.txt

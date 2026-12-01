@@ -9,7 +9,9 @@
     "lint": "eslint",
     "new:article": "node scripts/new-article.mjs",
     "content:check": "node scripts/check-content.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "poetry:corpus": "node scripts/poetry-corpus.mjs",
+    "poetry:web": "make -C poetry web"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
