@@ -16,6 +16,11 @@ html:is([data-theme="dark"], [data-theme="blue"]) .postcard-corner [style*="--hu
 .postcard-prompts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
 .postcard-prompts button { font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--line); background: transparent; color: var(--foreground); cursor: pointer; transition: background .2s, border-color .2s; }
 .postcard-prompts button:hover, .postcard-prompts button[aria-pressed="true"] { border-style: solid; border-color: var(--foreground); background: var(--surface); }
+.postcard-themes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+.postcard-themes span { margin-right: 4px; }
+.postcard-themes button { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
+.postcard-themes button:hover { color: var(--foreground); }
+.postcard-themes button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
 .postcard-prompts .postcard-reroll { border-style: solid; font-size: 15px; padding: 2px 10px; }
 @media (prefers-reduced-motion: no-preference) { .postcard-reroll:active { rotate: 180deg; transition: rotate .3s; } }
 .postcard-paper { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(180px, 1fr); border-radius: 6px; background: var(--panel, var(--background)); border: 1px solid var(--line); box-shadow: 0 20px 40px -30px rgb(0 0 0 / .5); position: relative; overflow: hidden; }
@@ -52,7 +57,15 @@ html:is([data-theme="dark"], [data-theme="blue"]) .postcard-corner [style*="--hu
 .postcard:hover { rotate: 0deg; scale: 1.02; box-shadow: 0 24px 40px -24px rgb(0 0 0 / .55); z-index: 1; }
 .postcard .postcard-stamp { position: absolute; top: 14px; right: 14px; width: 44px; height: 50px; font-size: 22px; background: var(--panel, var(--background)); }
 .postcard-postmark { position: absolute; top: 20px; right: 46px; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid currentColor; opacity: .35; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-align: center; line-height: 1.2; padding: 6px; rotate: -14deg; pointer-events: none; }
-.postcard-asked { margin: 0 70px 10px 0; font-size: 12px; font-weight: 600; opacity: .75; }
+.postcard-asked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 70px 10px 0; font-size: 12px; font-weight: 600; }
+.postcard-asked button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; opacity: .75; }
+.postcard-asked button:hover { opacity: 1; text-decoration: underline dotted; text-underline-offset: 3px; }
+.postcard-asked .postcard-also { font-weight: 400; font-size: 11px; opacity: 0; transition: opacity .2s; }
+.postcard:is(:hover, :focus-within) .postcard-also { opacity: .7; }
+@media (hover: none) { .postcard-asked .postcard-also { opacity: .6; } }
+.postcard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.postcard-filter > span { padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--foreground); font-weight: 600; }
+.postcard-filter .window-x { position: static; width: 28px; height: 28px; font-size: 20px; }
 .postcard-body { margin: 0 0 14px; padding-right: 64px; font-size: 15px; line-height: 1.9; white-space: pre-line; overflow-wrap: anywhere; min-height: 40px; }
 .postcard-asked + .postcard-body { padding-right: 0; }
 .postcard.has-photo { padding-top: 12px; }
