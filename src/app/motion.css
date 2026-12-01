@@ -221,4 +221,6 @@ html[data-theme-switching]::view-transition-new(root) { animation: polar-in .8s 
     :is(.media-tile-image, .album-story-cover, .elaina-cover) { animation: develop linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
   }
 }
-@keyframes develop { from { clip-path: inset(12% 7% 0 7% round 24px); opacity: .25; } to { clip-path: inset(0 round 0); opacity: 1; } }
+/* Only opacity and scale, which the compositor animates without repainting the photo on every scrolled frame
+   (clip-path made large album covers stutter). */
+@keyframes develop { from { opacity: .25; scale: .94; } to { opacity: 1; scale: 1; } }
