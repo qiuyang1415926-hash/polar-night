@@ -14,15 +14,17 @@ const PUBLISHED="public, max-age=86400, s-maxage=86400, stale-while-revalidate=6
 // ?w=480 or ?w=960 asks for a resized copy for grids; storage that cannot resize serves the display copy.
 export async function GET(request: Request,{params}:{params:Promise<{id:string}>}) {
   const {id}=await params;const config=getSupabaseConfig();
+  // ?download=1: the same photo, but the browser saves it instead of showing it.
+  const save=new URL(request.url).searchParams.get("download")==="1";const attach=(type:string):Record<string,string>=>save?{"Content-Disposition":`attachment; filename="photo-${id}.${type.includes("png")?"png":type.includes("jpeg")?"jpg":"webp"}"`}:{};
   if(!config || !validId(id)) return new Response(null,{status:404});
   const client=publicClient();if(!client)return new Response(null,{status:404});
   let data:{object_path:string}|null;
   try{data=await publishedPhoto(id);}catch{return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});}
   if(!data) return new Response(null,{status:404,headers:{"Cache-Control":"no-store"}});
   if(data.object_path.startsWith("imagekit:")){
-    try{const file=await downloadImageKit(data.object_path,thumbnailWidth(new URL(request.url).searchParams.get("w"))??undefined);return new Response(file.body,{headers:{"Content-Type":file.headers.get("content-type")??"image/webp","X-Content-Type-Options":"nosniff","Cache-Control":PUBLISHED}});}catch{return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});}
+    try{const file=await downloadImageKit(data.object_path,save?undefined:thumbnailWidth(new URL(request.url).searchParams.get("w"))??undefined);const type=file.headers.get("content-type")??"image/webp";return new Response(file.body,{headers:{...attach(type),"Content-Type":type,"X-Content-Type-Options":"nosniff","Cache-Control":PUBLISHED}});}catch{return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});}
   }
   const file=await client.storage.from("site-media").download(data.object_path);
   if(file.error) return new Response(null,{status:404,headers:{"Cache-Control":"no-store"}});
-  return new Response(file.data,{headers:{"Content-Type":file.data.type,"X-Content-Type-Options":"nosniff","Cache-Control":PUBLISHED}});
+  return new Response(file.data,{headers:{...attach(file.data.type),"Content-Type":file.data.type,"X-Content-Type-Options":"nosniff","Cache-Control":PUBLISHED}});
 }

@@ -95,7 +95,7 @@
 .photos-video-badge::before { content: "▶"; margin-right: 4px; font-size: 9px; }
 .photos-total { margin: 30px 0 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .photos-month { animation: photos-in .5s var(--ease-out) both; }
+  .photos-library .photos-grid { animation: photos-in .5s var(--ease-out) both; }
 }
 @keyframes photos-in { from { opacity: 0; translate: 0 10px; } }
 @media (max-width: 700px) {
@@ -106,3 +106,6 @@
   .photos-tile { border-radius: 3px; }
   .photos-month-heading h3 { font-size: 20px; }
 }
+
+/* The viewer's download button. */
+.media-viewer-note .media-download { display: inline-flex; align-items: center; gap: 6px; margin: 14px 12px 0 0; padding: 8px 16px; font-size: 13px; }

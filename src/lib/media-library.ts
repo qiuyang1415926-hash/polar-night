@@ -30,4 +30,8 @@ export function isResizablePhoto(url:string){return sitePhoto.test(url)&&url.inc
 /** A site photo link (/api/media/<id>) asks for its grid-sized copy; any other address is returned as it is. */
 export function gridSrc(url:string){return sizedPhotoSrc(url,960);}
 /** The smallest resized copy at least `width` wide (480 or 960); the 960 copy stands in for anything larger. */
+/** Where the viewer's "download" button points: a site photo is sent as an attachment, anything else as it is. */
+export function downloadSrc(url:string){const match=sitePhoto.exec(url);return match?`${match[1]}?download=1`:url;}
+/** A file name for a download, from the photo's title (characters file systems dislike are dropped). */
+export function downloadName(title:string,id:string){const base=title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g," ").trim().slice(0,80);return base||id.replace(/^photo:/,"photo-");}
 export function sizedPhotoSrc(url:string,width:number){const match=sitePhoto.exec(url);return match?`${match[1]}?w=${width<=480?480:960}`:url;}
