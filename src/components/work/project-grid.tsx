@@ -12,7 +12,7 @@ export function ProjectGrid({ projects, all = false, locale = "en" }: { projects
     const body = <>
       {/* The work itself: a screenshot or its title card. Without one, a quiet wash of the card's colour. */}
       <span className="ap-tile-art" aria-hidden="true">
-        {project.image && <Image src={project.image} alt="" fill sizes={index === 0 && !all ? "(max-width: 640px) 100vw, 560px" : "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 380px"} />}
+        {project.image && <Image src={project.image} alt="" fill unoptimized={project.image.startsWith("/api/")} sizes={index === 0 && !all ? "(max-width: 640px) 100vw, 560px" : "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 380px"} />}
         {all && <span className="ap-tile-no">{String(index + 1).padStart(2, "0")}</span>}</span>
       <span className="ap-tile-body">
         {project.tag && <span className="ap-tile-tag">{project.tag}</span>}

@@ -152,7 +152,7 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
           <span className="atlas-pin-dot">{place.items.length > 1 ? place.items.length : ""}</span>
           <span className="atlas-card" aria-hidden="true">
             <span className="atlas-card-images">{place.items.slice(0, 3).map(item => thumb(item) ? <Image key={item.id} unoptimized src={thumb(item)!} alt="" width={120} height={90} /> : <i key={item.id} />)}</span>
-            <strong>{label}</strong><small>{place.items.length > 1 ? t(`${place.items.length} 张影像 · 点击靠近`, `${place.items.length} images · click to zoom`) : `${cover.title}${cover.addedAt ? ` · ${formatAdded(cover.addedAt, locale)}` : ""}`}</small>
+            <strong>{label}</strong><small>{place.items.length > 1 ? t(`${place.items.length} 张影像 · 点击靠近`, `${place.items.length} images · click to zoom`) : `${cover.title}${cover.date ? ` · ${formatAdded(cover.date, locale)}` : ""}`}</small>
           </span>
         </button>;
       })}
@@ -162,7 +162,7 @@ export function MemoryMap({ items }: { items: LibraryItem[] }) {
     {!located.length ? <p className="quiet-note atlas-empty">{t("还没有带地点的公开照片。在后台为照片添加地点后，它们会亮在这张地图上。", "No photos with places yet. Add a place to a photo in the studio and it will light up here.")}</p> :
       <div className="atlas-places">{located.map(item => <div key={item.id} className={`atlas-place${focused?.items.some(entry => entry.id === item.id) ? " is-active" : ""}`}><button className="atlas-place-main" onClick={() => { if (!mapped(item)) return; const point = projectLocation(item.location!.latitude, item.location!.longitude); setActive(item.id); flyTo({ w: W / 6, x: point.x - W / 12, y: point.y - W / 24 }); }}>
         <span className="atlas-place-thumb">{thumb(item) && <Image unoptimized src={thumb(item)!} alt="" width={96} height={96} />}</span>
-        <span><strong>{item.location!.label || t("未命名地点", "Unnamed place")}</strong><small>{mapped(item) ? `${item.title}${item.addedAt ? ` · ${formatAdded(item.addedAt, locale)}` : ""}` : t("还没有坐标 · 可在后台补上", "No coordinates yet · add them in the studio")}</small></span>
+        <span><strong>{item.location!.label || t("未命名地点", "Unnamed place")}</strong><small>{mapped(item) ? `${item.title}${item.date ? ` · ${formatAdded(item.date, locale)}` : ""}` : t("还没有坐标 · 可在后台补上", "No coordinates yet · add them in the studio")}</small></span>
       </button><button className="atlas-open" onClick={() => setOpened(item.id)}>{t("看照片", "View")} ↗</button></div>)}</div>}
     {opened && <div className="map-selected atlas-viewer"><MediaGrid key={opened} items={located} initialSelectedId={opened} onClose={() => setOpened(null)} /></div>}
   </section>;

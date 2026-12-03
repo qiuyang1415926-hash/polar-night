@@ -9,6 +9,7 @@ import {homeTitles,localizeHome} from "@/lib/home";
 import {TitleCycler} from "@/components/home/title-cycler";
 import {CoverWatcher} from "@/components/home/cover-watcher";
 import {WallpaperCover} from "@/components/home/wallpaper-cover";
+import {sceneNames,wallpapers} from "@/lib/wallpapers";
 import {ProjectGrid} from "@/components/work/project-grid";
 import {displayName,projects,resolveProjects} from "@/lib/career";
 import {getTranslator,type LangParams} from "@/lib/i18n-server";
@@ -65,5 +66,7 @@ export default async function Home({params}:{params:LangParams}){
     {cv&&<a className="ap-chevron" href={cv} target="_blank" rel="noopener noreferrer">{t("简历","Résumé")}</a>}
    </div>
   </section>
+  {/* The cover's photographers, here at the end rather than over the pictures. */}
+  <p className="cover-credits">{t("首页照片：","Cover photographs: ")}{(["milkyway","aurora","istanbul"] as const).map((scene,n)=><span key={scene}>{n?" · ":""}{locale==="en"?sceneNames[scene].en:sceneNames[scene].zh} — {[...new Set(wallpapers.filter(item=>item.scene===scene).map(item=>item.author))].join(locale==="en"?", ":"、")}</span>)}{" · "}<Link href="/credits">{t("全部致谢","All credits")}</Link></p>
  </>;
 }

@@ -36,3 +36,16 @@ test('the studio saves the career fields and refuses a CV link that is neither o
  assert.throws(()=>validateDocument('profile',{order:0,data:{...base,cv:'javascript:alert(1)'}}));
  assert.throws(()=>validateDocument('profile',{order:0,data:{...base,cv:'//evil.example/cv.pdf'}}));
 });
+
+test("projects take a picture from the fifth column, and keep a built-in one by title", () => {
+  const list = projects({ projects: [
+    "My app | Does things | https://example.com | Web | /api/media/0f8fad5b-d9cb-469f-a165-70867728950e",
+    "A poet in C | Rewritten | /research#poetry | LM",
+    "Odd | x | javascript:alert(1) | t | https://evil.example/a.png",
+  ].join("\n") });
+  assert.equal(list[0].image, "/api/media/0f8fad5b-d9cb-469f-a165-70867728950e");
+  assert.equal(list[1].image, "/images/work/poetry.webp");
+  assert.equal(list[2].image, undefined);
+  assert.equal(list[2].href, "");
+  assert.equal(projects({ projects: "" }).length, 6);
+});

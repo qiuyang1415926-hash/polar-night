@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, startTransition, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { htmlLang, translator, type Locale, type Translate } from "@/lib/i18n";
 
 const LocaleContext = createContext<Locale>("zh");
@@ -23,7 +23,8 @@ export function SiteLocaleProvider({ children }: { children: ReactNode }) {
 function SiteLocaleBeacon({ locale }: { locale: Locale }) {
   const set = useContext(SetSiteLocale);
   useLayoutEffect(() => {
-    set(locale);
+    // A transition, so it never forces a page that is still hydrating to be thrown away and redrawn.
+    startTransition(() => set(locale));
     const root = document.documentElement;
     root.lang = htmlLang(locale);
     root.dataset.locale = locale;

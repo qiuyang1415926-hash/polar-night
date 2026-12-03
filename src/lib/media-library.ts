@@ -1,6 +1,6 @@
 export type LibraryItem = {
   location?:import("./locations").MemoryLocation; id:string; kind:"photo"|"video"; src:string; previewSrc?:string; /** A small copy for grids and maps; the viewer still opens src (or previewSrc in the studio). */ thumbSrc?:string; adminThumbSrc?:string; poster?:string;
-  title:string; alt:string; note:string; english?:string; addedAt:string|null;
+  title:string; alt:string; note:string; english?:string; addedAt:string|null; /** The date shown to visitors: a photo's chosen date, or none. Upload times are never shown. */ date?:string|null;
   source?:string; sourceLabel?:string; example?:boolean; status?:"draft"|"published"|"archived";
 };
 export type Album = { title:string; description:string; cover:string; items:string[] };

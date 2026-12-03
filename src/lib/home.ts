@@ -17,7 +17,7 @@ const pairs:Pair[]=[["title","title","titleEn"],["heroAlt","heroAlt","heroAltEn"
  * untouched default copy uses the built-in English; custom Chinese without an
  * English version is shown as written rather than guessed at.
  */
-const builtIn={zh:["在漫长的夜里，\n收集微小的光。","好奇心，\n是不会熄灭的星。","慢慢地看，\n世界会回应你。","把今天的光，\n寄给以后的自己。","宇宙很大，\n也很近。"],en:["Collecting small lights\nthrough a long night.","Curiosity is a star\nthat never goes out.","Look slowly,\nand the world looks back.","Send today's light\nto your future self.","The universe is vast,\nand very near."]};
+const builtIn={zh:["在漫长的夜里，\n收集微小的光。","好奇心，\n是不会熄灭的星。","慢慢地看，\n世界会回应你。","把今天的光，\n寄给以后的自己。","宇宙很大，\n也很近。"],en:["Collecting small lights\nthrough a long night.","Curiosity is a star\nthat never goes out.","Look slowly,\nthe world looks back.","Send today's light\nto your future self.","The universe is vast,\nand very near."]};
 /** The title first, then the studio's extra taglines, or a few built-in ones. */
 export function homeTitles(content:HomeContent,locale:Locale){
  const written=(locale==="en"?content.altTitlesEn:content.altTitles)?.split(/\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.replace(/\s*[｜|]\s*/,"\n"))??[];

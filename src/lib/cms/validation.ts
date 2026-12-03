@@ -34,7 +34,10 @@ export function validatePicture(input: unknown): PictureInput {
   if((latitude!==null||longitude!==null)&&!validCoordinates(latitude,longitude))throw new InputError("请同时填写有效的纬度（−90 到 90）与经度（−180 到 180）。");
   const place_label=data.place_label===undefined?"":text(data,"place_label",180,false);
   if(place_label&&latitude===null)throw new InputError("添加地点名称时也请选取坐标。");
-  return {place_label,latitude:latitude as number|null,longitude:longitude as number|null,title:text(data,"title",180),english:text(data,"english",180,false),alt:text(data,"alt",500),note:text(data,"note",1000,false),sort_order:Number(data.sort_order),status:status(data)};
+  // Left out unless sent, so callers that never set a date (the About portrait) leave it alone.
+  const taken=data.taken_on;
+  if(taken!==undefined&&taken!==null&&taken!==""&&(typeof taken!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(taken)||Number.isNaN(Date.parse(taken))))throw new InputError("照片日期格式不正确。");
+  return {...(taken===undefined?{}:{taken_on:taken?String(taken):null}),place_label,latitude:latitude as number|null,longitude:longitude as number|null,title:text(data,"title",180),english:text(data,"english",180,false),alt:text(data,"alt",500),note:text(data,"note",1000,false),sort_order:Number(data.sort_order),status:status(data)};
 }
 export function validId(value: string) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value); }
 export function imageExtension(bytes: Uint8Array): "jpg" | "png" | "webp" | null {

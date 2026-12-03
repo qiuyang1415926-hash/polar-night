@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Link from "next/link";
-import { useLocale } from "@/components/locale-provider";
-import { sceneNames, wallpaperSrc, wallpaperSrcSet, wallpapers, type Scene, type Wallpaper } from "@/lib/wallpapers";
+import { wallpaperSrc, wallpaperSrcSet, wallpapers, type Scene, type Wallpaper } from "@/lib/wallpapers";
 
 const STAY = 10000, FADE = 2400;
+/** The photo on show, kept across visits to other pages: coming home shows the same, already-loaded photo. */
+let lastShown = 0;
 const SIZES = "100vw";
 
 /** Fetches and decodes a wallpaper at the size this screen picks, so its fade starts at once. */
@@ -33,7 +33,8 @@ function SceneMotion({ scene }: { scene: Scene }) {
 /**
  * The home cover: the Milky Way, the aurora and Istanbul at blue hour, dissolving one into the next.
  * Kept smooth:
- * - static, pre-sized WebP from this site, so nothing waits on an image server;
+ * - static, pre-sized WebP from this site, so nothing waits on an image server; under each photo, a
+ *   40 px softened copy inlined in the page, so the cover shows the scene from the first paint, never a blank;
  * - only the current photo (and, during a fade, the one leaving) is on the page;
  * - the next photo is fetched early and decoded before its fade begins;
  * - each photo has one slow, unbroken camera move from the moment it arrives, so nothing jumps mid-fade,
@@ -41,8 +42,7 @@ function SceneMotion({ scene }: { scene: Scene }) {
  * - transform and opacity only; everything stops while the cover is scrolled away or the tab is hidden.
  */
 export function WallpaperCover() {
-  const en = useLocale() === "en";
-  const [index, setIndex] = useState(0), [previous, setPrevious] = useState<number | null>(null), [paused, setPaused] = useState(false);
+  const [index, setIndex] = useState(() => lastShown), [previous, setPrevious] = useState<number | null>(null), [paused, setPaused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export function WallpaperCover() {
     const timer = window.setTimeout(async () => {
       await prepare(wallpapers[following]);
       if (cancelled) return;
-      setPrevious(index); setIndex(following);
+      setPrevious(index); setIndex(following); lastShown = following;
     }, STAY);
     return () => { cancelled = true; clearTimeout(early); clearTimeout(timer); };
   }, [paused, index]);
@@ -74,23 +74,18 @@ export function WallpaperCover() {
     return () => clearTimeout(timer);
   }, [previous]);
 
-  const item = wallpapers[index];
   const mounted = previous === null || previous === index ? [index] : [previous, index];
   return <>
     <div ref={root} className="wallpaper-cover" data-paused={paused || undefined} aria-hidden="true">
       {mounted.map(i => {
         const wallpaper = wallpapers[i];
-        return <figure key={wallpaper.id} className={`wallpaper${i === index ? " is-current" : ""}`} style={{ "--focus": wallpaper.focus, "--pan-x": `${wallpaper.pan[0]}%`, "--pan-y": `${wallpaper.pan[1]}%` } as CSSProperties}>
+        return <figure key={wallpaper.id} className={`wallpaper${i === index ? " is-current" : ""}`} style={{ backgroundImage: `url(${wallpaper.blur})`, "--blur": `url(${wallpaper.blur})`, "--focus": wallpaper.focus, "--pan-x": `${wallpaper.pan[0]}%`, "--pan-y": `${wallpaper.pan[1]}%` } as CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static, pre-sized WebP: no optimiser round trip */}
           <img src={wallpaperSrc(wallpaper)} srcSet={wallpaperSrcSet(wallpaper)} sizes={SIZES} alt="" draggable={false} decoding="async" fetchPriority={i === 0 ? "high" : "low"} />
           <SceneMotion scene={wallpaper.scene} />
+          <div className="wallpaper-frost"><div><i /></div></div>
         </figure>;
       })}
     </div>
-    <p className="wallpaper-credit" key={item.id}>
-      <span className="wallpaper-scene">{en ? sceneNames[item.scene].en : sceneNames[item.scene].zh}</span>
-      <span>{en ? item.place : item.placeZh}</span>
-      <Link className="wallpaper-by" href="/credits">{item.author}</Link>
-    </p>
   </>;
 }

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
+import {createContext,startTransition,useCallback,useContext,useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import type {PublicTrack} from "@/lib/site-content";
 import {LinkedText} from "@/components/linked-text";
@@ -49,7 +49,7 @@ export function MusicProvider({children}:{children:ReactNode}){
  const live=useRef({tracks,index,repeat});
  useEffect(()=>{live.current={tracks,index,repeat};},[tracks,index,repeat]);
 
- useEffect(()=>{try{const stored=Number(localStorage.getItem(VOLUME_KEY));const mode=localStorage.getItem(REPEAT_KEY);queueMicrotask(()=>{if(stored>0&&stored<=1)setVolumeState(stored);if(mode==="off"||mode==="all"||mode==="one")setRepeat(mode);});}catch{/* storage unavailable */}},[]);
+ useEffect(()=>{try{const stored=Number(localStorage.getItem(VOLUME_KEY));const mode=localStorage.getItem(REPEAT_KEY);/* A transition: an urgent update here would reach the page before it has hydrated and make React redraw the whole page (the home title replayed). */startTransition(()=>{if(stored>0&&stored<=1)setVolumeState(stored);if(mode==="off"||mode==="all"||mode==="one")setRepeat(mode);});}catch{/* storage unavailable */}},[]);
  useEffect(()=>{for(const element of [corsAudio.current,plainAudio.current])if(element)element.volume=volume;},[volume]);
 
  const loadTracks=useCallback(()=>{

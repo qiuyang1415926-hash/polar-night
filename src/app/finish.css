@@ -572,10 +572,11 @@ html[data-locale="en"] .story-stamp { width: 66px; height: 66px; font-size: 9px;
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Its own layer, so the scroll-linked fade and drift move a finished picture instead of repainting the title. */
-    .hero-title-wrap { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 70vh; will-change: transform, opacity; }
+    .hero-title-wrap, .home-cover .hero-bottom { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 58vh; will-change: transform, opacity; }
   }
 }
-@keyframes hero-drift { to { translate: 0 -60px; opacity: .15; } }
+/* Gone before it reaches the header, so nothing shows through it. */
+@keyframes hero-drift { 60% { opacity: .5; } to { translate: 0 -70px; opacity: 0; } }
 
 /* Footer: Earth on its orbit today. */
 .orbit-clock { display: flex; align-items: center; gap: 14px; margin-right: auto; text-align: left; }
@@ -650,6 +651,10 @@ html { overflow-x: clip; }
 .title-cycler { display: block; width: 100%; padding: 0; margin: 0; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; }
 .title-cycler h1 { margin: 0; padding: 16px 0 26px; font-size: clamp(46px, 7vw, 96px); line-height: 1.28; letter-spacing: .01em; }
 .title-cycler .hero-title-line { display: block; animation: none; }
+/* Every tagline keeps the two lines it was written in: no width cap (the old 950px one broke longer
+   English lines into three, so the title jumped as it changed); a line wraps only if the screen is too narrow, and then evenly. */
+.home-hero .title-cycler h1 { max-width: none; }
+.title-cycler .hero-title-line { text-wrap: balance; }
 .cycle-char { display: inline-block; }
 .cycle-word { display: inline-block; white-space: nowrap; }
 /* "backwards", not "both": once a character has risen it stops being its own animated layer. */

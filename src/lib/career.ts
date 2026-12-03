@@ -43,7 +43,7 @@ export function skillGroups(text?: string) {
 export type Project = { title: string; summary: string; href: string; tag: string; tone: number; image?: string };
 
 /** Work already on this site, shown until the studio lists its own. */
-const builtIn: Omit<Project, "tone">[] = [
+export const builtInProjects: Omit<Project, "tone">[] = [
   { title: "Polar Night", image: "/images/work/polar-night.webp", summary: "This website — a bilingual publishing platform I designed and built end to end: Next.js, Supabase, passkey sign-in and a writing studio.", href: "/about", tag: "Full-stack" },
   { title: "A poet in C", image: "/images/work/poetry.webp", summary: "A character n-gram language model, written in C and trained on my own essays, that writes short lines.", href: "/research#poetry", tag: "Language models" },
   { title: "Cosmic workbench", image: "/images/work/workbench.webp", summary: "Gravity slingshots, the Lorenz attractor, a chaotic double pendulum and a starling murmuration, simulated live.", href: "/research#workbench", tag: "Simulation" },
@@ -52,14 +52,20 @@ const builtIn: Omit<Project, "tone">[] = [
   { title: "Game of Life", image: "/images/work/life.webp", summary: "Conway’s cellular automaton: four simple rules, endlessly surprising patterns.", href: "/research#life", tag: "Complex systems" },
 ];
 
-/** "Title | summary | link | tag" per line; links must be site paths or HTTPS. */
+/** A picture the site can show: one of its own files, or a photo uploaded through the studio. */
+export const projectImage = (value: string) => /^\/(images\/work\/[\w.-]+|api\/media\/[0-9a-f-]{36})$/i.test(value) ? value : "";
+
+/**
+ * "Title | summary | link | tag | picture" per line, as the studio's Selected work editor writes it;
+ * links must be site paths, resource:… or HTTPS. A project without its own picture but with a built-in
+ * one's title keeps that picture.
+ */
 export function projects(profile: Profile | null): Project[] {
   const written = lines(profile?.projects).map(line => {
-    const [title = "", summary = "", href = "", tag = ""] = line.split(/\s*[|｜]\s*/);
-    // A project written in the studio with the same title as a built-in one keeps its picture.
-    return { title, summary, href: /^(\/(?!\/)|https:\/\/)/i.test(href) ? href : "", tag, image: builtIn.find(project => project.title === title)?.image };
+    const [title = "", summary = "", href = "", tag = "", image = ""] = line.split(/\s*[|｜]\s*/);
+    return { title, summary, href: /^(\/(?!\/)|https:\/\/|resource:.)/i.test(href) ? href : "", tag, image: projectImage(image) || builtInProjects.find(project => project.title === title)?.image };
   }).filter(project => project.title);
-  return (written.length ? written : builtIn).map((project, index) => ({ ...project, tone: index % 6 }));
+  return (written.length ? written : builtInProjects).map((project, index) => ({ ...project, tone: index % 6 }));
 }
 
 /** "resource:title" points at a published resource by its title; it is dropped if there is none. */
