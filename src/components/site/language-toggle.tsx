@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
 import { useLocale } from "@/components/locale-provider";
-import { LOCALE_COOKIE, LOCALE_MAX_AGE, htmlLang } from "@/lib/i18n";
+import { LOCALE_COOKIE, htmlLang } from "@/lib/i18n";
 
 /** A two-position switch: 中 / EN. The page re-renders in place; scroll and open windows stay. */
 export function LanguageToggle() {
@@ -14,7 +14,8 @@ export function LanguageToggle() {
   }, [pending]);
   function change() {
     const next = locale === "en" ? "zh" : "en";
-    document.cookie = `${LOCALE_COOKIE}=${next};path=/;max-age=${LOCALE_MAX_AGE};samesite=lax`;
+    // For this browser session only: the next visit opens in English again.
+    document.cookie = `${LOCALE_COOKIE}=${next};path=/;samesite=lax`;
     document.documentElement.lang = htmlLang(next);
     start(() => router.refresh());
   }

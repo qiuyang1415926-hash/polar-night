@@ -4,10 +4,11 @@ import type { NextConfig } from "next";
  * Pages live under app/[lang] and are built once per language, so Vercel keeps them at its edge,
  * close to the visitor, instead of rendering each visit on the server across the ocean. Addresses
  * stay as they were (/writing, never /zh/writing): these rewrites, which run at the edge, pick the copy.
- * Order: the language cookie set by the 中 / EN switch; otherwise English, whatever the browser's language.
+ * Order: the language cookie set by the 中 / EN switch (it lasts for the browser session only, so every
+ * new visit opens in English); otherwise English, whatever the browser's language.
  * (/zh/... and /en/... links are handled earlier by src/proxy.ts: it sets the cookie and redirects.)
  */
-const LANGUAGE_COOKIE = "site-lang";
+const LANGUAGE_COOKIE = "lang-choice";
 // Everything except Next's own files, API and auth handlers, /random, and files with an extension.
 const PAGE = "/:path((?!(?:_next|api|auth|random|zh|en)(?:/|$))(?!.*\\.[a-zA-Z0-9]{2,5}$).*)";
 type Has = { type: "cookie" | "header"; key: string; value: string }[];

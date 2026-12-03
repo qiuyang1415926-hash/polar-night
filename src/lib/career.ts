@@ -39,23 +39,25 @@ export function skillGroups(text?: string) {
   });
 }
 
-export type Project = { title: string; summary: string; href: string; tag: string; tone: number };
+/** image: a picture of the work itself (a screenshot or its title card), 16:10. */
+export type Project = { title: string; summary: string; href: string; tag: string; tone: number; image?: string };
 
 /** Work already on this site, shown until the studio lists its own. */
 const builtIn: Omit<Project, "tone">[] = [
-  { title: "Polar Night", summary: "This website — a bilingual publishing platform I designed and built end to end: Next.js, Supabase, passkey sign-in and a writing studio.", href: "/about", tag: "Full-stack" },
-  { title: "A poet in C", summary: "A character n-gram language model, written in C and trained on my own essays, that writes short lines.", href: "/research#poetry", tag: "Language models" },
-  { title: "Cosmic workbench", summary: "Gravity slingshots, the Lorenz attractor, a chaotic double pendulum and a starling murmuration, simulated live.", href: "/research#workbench", tag: "Simulation" },
-  { title: "French, in 25 lessons", summary: "A self-built course with dialogue, listening, dictation and ordering exercises, and progress kept on your device.", href: "/french", tag: "Learning" },
-  { title: "Introduction to computers", summary: "An introductory lecture on how computers work, written for newcomers.", href: "resource:computer-intro", tag: "Teaching" },
-  { title: "Game of Life", summary: "Conway’s cellular automaton: four simple rules, endlessly surprising patterns.", href: "/research#life", tag: "Complex systems" },
+  { title: "Polar Night", image: "/images/work/polar-night.webp", summary: "This website — a bilingual publishing platform I designed and built end to end: Next.js, Supabase, passkey sign-in and a writing studio.", href: "/about", tag: "Full-stack" },
+  { title: "A poet in C", image: "/images/work/poetry.webp", summary: "A character n-gram language model, written in C and trained on my own essays, that writes short lines.", href: "/research#poetry", tag: "Language models" },
+  { title: "Cosmic workbench", image: "/images/work/workbench.webp", summary: "Gravity slingshots, the Lorenz attractor, a chaotic double pendulum and a starling murmuration, simulated live.", href: "/research#workbench", tag: "Simulation" },
+  { title: "French, in 25 lessons", image: "/images/work/french.webp", summary: "A self-built course with dialogue, listening, dictation and ordering exercises, and progress kept on your device.", href: "/french", tag: "Learning" },
+  { title: "Introduction to computers", image: "/images/work/computer-intro.webp", summary: "An introductory lecture on how computers work, written for newcomers.", href: "resource:computer-intro", tag: "Teaching" },
+  { title: "Game of Life", image: "/images/work/life.webp", summary: "Conway’s cellular automaton: four simple rules, endlessly surprising patterns.", href: "/research#life", tag: "Complex systems" },
 ];
 
 /** "Title | summary | link | tag" per line; links must be site paths or HTTPS. */
 export function projects(profile: Profile | null): Project[] {
   const written = lines(profile?.projects).map(line => {
     const [title = "", summary = "", href = "", tag = ""] = line.split(/\s*[|｜]\s*/);
-    return { title, summary, href: /^(\/(?!\/)|https:\/\/)/i.test(href) ? href : "", tag };
+    // A project written in the studio with the same title as a built-in one keeps its picture.
+    return { title, summary, href: /^(\/(?!\/)|https:\/\/)/i.test(href) ? href : "", tag, image: builtIn.find(project => project.title === title)?.image };
   }).filter(project => project.title);
   return (written.length ? written : builtIn).map((project, index) => ({ ...project, tone: index % 6 }));
 }

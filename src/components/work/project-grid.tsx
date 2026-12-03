@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/career";
@@ -9,8 +10,9 @@ export function ProjectGrid({ projects, all = false, locale = "en" }: { projects
   return <div className={`ap-grid${all ? " is-all" : ""}`}>{projects.map((project, index) => {
     const style = { "--tone": project.tone, "--i": index } as CSSProperties;
     const body = <>
-      {/* A small piece of night sky in the project's own colour: a planet's lit edge rising, and a moon. */}
-      <span className="ap-tile-art" aria-hidden="true"><span className="ap-horizon" /><span className="ap-moon" />
+      {/* The work itself: a screenshot or its title card. Without one, a quiet wash of the card's colour. */}
+      <span className="ap-tile-art" aria-hidden="true">
+        {project.image && <Image src={project.image} alt="" fill sizes={index === 0 && !all ? "(max-width: 640px) 100vw, 560px" : "(max-width: 640px) 100vw, (max-width: 980px) 50vw, 380px"} />}
         {all && <span className="ap-tile-no">{String(index + 1).padStart(2, "0")}</span>}</span>
       <span className="ap-tile-body">
         {project.tag && <span className="ap-tile-tag">{project.tag}</span>}

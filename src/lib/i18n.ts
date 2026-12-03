@@ -8,8 +8,9 @@
 export type Locale = "zh" | "en";
 export type Translate = (zh: string, en: string) => string;
 
-export const LOCALE_COOKIE = "site-lang";
-export const LOCALE_MAX_AGE = 60 * 60 * 24 * 365;
+/** Chosen with the 中 / EN switch. A session cookie: each new visit opens in English until 中 is clicked.
+ * (Renamed from "site-lang", whose year-long choices no longer apply.) */
+export const LOCALE_COOKIE = "lang-choice";
 
 export const isLocale = (value: unknown): value is Locale => value === "zh" || value === "en";
 export const translator = (locale: Locale): Translate => (zh, en) => (locale === "en" ? en : zh);

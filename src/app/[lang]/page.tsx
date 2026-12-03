@@ -8,7 +8,7 @@ import {sections} from "@/lib/content";
 import {homeTitles,localizeHome} from "@/lib/home";
 import {TitleCycler} from "@/components/home/title-cycler";
 import {CoverWatcher} from "@/components/home/cover-watcher";
-import {CosmosCover} from "@/components/home/cosmos-cover";
+import {WallpaperCover} from "@/components/home/wallpaper-cover";
 import {ProjectGrid} from "@/components/work/project-grid";
 import {displayName,projects,resolveProjects} from "@/lib/career";
 import {getTranslator,type LangParams} from "@/lib/i18n-server";
@@ -27,7 +27,7 @@ export default async function Home({params}:{params:LangParams}){
  const content=localizeHome(home,locale),today=shanghaiDate(new Date().toISOString());
  return <>
   <section className="home-hero home-cover">
-   <CosmosCover/>
+   <WallpaperCover/>
    <div className="cover-shade" aria-hidden="true"/>
    <HeroSky/>
    <CoverWatcher/>

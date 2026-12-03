@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import {ownerPath} from "@/lib/auth/paths";
 import { getSupabaseConfig } from "@/lib/supabase/config";
-import { LOCALE_COOKIE, LOCALE_MAX_AGE } from "@/lib/i18n";
+import { LOCALE_COOKIE } from "@/lib/i18n";
 
 /** /en/... and /zh/... are shareable language links: remember the choice, keep one set of URLs. */
 function languageLink(request: NextRequest) {
@@ -11,7 +11,7 @@ function languageLink(request: NextRequest) {
   const target = request.nextUrl.clone();
   target.pathname = request.nextUrl.pathname.slice(match[0].length) || "/";
   const response = NextResponse.redirect(target);
-  response.cookies.set(LOCALE_COOKIE, match[1], { path: "/", maxAge: LOCALE_MAX_AGE, sameSite: "lax" });
+  response.cookies.set(LOCALE_COOKIE, match[1], { path: "/", sameSite: "lax" });
   return response;
 }
 

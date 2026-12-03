@@ -2,7 +2,7 @@
 import { NavigationLink as Link } from "@/components/navigation-link";
 import { AuthLink } from "@/components/auth-link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { SiteSearch } from "./site/search";
 import { Appearance } from "./site/appearance";
 import { LanguageToggle } from "./site/language-toggle";
@@ -12,6 +12,8 @@ import { sections } from "@/lib/content";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  // The page's section ("writing", "mailbox", …) picks the site's tint: each section has its own colour.
+  useEffect(() => { document.documentElement.dataset.section = pathname.split("/")[1] || "home"; }, [pathname]);
   const locale = useLocale();
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -33,7 +35,7 @@ export function SiteHeader() {
   return <header className="site-header"><div className="header-inner">
     <div className="brand-group">
       <Link className="wordmark" href="/" prefetch onClick={() => setOpen(false)} aria-label={t("星球的极夜首页", "Polar Night — home")}><span className="wordmark-star" aria-hidden="true" />{wordmark[locale]}</Link>
-      <Link className="guide-button" href="/guide" prefetch aria-current={pathname === "/guide" ? "page" : undefined} onClick={() => setOpen(false)}><span className="guide-button-icon" aria-hidden="true" />{t("指南", "Guide")}</Link>
+      <Link className="guide-button" href="/guide" prefetch aria-current={pathname === "/guide" ? "page" : undefined} onClick={() => setOpen(false)}>{t("指南", "Guide")}</Link>
     </div>
     <nav ref={nav} className="desktop-nav" aria-label={t("主导航", "Main navigation")} onPointerMove={follow} onPointerLeave={() => setGlider(value => ({ ...value, visible: false }))}>
       <span className="nav-glider" data-glide={glider.glide || undefined} aria-hidden="true" style={{ transform: `translate(${glider.left}px, ${glider.top}px)`, width: glider.width, height: glider.height, opacity: glider.visible ? 1 : 0 }} />

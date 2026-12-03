@@ -14,19 +14,15 @@ html:is([data-theme="dark"], [data-theme="blue"]) { --ap-tile: rgb(255 255 255 /
 
 /* ---------- The Guide button beside the wordmark ---------- */
 .brand-group { display: flex; align-items: center; gap: 14px; flex: none; }
-.guide-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px 0 12px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--foreground);
-  background: linear-gradient(135deg, oklch(.94 .04 245), oklch(.92 .055 295)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), 0 8px 18px -12px oklch(.45 .13 270 / .7); transition: transform .35s var(--ap-ease), box-shadow .35s var(--ap-ease); }
-.guide-button:hover { color: var(--foreground); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 12px 22px -12px oklch(.45 .13 270 / .8); }
-.guide-button:active { transform: scale(.96); }
-.guide-button[aria-current="page"] { box-shadow: inset 0 0 0 2px oklch(.6 .12 270 / .55); }
-/* A small compass: a round dial with a needle that swings when you come near. */
-.guide-button-icon { position: relative; width: 18px; height: 18px; border-radius: 50%; background: oklch(.55 .14 265); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
-.guide-button-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 10px; margin: -5px 0 0 -2px; border-radius: 4px; background: linear-gradient(#fff 50%, rgb(255 255 255 / .45) 50%); rotate: 35deg; transition: rotate .6s cubic-bezier(.3, 1.6, .5, 1); }
-.guide-button:hover .guide-button-icon::after { rotate: -20deg; }
+.guide-button { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--foreground);
+  border: 1px solid var(--line); background: transparent; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+.guide-button:hover { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+.guide-button:active { scale: .96; }
+.guide-button[aria-current="page"] { border-color: transparent; background: var(--foreground); color: var(--background); }
 .guide-button .navigation-hint { display: none; }
-html:is([data-theme="dark"], [data-theme="blue"]) .guide-button { background: linear-gradient(135deg, oklch(.36 .06 245), oklch(.34 .07 295)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
-html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button { color: #fff; background: rgb(255 255 255 / .15); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
-@media (max-width: 700px) { .brand-group { gap: 8px; } .guide-button { min-height: 32px; padding: 0 12px 0 9px; font-size: 13px; gap: 6px; } .guide-button-icon { width: 15px; height: 15px; } }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button { color: #fff; border-color: rgb(255 255 255 / .35); background: transparent; }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button:hover { background: rgb(255 255 255 / .12); }
+@media (max-width: 700px) { .brand-group { gap: 8px; } .guide-button { min-height: 30px; padding: 0 12px; font-size: 13px; } }
 
 /* ---------- Shared pieces ---------- */
 .ap-chevron { display: inline-flex; align-items: center; gap: 7px; color: var(--ap-link); font-size: 17px; font-weight: 400; line-height: 1.4; border: 0; padding: 0; }
@@ -39,29 +35,50 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button { color: #fff
 .ap-pill-small { min-height: 36px; padding: 0 18px; font-size: 14px; }
 .ap-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 30px; }
 
-/* ---------- Home cover: one body of the solar system at a time ---------- */
-.home-cover .cosmos-cover { position: absolute; inset: 0; z-index: -3; overflow: hidden; background: radial-gradient(120% 90% at 72% 48%, #0c1636 0, #050a1c 48%, #020309 100%); contain: strict; }
-.cosmos-body { position: absolute; top: 50%; right: max(-8vw, -140px); width: calc(min(88vh, 60vw) * var(--scale, 1)); aspect-ratio: var(--aspect, 1); margin: 0; translate: 0 -50%; opacity: 0; transition: opacity 2.2s ease; }
-.cosmos-body.is-current { opacity: 1; }
-.cosmos-body img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
-/* A soft light around each body in its own colour. */
-.cosmos-body::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow) / .22), rgb(var(--glow) / .06) 70%, transparent); scale: 1.16; }
-.cosmos-body.is-wide { width: min(112vh, 80vw); right: max(-18vw, -280px); rotate: -9deg; }
-.cosmos-body.is-wide::before { inset: 18% 32%; }
+/* ---------- Home cover: wallpapers that dissolve one into the next ---------- */
+.home-cover .wallpaper-cover { position: absolute; inset: 0; z-index: -3; overflow: hidden; background: #0a1430; contain: strict; }
+.wallpaper { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 2.4s cubic-bezier(.45, 0, .25, 1); }
+.wallpaper.is-current { opacity: 1; }
+.wallpaper img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); user-select: none; }
+/* One slow camera move per photo, from the moment it arrives until it has gone: it never restarts mid-fade. */
 @media (prefers-reduced-motion: no-preference) {
-  .cosmos-body img { animation: body-drift 26s ease-in-out infinite alternate; }
-  .cosmos-cover[data-paused] * { animation-play-state: paused !important; }
+  .wallpaper img { animation: wallpaper-drift 15s cubic-bezier(.33, 0, .5, 1) both; will-change: transform; }
+  .wallpaper-cover[data-paused] * { animation-play-state: paused !important; }
 }
-@keyframes body-drift { from { translate: 0 0; scale: 1; rotate: 0deg; } to { translate: -2% 1.5%; scale: 1.05; rotate: 3deg; } }
-.cosmos-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 12px; margin: 0; font-size: 12px; color: rgb(232 238 255 / .68); }
-.cosmos-name { padding: 3px 12px; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 600; }
-.cosmos-by { color: rgb(232 238 255 / .45); }
-@media (prefers-reduced-motion: no-preference) { .cosmos-credit { animation: rise-in .9s var(--ap-ease) both; } }
-@media (max-width: 760px) {
-  .cosmos-body { top: 32%; right: auto; left: 50%; width: calc(112vw * var(--scale, 1)); translate: -50% -50%; }
-  .cosmos-body.is-wide { width: 170vw; left: 50%; right: auto; }
-  .cosmos-credit { right: 22px; bottom: 12px; }
-}
+@keyframes wallpaper-drift { from { scale: 1.16; translate: calc(var(--pan-x) * -1) calc(var(--pan-y) * -1); } to { scale: 1.04; translate: var(--pan-x) var(--pan-y); } }
+
+/* Live touches over each scene. */
+.scene-motion { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scene-motion i, .scene-motion b { position: absolute; display: block; }
+@media (prefers-reduced-motion: reduce) { .scene-motion { display: none; } }
+/* The Milky Way: stars that twinkle, and now and then a meteor. */
+.twinkle { border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgb(200 220 255 / .8); animation: twinkle ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .1; scale: .6; } to { opacity: 1; scale: 1.25; } }
+.meteor { width: 160px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .9)); rotate: 28deg; opacity: 0; animation: meteor 14s cubic-bezier(.3, 0, .7, 1) infinite; }
+@keyframes meteor { 0% { opacity: 0; translate: 0 0; } 1% { opacity: 1; } 6% { opacity: 0; translate: 340px 180px; } 100% { opacity: 0; translate: 340px 180px; } }
+/* The aurora: soft curtains of light that sway and breathe. */
+.curtain { top: -10%; height: 75%; border-radius: 50%; opacity: .5; transform-origin: 50% 0; }
+.curtain.is-a { left: 0; width: 60%; background: radial-gradient(ellipse 50% 60% at 50% 30%, rgb(110 255 190 / .55), transparent 70%); animation: sway 9s ease-in-out infinite alternate; }
+.curtain.is-b { left: 35%; width: 55%; background: radial-gradient(ellipse 45% 55% at 50% 35%, rgb(90 230 220 / .45), transparent 70%); animation: sway 12s ease-in-out -4s infinite alternate-reverse; }
+.curtain.is-c { left: 55%; width: 45%; background: radial-gradient(ellipse 45% 50% at 50% 25%, rgb(190 140 255 / .4), transparent 70%); animation: sway 10s ease-in-out -7s infinite alternate; }
+@keyframes sway { from { opacity: .2; translate: -6% 0; scale: 1 .9; rotate: -4deg; } to { opacity: .75; translate: 6% 3%; scale: 1.08 1.12; rotate: 4deg; } }
+/* Istanbul: evening haze drifting over the city, and light trembling on the water. */
+.haze { left: -30%; width: 160%; border-radius: 50%; }
+.haze.is-a { top: 8%; height: 40%; background: radial-gradient(ellipse 40% 50% at 50% 50%, rgb(150 180 255 / .22), transparent 70%); animation: haze 26s ease-in-out infinite alternate; }
+.haze.is-b { top: 40%; height: 35%; background: radial-gradient(ellipse 35% 50% at 50% 50%, rgb(255 205 150 / .16), transparent 70%); animation: haze 32s ease-in-out -10s infinite alternate-reverse; }
+@keyframes haze { from { translate: -12% 0; opacity: .5; } to { translate: 12% -4%; opacity: 1; } }
+.shimmer { left: -10%; right: -10%; bottom: 6%; height: 22%; opacity: .45;
+  background: repeating-linear-gradient(180deg, transparent 0 7px, rgb(255 225 170 / .16) 7px 8px, transparent 8px 15px);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 60%, #000, transparent); mask-image: radial-gradient(ellipse 60% 70% at 50% 60%, #000, transparent);
+  animation: shimmer 3.2s ease-in-out infinite alternate; }
+@keyframes shimmer { from { translate: -1.5% 0; opacity: .25; } to { translate: 1.5% 2px; opacity: .55; } }
+
+.wallpaper-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 12px; margin: 0; font-size: 12px; color: rgb(232 238 255 / .72); }
+.wallpaper-scene { padding: 3px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); color: #fff; font-weight: 600; }
+.home-cover .wallpaper-by { color: rgb(232 238 255 / .5); }
+.home-cover .wallpaper-by:hover { color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .wallpaper-credit { animation: rise-in .9s var(--ap-ease) both; } }
+@media (max-width: 760px) { .wallpaper-credit { right: 22px; bottom: 12px; } }
 
 /* ---------- The name page ---------- */
 .ap-me { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: min(78vh, 760px); padding: 100px 0 60px; text-align: center; scroll-margin-top: 40px; }
@@ -90,25 +107,12 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button { color: #fff
   box-shadow: 0 0 0 1px var(--ap-hair), 0 2px 4px rgb(16 24 64 / .03), 0 22px 44px -30px rgb(16 24 64 / .35); transition: translate .6s var(--ap-ease), box-shadow .6s var(--ap-ease); }
 .ap-tile:hover { color: var(--ap-ink); translate: 0 -5px; box-shadow: 0 0 0 1px var(--ap-hair), 0 4px 8px rgb(16 24 64 / .04), 0 34px 60px -30px rgb(16 24 64 / .45); }
 .ap-tile.is-wide { grid-column: span 2; flex-direction: row-reverse; }
-.ap-tile-art { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 26px; isolation: isolate;
-  background: radial-gradient(110% 90% at 30% 0%, oklch(.36 .09 var(--h)), oklch(.2 .06 var(--h)) 55%, oklch(.13 .035 var(--h))); }
-.ap-tile.is-wide .ap-tile-art { flex: 1.15; aspect-ratio: auto; min-height: 320px; }
-/* A few fixed stars. */
-.ap-tile-art::before { content: ""; position: absolute; inset: 0; opacity: .8; background:
-  radial-gradient(1.5px 1.5px at 14% 22%, #fff, transparent), radial-gradient(1px 1px at 33% 12%, #fff, transparent), radial-gradient(1.2px 1.2px at 71% 18%, #fff, transparent),
-  radial-gradient(1px 1px at 86% 34%, #fff, transparent), radial-gradient(1.4px 1.4px at 52% 30%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 8% 48%, rgb(255 255 255 / .6), transparent); }
-/* The lit edge of a large planet, rising from below. */
-.ap-horizon { position: absolute; left: 50%; top: 66%; width: 170%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 0%, oklch(.78 .13 var(--h)) 0, oklch(.5 .13 var(--h)) 9%, oklch(.24 .07 var(--h)) 26%, oklch(.12 .03 var(--h)) 45%);
-  box-shadow: 0 -8px 50px -6px oklch(.72 .15 var(--h) / .65), inset 0 1.5px 0 oklch(.92 .07 var(--h) / .8); transition: top 1s var(--ap-ease); }
-/* A moon, placed differently on each card. */
-.ap-moon { position: absolute; left: calc(18% + mod(var(--i, 0), 3) * 27%); top: 20%; width: 13%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, oklch(.97 .03 var(--h)), oklch(.76 .1 var(--h)) 45%, oklch(.42 .1 var(--h)) 100%);
-  box-shadow: 0 0 26px oklch(.8 .12 var(--h) / .45); transition: translate 1s var(--ap-ease), scale 1s var(--ap-ease); }
-.ap-tile.is-wide .ap-moon { width: 11%; left: 26%; }
-.ap-tile:hover .ap-horizon { top: 60%; }
-.ap-tile:hover .ap-moon { translate: 14% -10%; scale: 1.06; }
-.ap-tile-no { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ap-tile-art { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 24px; isolation: isolate;
+  background: radial-gradient(110% 90% at 30% 0%, oklch(.36 .09 var(--h)), oklch(.2 .06 var(--h)) 55%, oklch(.13 .035 var(--h))); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+.ap-tile.is-wide .ap-tile-art { flex: 0 0 58%; aspect-ratio: 16 / 10; align-self: center; }
+.ap-tile-art img { object-fit: cover; transition: scale 1.2s var(--ap-ease); }
+.ap-tile:hover .ap-tile-art img { scale: 1.04; }
+.ap-tile-no { position: absolute; z-index: 1; top: 16px; left: 16px; backdrop-filter: blur(8px); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ap-tile-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; padding: 22px 20px 16px; }
 .ap-tile.is-wide .ap-tile-body { padding: 32px 30px 24px; justify-content: center; }
 .ap-tile-tag { padding: 3px 12px; border-radius: 999px; background: oklch(.95 .035 var(--h)); font-size: 13px; font-weight: 600; color: oklch(.48 .13 var(--h)); }
@@ -121,7 +125,7 @@ html:is([data-theme="dark"], [data-theme="blue"]) .ap-tile-tag { background: okl
 @media (max-width: 640px) {
   .ap-grid { grid-template-columns: 1fr; gap: 16px; }
   .ap-tile, .ap-tile.is-wide { grid-column: auto; flex-direction: column; border-radius: 30px; }
-  .ap-tile.is-wide .ap-tile-art { aspect-ratio: 16 / 10; min-height: 0; flex: none; }
+  .ap-tile.is-wide .ap-tile-art { flex: none; width: auto; }
   .ap-tile.is-wide .ap-tile-body { padding: 22px 20px 16px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -174,9 +178,6 @@ html { font-synthesis-style: none; }
 .site-stats { overflow: hidden; }
 .postcard-write textarea { border-radius: 14px; }
 .music-spectrum { border-radius: 14px; }
-/* With the guide moved to its own page, the title keeps to the left half so it never runs over the planet. */
-.home-cover .hero-title-wrap { max-width: min(56vw, 780px); }
-@media (max-width: 760px) { .home-cover .hero-title-wrap { max-width: none; } }
 
 /* ---------- Mailbox: planet stamps, the journey, the letter sky, a letter to your future self ---------- */
 .postcard-stamp.is-planet { width: auto; height: auto; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; -webkit-mask: none; mask: none; rotate: none; }
@@ -242,3 +243,39 @@ html:is([data-theme="dark"], [data-theme="blue"]) #explore .path-kicker { color:
 .featured-grid.is-single .featured-research h3 { margin: 0; }
 .featured-grid.is-single .featured-research .home-action { margin: 0; align-self: center; }
 @media (max-width: 700px) { .featured-grid.is-single .featured-research { grid-template-columns: 1fr; justify-items: start; } }
+
+/* ---------- One palette for the whole site: each section has its own aurora hue ----------
+ * The hues run from cyan through violet to rose, the same order as the home page's list of sections.
+ * Light pages use deeper tones; the dark and blue themes use lighter ones, so contrast holds in all three. */
+:root { --hue: 250; }
+html[data-section="writing"] { --hue: 200; } html[data-section="aesthetics"] { --hue: 238; } html[data-section="french"] { --hue: 276; }
+html[data-section="research"] { --hue: 314; } html[data-section="resources"] { --hue: 352; } html[data-section="board"] { --hue: 175; }
+html[data-section="mailbox"] { --hue: 330; } html[data-section="about"], html[data-section="guide"] { --hue: 255; }
+:root { --tint: oklch(.56 .15 var(--hue)); --tint-ink: oklch(.48 .14 var(--hue)); --tint-soft: oklch(.94 .035 var(--hue));
+  --aurora: linear-gradient(90deg, oklch(.72 .13 195), oklch(.6 .16 265), oklch(.66 .17 330)); }
+html:is([data-theme="dark"], [data-theme="blue"]) { --tint: oklch(.8 .11 var(--hue)); --tint-ink: oklch(.86 .09 var(--hue)); --tint-soft: oklch(.34 .06 var(--hue));
+  --aurora: linear-gradient(90deg, oklch(.82 .11 195), oklch(.74 .13 265), oklch(.78 .13 330)); }
+
+::selection { background: color-mix(in srgb, var(--tint) 28%, transparent); }
+:focus-visible { outline-color: var(--tint); }
+.page-intro .title-dot, html[data-theme="blue"] .page-intro .title-dot { color: var(--tint); }
+.section-block > .section-heading h2::before { color: var(--tint) !important; }
+html[data-section="home"] .section-block:nth-of-type(3n+1) > .section-heading h2::before { --hue: 200; }
+html[data-section="home"] .section-block:nth-of-type(3n+2) > .section-heading h2::before { --hue: 276; }
+html[data-section="home"] .section-block:nth-of-type(3n) > .section-heading h2::before { --hue: 330; }
+.route-progress { background: var(--aurora); }
+@supports (animation-timeline: scroll()) {
+  .site-header::after { background: var(--aurora); }
+  html[data-scrolled] .site-header::after { opacity: .9; }
+  .site-header::before { background: oklch(.66 .17 330); box-shadow: 0 0 10px 2px oklch(.66 .17 330 / .5); }
+}
+.text-link:hover, .ap-chevron:hover { color: var(--tint-ink); }
+/* The navigation: each section's link takes its own hue when you point at it or are on it. */
+.desktop-nav a { transition: color .3s ease; }
+.desktop-nav a[href="/writing"] { --hue: 200; } .desktop-nav a[href="/aesthetics"] { --hue: 238; } .desktop-nav a[href="/french"] { --hue: 276; }
+.desktop-nav a[href="/research"] { --hue: 314; } .desktop-nav a[href="/resources"] { --hue: 352; } .desktop-nav a[href="/board"] { --hue: 175; }
+.desktop-nav a[href="/mailbox"] { --hue: 330; } .desktop-nav a[href="/about"] { --hue: 255; }
+html:is([data-theme]) .desktop-nav a:is(:hover, [aria-current="page"]) { color: var(--tint-ink); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a:is(:hover, [aria-current="page"]) { color: #fff; }
+/* Page-title drawings (ink lines, orbits, the Game of Life) are drawn in the section's hue. */
+.intro-motif { color: var(--tint); opacity: .55; }
