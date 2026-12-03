@@ -18,7 +18,7 @@ export function SiteHeader() {
   const nav = useRef<HTMLElement>(null);
   const [glider, setGlider] = useState({ left: 0, top: 0, width: 0, height: 0, visible: false, glide: false });
   const links = [
-    { href: "/work", label: t("作品", "Work"), current: pathname.startsWith("/work") },
+    { href: "/work", label: t("作品", "Work"), current: pathname.startsWith("/work"), lead: true },
     ...sections.map(s => ({ href: s.href, label: t(s.nav, s.navEn), current: pathname.startsWith(s.href) })),
     { href: "/board", label: t("展板", "Board"), current: pathname === "/board" },
     { href: "/mailbox", label: t("信箱", "Mailbox"), current: pathname === "/mailbox" },
@@ -32,15 +32,15 @@ export function SiteHeader() {
     setGlider(value => ({ left: item.left - box.left, top: item.top - box.top, width: item.width, height: item.height, visible: true, glide: value.visible }));
   }
   return <header className="site-header"><div className="header-inner">
-    <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label={t("星球的极夜首页", `${wordmark.en} — home`)}><span className="wordmark-star" aria-hidden="true" />{wordmark[locale]}</Link>
+    <Link className="wordmark" href="/" prefetch onClick={() => setOpen(false)} aria-label={t("星球的极夜首页", "Polar Night — home")}><span className="wordmark-star" aria-hidden="true" />{wordmark[locale]}</Link>
     <nav ref={nav} className="desktop-nav" aria-label={t("主导航", "Main navigation")} onPointerMove={follow} onPointerLeave={() => setGlider(value => ({ ...value, visible: false }))}>
       <span className="nav-glider" data-glide={glider.glide || undefined} aria-hidden="true" style={{ transform: `translate(${glider.left}px, ${glider.top}px)`, width: glider.width, height: glider.height, opacity: glider.visible ? 1 : 0 }} />
-      {links.map(link => <Link key={link.href} href={link.href} prefetch aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
+      {links.map(link => <Link key={link.href} href={link.href} prefetch className={"lead" in link ? "nav-lead" : undefined} aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
     </nav>
     <div className="header-actions"><SiteSearch /><Appearance /><LanguageToggle /><AuthLink />
       <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? t("关闭 −", "Close −") : t("菜单 +", "Menu +")}</button>
     </div>
   </div>
-  {open && <nav id="mobile-navigation" className="mobile-nav" aria-label={t("移动端主导航", "Mobile navigation")}>{links.map((link, index) => <Link key={link.href} href={link.href} prefetch onClick={() => setOpen(false)} aria-current={link.current ? "page" : undefined} style={{ animationDelay: `${index * 35}ms` }}>{link.label}</Link>)}</nav>}
+  {open && <nav id="mobile-navigation" className="mobile-nav" aria-label={t("移动端主导航", "Mobile navigation")}>{links.map((link, index) => <Link key={link.href} href={link.href} prefetch className={"lead" in link ? "nav-lead" : undefined} onClick={() => setOpen(false)} aria-current={link.current ? "page" : undefined} style={{ animationDelay: `${index * 35}ms` }}>{link.label}</Link>)}</nav>}
   </header>;
 }
