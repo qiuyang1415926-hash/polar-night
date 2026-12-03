@@ -1,51 +1,35 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useLocale } from "@/components/locale-provider";
-import { bodies, epicUrl, sdoUrl, type Body } from "@/lib/celestial";
+import { bodies, distanceNow, formatDistance, srcSet, type Body } from "@/lib/celestial";
 
-const STAY = 14000, FADE = 2400;
+const STAY = 13000, FADE = 2200;
+const noop = () => () => {};
+const sizes = (body: Body) => body.aspect > 1.5 ? "(max-width: 760px) 170vw, min(128vh, 90vw)" : "(max-width: 760px) 112vw, min(88vh, 60vw)";
+/** Fetches and decodes a body's picture at the size this screen picks, so its fade starts at once. */
+function prepare(body: Body) {
+  const image = new window.Image();
+  image.sizes = sizes(body); image.srcset = srcSet(body); image.src = body.src;
+  return image.decode().catch(() => {});
+}
 
 /**
- * The home cover: one celestial body at a time, slowly turning or drifting, then dissolving into the
- * next. Kept light so the page stays smooth:
- * - only the current body (and, for the length of a fade, the previous one) is on the page;
- * - the next picture is decoded before the switch, never in the middle of a fade;
- * - live NASA pictures are fetched only once the page is idle, and replace the site's own copy
- *   only after they have fully decoded;
+ * The home cover: one body of the solar system at a time, drifting slowly, then dissolving into the next.
+ * Kept light so the page stays smooth:
+ * - the pictures are this site's own: cut out, graded to one tone, saved as small WebP at two sizes and
+ *   served as static files, so nothing waits on an image server;
+ * - only the current body (and, during a fade, the previous one) is on the page;
+ * - the next picture is fetched at the size this screen needs and decoded before the switch;
  * - everything stops while the cover is scrolled away or the tab is hidden;
- * - all motion is transform/opacity, so it runs on the compositor.
+ * - motion is transform and opacity only, which the compositor runs without the main thread.
  */
 export function CosmosCover() {
   const en = useLocale() === "en";
-  const [index, setIndex] = useState(0), [previous, setPrevious] = useState<number | null>(null);
-  const [sources, setSources] = useState<Record<string, string>>({});
-  const [live, setLive] = useState<Record<string, boolean>>({});
-  const [paused, setPaused] = useState(false);
-  const root = useRef<HTMLDivElement>(null), shown = useRef(0), sourcesRef = useRef(sources);
-  useEffect(() => { sourcesRef.current = sources; }, [sources]);
+  const [index, setIndex] = useState(0), [previous, setPrevious] = useState<number | null>(null), [paused, setPaused] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  // The distance is worked out on the visitor's clock, after hydration, so server and browser agree.
+  const client = useSyncExternalStore(noop, () => true, () => false);
 
-  // Live pictures, once the page has settled.
-  useEffect(() => {
-    const controller = new AbortController();
-    const large = devicePixelRatio > 1.5 && innerWidth > 1100 && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const take = async (body: Body, url: string) => {
-      const image = new Image(); image.src = url;
-      await image.decode();
-      if (controller.signal.aborted) return;
-      setSources(value => ({ ...value, [body.id]: url })); setLive(value => ({ ...value, [body.id]: true }));
-    };
-    const start = () => {
-      for (const body of bodies) {
-        if (body.live === "sdo-171" || body.live === "sdo-304") take(body, sdoUrl(body.live === "sdo-171" ? "0171" : "0304", large)).catch(() => {});
-        if (body.live === "epic") epicUrl(controller.signal).then(({ url }) => take(body, url)).catch(() => {});
-      }
-    };
-    // Safari has no requestIdleCallback: wait a moment instead.
-    const idle = typeof requestIdleCallback === "function", handle = idle ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 2000);
-    return () => { controller.abort(); if (idle) cancelIdleCallback(handle as number); else clearTimeout(handle); };
-  }, []);
-
-  // Pause while scrolled away or hidden.
   useEffect(() => {
     const node = root.current; if (!node) return;
     let visible = true;
@@ -55,35 +39,44 @@ export function CosmosCover() {
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); };
   }, []);
 
-  // The slow cycle.
   useEffect(() => {
     if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let cancelled = false, clear = 0;
-    const timer = window.setInterval(async () => {
-      const next = (shown.current + 1) % bodies.length, body = bodies[next];
-      const image = new Image(); image.src = sourcesRef.current[body.id] ?? body.local;
-      try { await image.decode(); } catch { /* show it anyway; it fades in as it arrives */ }
+    let cancelled = false;
+    const following = (index + 1) % bodies.length;
+    // The next body is fetched while this one is on show, and decoded again just before the switch.
+    const early = window.setTimeout(() => prepare(bodies[following]), 2500);
+    const timer = window.setTimeout(async () => {
+      await prepare(bodies[following]);
       if (cancelled) return;
-      setPrevious(shown.current); shown.current = next; setIndex(next);
-      clear = window.setTimeout(() => setPrevious(null), FADE + 200);
+      setPrevious(index); setIndex(following);
     }, STAY);
-    return () => { cancelled = true; clearInterval(timer); clearTimeout(clear); };
-  }, [paused]);
+    return () => { cancelled = true; clearTimeout(early); clearTimeout(timer); };
+  }, [paused, index]);
+
+  // Once the fade is over, the body that left is taken off the page.
+  useEffect(() => {
+    if (previous === null) return;
+    const timer = window.setTimeout(() => setPrevious(null), FADE + 200);
+    return () => clearTimeout(timer);
+  }, [previous]);
 
   const body = bodies[index];
+  const mounted = previous === null || previous === index ? [index] : [previous, index];
+  const distance = client && body.id !== "earth" ? formatDistance(distanceNow(body.id), en) : "";
   return <>
     <div ref={root} className="cosmos-cover" data-paused={paused || undefined} aria-hidden="true">
-      {(previous === null || previous === index ? [index] : [previous, index]).map(i => {
-        const item = bodies[i];
-        return <figure key={item.id} className={`cosmos-body is-${item.motion}${i === index ? " is-current" : ""}`} style={{ "--glow": item.glow } as CSSProperties}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- live NASA pictures from other origins, swapped in after they decode */}
-          <img src={sources[item.id] ?? item.local} alt="" decoding="async" fetchPriority={i === 0 ? "high" : "low"} draggable={false} />
+      {mounted.map(i => {
+        const item = bodies[i], wide = item.aspect > 1.5;
+        return <figure key={item.id} className={`cosmos-body${wide ? " is-wide" : ""}${i === index ? " is-current" : ""}`} style={{ "--glow": item.glow, "--aspect": item.aspect, "--scale": item.scale ?? 1 } as CSSProperties}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static, pre-sized WebP: no optimiser round trip */}
+          <img src={item.src} srcSet={srcSet(item)} sizes={sizes(item)} alt="" draggable={false} decoding="async" fetchPriority={i === 0 ? "high" : "low"} />
         </figure>;
       })}
     </div>
     <p className="cosmos-credit" key={body.id}>
-      {live[body.id] && <span className="cosmos-live">{en ? "Live" : "实时"}</span>}
-      <span>{en ? body.name : body.nameZh}</span><span aria-hidden="true">·</span><span>{body.credit}</span>
+      <span className="cosmos-name">{en ? body.name : body.nameZh}</span>
+      {body.id === "earth" ? <span>{en ? "you are here" : "你在这里"}</span> : distance && <span>{en ? `${distance} away, right now` : `此刻距你 ${distance}`}</span>}
+      <span className="cosmos-by">{body.credit}</span>
     </p>
   </>;
 }

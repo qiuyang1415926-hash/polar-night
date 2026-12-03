@@ -29,6 +29,7 @@ export const resourceFormats: Record<string, Format> = {
   // Stored as plain text on purpose: storage never serves it as a live page. Only the site's own
   // route renders it, as text/html under a sandbox CSP, so its scripts never touch the site.
   html: { label: "HTML", mime: "text/plain", signature: "text", page: true },
+  htm: { label: "HTML", mime: "text/plain", signature: "text", page: true },
 };
 
 const extensions = Object.keys(resourceFormats);

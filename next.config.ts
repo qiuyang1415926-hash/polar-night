@@ -31,7 +31,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // The board used to take its day as ?date=; each day now has its own cacheable address.
-    return [{ source: "/board", has: [{ type: "query", key: "date", value: "(?<day>\\d{4}-\\d{2}-\\d{2})" }], destination: "/board/:day", permanent: true }];
+    // The work page became the guide.
+    return [{ source: "/work", destination: "/guide", permanent: true }, { source: "/board", has: [{ type: "query", key: "date", value: "(?<day>\\d{4}-\\d{2}-\\d{2})" }], destination: "/board/:day", permanent: true }];
   },
   async rewrites() {
     const rules = (source: string, to: (lang: string) => string) =>

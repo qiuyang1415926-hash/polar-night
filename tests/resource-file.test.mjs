@@ -52,3 +52,16 @@ test("resource files: HTML is a sandboxed page, never shown as text or served by
  // public/fonts/rounded.css is the copy HTML resources load; keep it identical to the site's own.
  assert.equal(readFileSync("public/fonts/rounded.css","utf8"),readFileSync("src/app/fonts.css","utf8"));
 });
+
+test("resource files: .htm is a web page too, and a page is served sandboxed with the helper and font",async()=>{
+ assert.equal(resourceFormat("old-page.htm").page,true);
+ assert.equal(resourceFilePath.test("00000000-0000-0000-0000-000000000000/11111111-1111-1111-1111-111111111111.htm"),true);
+ const {resourcePageResponse}=await import("../src/lib/cms/resource-page.ts");
+ const response=resourcePageResponse("﻿<!DOCTYPE html><html><head><title>讲义</title></head><body><p>hi</p></body></html>","no-store");
+ assert.match(response.headers.get("Content-Security-Policy"),/^sandbox allow-scripts/);
+ assert.equal(response.headers.get("Content-Type"),"text/html; charset=utf-8");
+ const html=await response.text();
+ assert.ok(html.startsWith("<!DOCTYPE html>"));
+ assert.match(html,/<head><script>.*resourcePage/);
+ assert.match(html,/rounded\.css"><\/head>/);
+});

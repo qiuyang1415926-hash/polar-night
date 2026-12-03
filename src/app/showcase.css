@@ -12,12 +12,21 @@
 }
 html:is([data-theme="dark"], [data-theme="blue"]) { --ap-tile: rgb(255 255 255 / .055); --ap-card: rgb(255 255 255 / .06); --ap-hair: rgb(255 255 255 / .1); --ap-link: #5aa9ff; }
 
-/* ---------- Navigation: Work leads ---------- */
-.desktop-nav a.nav-lead, .mobile-nav a.nav-lead { font-weight: 600; color: var(--foreground); background: linear-gradient(135deg, oklch(.93 .045 250), oklch(.92 .055 300)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 6px 16px -10px oklch(.5 .12 270 / .6); }
-.desktop-nav a.nav-lead { font-size: 1.12em; padding-left: 18px; padding-right: 18px; margin-right: 6px; }
-html:is([data-theme="dark"], [data-theme="blue"]) :is(.desktop-nav, .mobile-nav) a.nav-lead { background: linear-gradient(135deg, oklch(.36 .06 250), oklch(.34 .07 300)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
-html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a.nav-lead { color: #fff; background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
-.desktop-nav a.nav-lead[aria-current="page"] { color: var(--foreground); }
+/* ---------- The Guide button beside the wordmark ---------- */
+.brand-group { display: flex; align-items: center; gap: 14px; flex: none; }
+.guide-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px 0 12px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--foreground);
+  background: linear-gradient(135deg, oklch(.94 .04 245), oklch(.92 .055 295)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), 0 8px 18px -12px oklch(.45 .13 270 / .7); transition: transform .35s var(--ap-ease), box-shadow .35s var(--ap-ease); }
+.guide-button:hover { color: var(--foreground); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 12px 22px -12px oklch(.45 .13 270 / .8); }
+.guide-button:active { transform: scale(.96); }
+.guide-button[aria-current="page"] { box-shadow: inset 0 0 0 2px oklch(.6 .12 270 / .55); }
+/* A small compass: a round dial with a needle that swings when you come near. */
+.guide-button-icon { position: relative; width: 18px; height: 18px; border-radius: 50%; background: oklch(.55 .14 265); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
+.guide-button-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 10px; margin: -5px 0 0 -2px; border-radius: 4px; background: linear-gradient(#fff 50%, rgb(255 255 255 / .45) 50%); rotate: 35deg; transition: rotate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.guide-button:hover .guide-button-icon::after { rotate: -20deg; }
+.guide-button .navigation-hint { display: none; }
+html:is([data-theme="dark"], [data-theme="blue"]) .guide-button { background: linear-gradient(135deg, oklch(.36 .06 245), oklch(.34 .07 295)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
+html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button { color: #fff; background: rgb(255 255 255 / .15); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
+@media (max-width: 700px) { .brand-group { gap: 8px; } .guide-button { min-height: 32px; padding: 0 12px 0 9px; font-size: 13px; gap: 6px; } .guide-button-icon { width: 15px; height: 15px; } }
 
 /* ---------- Shared pieces ---------- */
 .ap-chevron { display: inline-flex; align-items: center; gap: 7px; color: var(--ap-link); font-size: 17px; font-weight: 400; line-height: 1.4; border: 0; padding: 0; }
@@ -30,39 +39,32 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a.nav-lead { c
 .ap-pill-small { min-height: 36px; padding: 0 18px; font-size: 14px; }
 .ap-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 30px; }
 
-/* ---------- Home cover: a celestial body at a time ---------- */
+/* ---------- Home cover: one body of the solar system at a time ---------- */
 .home-cover .cosmos-cover { position: absolute; inset: 0; z-index: -3; overflow: hidden; background: radial-gradient(120% 90% at 72% 48%, #0c1636 0, #050a1c 48%, #020309 100%); contain: strict; }
-.cosmos-body { position: absolute; top: 50%; right: max(-12vw, -200px); width: min(100vh, 68vw); aspect-ratio: 1; margin: 0; translate: 0 -50%; opacity: 0; transition: opacity 2.4s ease; }
+.cosmos-body { position: absolute; top: 50%; right: max(-8vw, -140px); width: calc(min(88vh, 60vw) * var(--scale, 1)); aspect-ratio: var(--aspect, 1); margin: 0; translate: 0 -50%; opacity: 0; transition: opacity 2.2s ease; }
 .cosmos-body.is-current { opacity: 1; }
-/* "lighten" lets each photo's black sky dissolve into the cover's own, so no square edge shows. */
-.cosmos-body img { position: relative; width: 100%; height: 100%; object-fit: contain; user-select: none; mix-blend-mode: lighten; }
+.cosmos-body img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
 /* A soft light around each body in its own colour. */
-.cosmos-body::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow) / .28), rgb(var(--glow) / .08) 62%, transparent); scale: 1.18; }
-/* The Sun: NASA's frames carry a caption in a corner; a round mask keeps only the Sun and its corona. */
-.cosmos-body.is-sun img { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); }
-.cosmos-body.is-wide { aspect-ratio: 2.07; width: min(168vh, 118vw); right: max(-26vw, -420px); rotate: -9deg; }
-.cosmos-body.is-wide::before { inset: 22% 30%; }
+.cosmos-body::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow) / .22), rgb(var(--glow) / .06) 70%, transparent); scale: 1.16; }
+.cosmos-body.is-wide { width: min(112vh, 80vw); right: max(-18vw, -280px); rotate: -9deg; }
+.cosmos-body.is-wide::before { inset: 18% 32%; }
 @media (prefers-reduced-motion: no-preference) {
-  .cosmos-body.is-sun img { animation: sun-turn 420s linear infinite; }
-  .cosmos-body.is-sun::before { animation: sun-breathe 7s ease-in-out infinite alternate; }
-  .cosmos-body:is(.is-drift, .is-wide) img { animation: body-drift 26s ease-in-out infinite alternate; }
+  .cosmos-body img { animation: body-drift 26s ease-in-out infinite alternate; }
   .cosmos-cover[data-paused] * { animation-play-state: paused !important; }
 }
-@keyframes sun-turn { to { rotate: 360deg; } }
-@keyframes sun-breathe { from { opacity: .7; scale: 1.12; } to { opacity: 1; scale: 1.24; } }
-@keyframes body-drift { from { translate: 0 0; scale: 1; } to { translate: -2% 1.5%; scale: 1.05; } }
-.cosmos-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: rgb(232 238 255 / .62); }
-.cosmos-live { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; background: rgb(255 255 255 / .1); color: #fff; font-weight: 600; }
-.cosmos-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-@media (prefers-reduced-motion: no-preference) { .cosmos-credit { animation: rise-in .9s var(--ap-ease) both; } .cosmos-live::before { animation: lamp-glow 2.4s ease-in-out infinite alternate; } }
+@keyframes body-drift { from { translate: 0 0; scale: 1; rotate: 0deg; } to { translate: -2% 1.5%; scale: 1.05; rotate: 3deg; } }
+.cosmos-credit { position: absolute; right: max(50px, calc(50vw - 550px)); bottom: 22px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 12px; margin: 0; font-size: 12px; color: rgb(232 238 255 / .68); }
+.cosmos-name { padding: 3px 12px; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 600; }
+.cosmos-by { color: rgb(232 238 255 / .45); }
+@media (prefers-reduced-motion: no-preference) { .cosmos-credit { animation: rise-in .9s var(--ap-ease) both; } }
 @media (max-width: 760px) {
-  .cosmos-body { top: 34%; right: auto; left: 50%; width: 128vw; translate: -50% -50%; }
-  .cosmos-body.is-wide { width: 190vw; left: 50%; right: auto; }
+  .cosmos-body { top: 32%; right: auto; left: 50%; width: calc(112vw * var(--scale, 1)); translate: -50% -50%; }
+  .cosmos-body.is-wide { width: 170vw; left: 50%; right: auto; }
   .cosmos-credit { right: 22px; bottom: 12px; }
 }
 
 /* ---------- The name page ---------- */
-.ap-me { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: min(78vh, 760px); padding: 110px 0 40px; text-align: center; scroll-margin-top: 40px; }
+.ap-me { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: min(78vh, 760px); padding: 100px 0 60px; text-align: center; scroll-margin-top: 40px; }
 .ap-me-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--background), 0 0 0 7px var(--ap-hair), 0 20px 40px -22px rgb(0 0 0 / .45); margin-bottom: 10px; }
 .ap-name { margin: 0; font-size: clamp(54px, 9vw, 112px); line-height: 1.04; font-weight: 600; letter-spacing: -.025em; color: var(--ap-ink); text-wrap: balance; }
 .ap-headline { max-width: 32ch; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; color: var(--ap-sub); text-wrap: balance; }
@@ -82,30 +84,61 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a.nav-lead { c
 .ap-section-head h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; color: var(--ap-ink); }
 .ap-work { padding-bottom: 40px; }
 
-/* ---------- Selected work: soft round tiles, the first one wide ---------- */
-.ap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.ap-tile { --h: calc(var(--tone, 0) * 55 + 215); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 340px; padding: 36px 34px 32px; border-radius: var(--ap-radius); background: var(--ap-tile); color: var(--ap-ink); transition: transform .5s var(--ap-ease), box-shadow .5s var(--ap-ease); }
-.ap-tile.is-wide { grid-column: span 2; }
-.ap-tile:hover { color: var(--ap-ink); transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgb(0 0 0 / .28); }
-.ap-tile-glow { position: absolute; z-index: -1; right: -18%; bottom: -38%; width: 85%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 40%, oklch(.84 .12 var(--h)) 0, oklch(.9 .07 calc(var(--h) + 40)) 38%, transparent 70%); opacity: .9; transition: scale 1.2s var(--ap-ease), translate 1.2s var(--ap-ease); }
-.ap-tile.is-wide .ap-tile-glow { width: 60%; right: -8%; bottom: -60%; }
-.ap-tile:hover .ap-tile-glow { scale: 1.08; translate: -3% -3%; }
-html:is([data-theme="dark"], [data-theme="blue"]) .ap-tile-glow { background: radial-gradient(circle at 40% 40%, oklch(.5 .13 var(--h)) 0, oklch(.38 .08 calc(var(--h) + 40)) 38%, transparent 70%); opacity: .75; }
-.ap-tile-no { position: absolute; top: 30px; right: 32px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ap-card); font-size: 13px; font-weight: 600; color: var(--ap-sub); font-variant-numeric: tabular-nums; }
-.ap-tile-tag { align-self: flex-start; padding: 3px 12px; border-radius: 999px; background: oklch(.95 .035 var(--h)); font-size: 13px; font-weight: 600; color: oklch(.5 .13 var(--h)); }
+/* ---------- Selected work: cards, each with a small night sky in its own colour ---------- */
+.ap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.ap-tile { --h: calc(var(--tone, 0) * 55 + 215); position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 34px; background: var(--ap-card); color: var(--ap-ink);
+  box-shadow: 0 0 0 1px var(--ap-hair), 0 2px 4px rgb(16 24 64 / .03), 0 22px 44px -30px rgb(16 24 64 / .35); transition: translate .6s var(--ap-ease), box-shadow .6s var(--ap-ease); }
+.ap-tile:hover { color: var(--ap-ink); translate: 0 -5px; box-shadow: 0 0 0 1px var(--ap-hair), 0 4px 8px rgb(16 24 64 / .04), 0 34px 60px -30px rgb(16 24 64 / .45); }
+.ap-tile.is-wide { grid-column: span 2; flex-direction: row-reverse; }
+.ap-tile-art { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 26px; isolation: isolate;
+  background: radial-gradient(110% 90% at 30% 0%, oklch(.36 .09 var(--h)), oklch(.2 .06 var(--h)) 55%, oklch(.13 .035 var(--h))); }
+.ap-tile.is-wide .ap-tile-art { flex: 1.15; aspect-ratio: auto; min-height: 320px; }
+/* A few fixed stars. */
+.ap-tile-art::before { content: ""; position: absolute; inset: 0; opacity: .8; background:
+  radial-gradient(1.5px 1.5px at 14% 22%, #fff, transparent), radial-gradient(1px 1px at 33% 12%, #fff, transparent), radial-gradient(1.2px 1.2px at 71% 18%, #fff, transparent),
+  radial-gradient(1px 1px at 86% 34%, #fff, transparent), radial-gradient(1.4px 1.4px at 52% 30%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 8% 48%, rgb(255 255 255 / .6), transparent); }
+/* The lit edge of a large planet, rising from below. */
+.ap-horizon { position: absolute; left: 50%; top: 66%; width: 170%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, oklch(.78 .13 var(--h)) 0, oklch(.5 .13 var(--h)) 9%, oklch(.24 .07 var(--h)) 26%, oklch(.12 .03 var(--h)) 45%);
+  box-shadow: 0 -8px 50px -6px oklch(.72 .15 var(--h) / .65), inset 0 1.5px 0 oklch(.92 .07 var(--h) / .8); transition: top 1s var(--ap-ease); }
+/* A moon, placed differently on each card. */
+.ap-moon { position: absolute; left: calc(18% + mod(var(--i, 0), 3) * 27%); top: 20%; width: 13%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, oklch(.97 .03 var(--h)), oklch(.76 .1 var(--h)) 45%, oklch(.42 .1 var(--h)) 100%);
+  box-shadow: 0 0 26px oklch(.8 .12 var(--h) / .45); transition: translate 1s var(--ap-ease), scale 1s var(--ap-ease); }
+.ap-tile.is-wide .ap-moon { width: 11%; left: 26%; }
+.ap-tile:hover .ap-horizon { top: 60%; }
+.ap-tile:hover .ap-moon { translate: 14% -10%; scale: 1.06; }
+.ap-tile-no { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ap-tile-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; padding: 22px 20px 16px; }
+.ap-tile.is-wide .ap-tile-body { padding: 32px 30px 24px; justify-content: center; }
+.ap-tile-tag { padding: 3px 12px; border-radius: 999px; background: oklch(.95 .035 var(--h)); font-size: 13px; font-weight: 600; color: oklch(.48 .13 var(--h)); }
 html:is([data-theme="dark"], [data-theme="blue"]) .ap-tile-tag { background: oklch(.32 .05 var(--h)); color: oklch(.85 .09 var(--h)); }
-.ap-tile h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
-.ap-tile.is-wide h3 { font-size: clamp(32px, 3.6vw, 48px); max-width: 14ch; }
-.ap-tile p { max-width: 36ch; font-size: 17px; line-height: 1.5; color: var(--ap-sub); }
-.ap-tile .ap-chevron { margin-top: auto; padding-top: 18px; }
-@media (max-width: 980px) { .ap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ap-tile.is-wide { grid-column: span 2; } }
-@media (max-width: 640px) { .ap-grid { grid-template-columns: 1fr; gap: 14px; } .ap-tile.is-wide { grid-column: auto; } .ap-tile { min-height: 280px; padding: 30px 26px 26px; border-radius: 26px; } }
+.ap-tile h3 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.ap-tile.is-wide h3 { font-size: clamp(30px, 3.2vw, 42px); }
+.ap-tile p { max-width: 38ch; font-size: 15.5px; line-height: 1.55; color: var(--ap-sub); }
+.ap-tile .ap-chevron { margin-top: auto; padding-top: 12px; }
+@media (max-width: 980px) { .ap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ap-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ap-tile, .ap-tile.is-wide { grid-column: auto; flex-direction: column; border-radius: 30px; }
+  .ap-tile.is-wide .ap-tile-art { aspect-ratio: 16 / 10; min-height: 0; flex: none; }
+  .ap-tile.is-wide .ap-tile-body { padding: 22px 20px 16px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .ap-tile { animation: ap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
 }
 .ap-section + .link-module { margin-top: 96px; }
+
+/* ---------- Guide: the tips for enjoying the site ---------- */
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.guide-list li { --h: calc(var(--tone, 0) * 55 + 215); display: flex; gap: 14px; align-items: flex-start; padding: 24px 24px 22px; border-radius: 26px; background: var(--ap-tile); }
+.guide-no { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: oklch(.93 .05 var(--h)); color: oklch(.45 .13 var(--h)); font-weight: 600; font-size: 15px; }
+html:is([data-theme="dark"], [data-theme="blue"]) .guide-no { background: oklch(.34 .06 var(--h)); color: oklch(.88 .08 var(--h)); }
+.guide-list p { font-size: 16px; line-height: 1.6; color: var(--ap-ink); }
+.guide-list a { color: var(--ap-link); }
+@media (prefers-reduced-motion: no-preference) { .guide-list li { animation: rise-in .7s var(--ap-ease) backwards; animation-delay: calc(var(--i) * 70ms); } }
 
 /* ---------- About: résumé ---------- */
 .identity-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: -4px 0 18px; font-size: 15px; color: var(--ap-sub); }
@@ -141,3 +174,71 @@ html { font-synthesis-style: none; }
 .site-stats { overflow: hidden; }
 .postcard-write textarea { border-radius: 14px; }
 .music-spectrum { border-radius: 14px; }
+/* With the guide moved to its own page, the title keeps to the left half so it never runs over the planet. */
+.home-cover .hero-title-wrap { max-width: min(56vw, 780px); }
+@media (max-width: 760px) { .home-cover .hero-title-wrap { max-width: none; } }
+
+/* ---------- Mailbox: planet stamps, the journey, the letter sky, a letter to your future self ---------- */
+.postcard-stamp.is-planet { width: auto; height: auto; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; -webkit-mask: none; mask: none; rotate: none; }
+.planet-stamp { display: grid; place-items: center; padding: 4px; border-radius: 12px; background: radial-gradient(circle at 50% 42%, #18264d, #070c1f 75%); outline: 1.5px dashed rgb(255 255 255 / .45); outline-offset: -5px; box-shadow: 0 0 0 3px var(--panel, var(--background)), 0 6px 14px -8px rgb(0 0 0 / .5); rotate: 4deg; }
+.planet-stamp img { width: 86%; height: auto; filter: drop-shadow(0 0 6px rgb(var(--glow) / .45)); }
+.postcard-journey { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.postcard-journey-orbit { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .7; }
+.postcard-journey-orbit::after { content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: oklch(.62 .13 250); }
+@media (prefers-reduced-motion: no-preference) { .postcard-journey-orbit { animation: journey-turn 8s linear infinite; } }
+@keyframes journey-turn { to { rotate: 360deg; } }
+
+.letter-sky { position: relative; height: 150px; margin: 18px 0 30px; border-radius: 28px; overflow: hidden; background: radial-gradient(120% 140% at 30% 0%, #15224a, #070c1f 60%, #03050f); contain: layout paint; }
+.letter-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letter-sky polyline { fill: none; stroke: rgb(190 210 255 / .2); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.letter-star { position: absolute; width: var(--r); height: var(--r); padding: 0; border-radius: 50%; background: #f4f7ff; box-shadow: 0 0 6px 1px rgb(170 195 255 / .75); translate: -50% -50%; transition: scale .4s var(--ap-ease), box-shadow .4s ease; }
+.letter-star::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.letter-star:hover, .letter-star:focus-visible { scale: 1.8; }
+.letter-star.is-picked { scale: 2.2; background: #ffe6b8; box-shadow: 0 0 10px 3px rgb(255 214 150 / .8); }
+.letter-sky figcaption { position: absolute; left: 22px; bottom: 14px; font-size: 12px; color: rgb(220 230 255 / .6); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .letter-star { animation: star-twinkle 3.6s ease-in-out var(--delay) infinite alternate; } }
+@keyframes star-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+.future-letter { display: flex; align-items: flex-start; gap: 18px; margin: 26px 0 10px; padding: 22px 24px; border-radius: 26px; background: var(--ap-tile); }
+.future-letter > div { display: grid; gap: 8px; flex: 1; min-width: 0; justify-items: start; }
+.future-letter strong { font-size: 17px; font-weight: 600; }
+.future-letter p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.future-letter .future-text { white-space: pre-wrap; font-size: 16px; color: var(--foreground); }
+.future-seal { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, oklch(.7 .12 275), oklch(.45 .14 270) 70%); box-shadow: inset 0 -3px 6px rgb(0 0 0 / .25), 0 6px 14px -8px oklch(.4 .14 270 / .8); }
+.future-seal::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: rgb(255 255 255 / .85); font-size: 18px; }
+.future-letter.is-ready .future-seal { background: radial-gradient(circle at 35% 30%, oklch(.85 .1 85), oklch(.65 .14 70) 70%); }
+@media (prefers-reduced-motion: no-preference) { .future-letter.is-ready .future-seal { animation: lamp-glow 2.4s ease-in-out infinite alternate; } }
+.future-compose { width: 100%; }
+.future-compose textarea { width: 100%; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--background); color: var(--foreground); font: inherit; resize: vertical; }
+.future-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.future-actions > button:not(.solid-button):not(.text-link) { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; }
+.future-actions > button[aria-pressed="true"] { border-color: transparent; background: var(--foreground); color: var(--background); }
+@media (max-width: 600px) { .future-letter { flex-direction: column; } }
+
+/* ---------- Home: the five ways in, as one rounded grouped list ---------- */
+#explore .path-list { display: block; overflow: hidden; border-radius: 30px; background: var(--ap-card); box-shadow: 0 0 0 1px var(--ap-hair), 0 22px 44px -32px rgb(16 24 64 / .3); }
+#explore .path-row { --h: calc(var(--i, 0) * 38 + 200); display: flex; align-items: center; gap: 18px; margin: 0; padding: 18px 22px; border: 0; border-radius: 0; transform: none; background: none; transition: background-color .3s ease; }
+#explore .path-row + .path-row { background: linear-gradient(var(--ap-hair), var(--ap-hair)) 80px 0 / calc(100% - 80px) 1px no-repeat; }
+#explore .path-row::after { display: none; }
+#explore .path-row:hover { background-color: color-mix(in srgb, var(--ap-tile) 70%, transparent); transform: none; }
+.path-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: #fff; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: linear-gradient(150deg, oklch(.72 .12 var(--h)), oklch(.52 .14 calc(var(--h) + 20))); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+.path-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+#explore .path-text h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; }
+#explore .path-text h3 .term-trigger { position: relative; z-index: 1; }
+#explore .path-text p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ap-sub); }
+#explore .path-kicker { display: inline; margin: 0 8px 0 0; font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 600; color: oklch(.55 .12 var(--h)); }
+html:is([data-theme="dark"], [data-theme="blue"]) #explore .path-kicker { color: oklch(.8 .1 var(--h)); }
+#explore .path-destination { position: static; display: block; min-height: 0; flex: none; }
+#explore .path-destination::before { content: ""; position: absolute; inset: 0; }
+.path-chevron { display: block; width: 9px; height: 15px; background: var(--ap-sub); opacity: .55; -webkit-mask: var(--ap-chevron-mask) center / contain no-repeat; mask: var(--ap-chevron-mask) center / contain no-repeat; transition: translate .4s var(--ap-ease), opacity .3s; }
+#explore .path-row:hover .path-chevron { translate: 3px 0; opacity: 1; }
+#explore .path-number, #explore .path-arrow { display: none; }
+@media (max-width: 700px) { #explore .path-row { padding: 15px 16px; gap: 14px; } #explore .path-kicker { display: block; } }
+
+/* ---------- Home: the Game of Life card alone, laid out wide ---------- */
+.featured-grid.is-single { grid-template-columns: 1fr; }
+.featured-grid.is-single .featured-research { min-height: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 36px; }
+.featured-grid.is-single .featured-research h3 { margin: 0; }
+.featured-grid.is-single .featured-research .home-action { margin: 0; align-self: center; }
+@media (max-width: 700px) { .featured-grid.is-single .featured-research { grid-template-columns: 1fr; justify-items: start; } }
