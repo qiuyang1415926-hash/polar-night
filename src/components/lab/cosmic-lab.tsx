@@ -132,7 +132,7 @@ const sims = [
 export function CosmicLab() {
   const t = useT(), [active, setActive] = useState(0), [seed, setSeed] = useState(0);
   const { Sim, note } = sims[active];
-  return <section className="cosmic-lab section-block" aria-labelledby="cosmic-lab-title">
+  return <section className="cosmic-lab section-block" id="workbench" aria-labelledby="cosmic-lab-title">
     <div className="section-heading"><div><h2 id="cosmic-lab-title">{t("宇宙实验台", "Cosmic workbench")}</h2></div></div>
     <div className="lab-tabs" role="tablist">{sims.map((sim, index) => <button key={sim.id} role="tab" aria-selected={index === active} onClick={() => setActive(index)}><span>{String(index + 1).padStart(2, "0")}</span>{t(sim.zh, sim.en)}</button>)}</div>
     <div className="lab-stage">

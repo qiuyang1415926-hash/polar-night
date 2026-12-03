@@ -651,6 +651,7 @@ html { overflow-x: clip; }
 .title-cycler h1 { margin: 0; padding: 16px 0 26px; font-size: clamp(46px, 7vw, 96px); line-height: 1.28; letter-spacing: .01em; }
 .title-cycler .hero-title-line { display: block; animation: none; }
 .cycle-char { display: inline-block; }
+.cycle-word { display: inline-block; white-space: nowrap; }
 /* "backwards", not "both": once a character has risen it stops being its own animated layer. */
 @media (prefers-reduced-motion: no-preference) { .cycle-char { animation: char-rise .9s var(--ease-out) backwards; animation-delay: calc(var(--i) * 34ms); } }
 .title-cycler-hint { position: absolute; right: 0; bottom: 30px; font-size: 12px; letter-spacing: .06em; color: var(--muted); opacity: 0; translate: 0 6px; transition: opacity .35s ease, translate .35s var(--ease-out); }

@@ -26,7 +26,15 @@ export type Profile = { personalName?:string; heroImage?:string; heroAlt?:string
  /** One milestone per line: "2024 · 进入大学". */ timeline?:string;
  /** One way to reach you per line: "Email | hi@example.com", "GitHub | https://github.com/you", "WeChat | your-id". */ contacts?:string;
  /** What you are up to, one per line: "Reading · 《三体》". */ now?:string;
- /** Small things about you, one per line, shown as sticky notes. */ facts?:string };
+ /** Small things about you, one per line, shown as sticky notes. */ facts?:string;
+ /** Career page fields (all optional, English recommended). One line, shown under your name on the home page. */ headline?:string;
+ /** "Hefei, China". */ location?:string;
+ /** One per line: "2022 – 2026 · University of Science and Technology of China · B.S. in Physics". */ education?:string;
+ /** One per line: "2025 · Lab or company · Role · what you did". */ experience?:string;
+ /** Selected work, one per line: "Title | one-line description | link | tag". Empty shows the built-in list. */ projects?:string;
+ /** One group per line: "Languages · Python, C, TypeScript". */ skills?:string;
+ /** One per line: "2024 · Award or honour". */ awards?:string;
+ /** A link to your CV / résumé PDF (an uploaded resource or HTTPS). */ cv?:string };
 export type ResearchWork={title:string;description:string;mode:"code"|"game"|"note"|"life"|"section";language:string;code:string;link:string;section?:string};
 export type ContentData = Resource | Video | Profile | Album | MusicTrack | DailyNote | Topic | ResearchWork | HomeContent | Reading | BoardPiece | LinkCard;
 export type DocumentBody = { version:1; kind:ContentKind; data:ContentData; order:number };

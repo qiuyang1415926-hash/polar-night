@@ -1,0 +1,24 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import type { Project } from "@/lib/career";
+import type { Locale } from "@/lib/i18n";
+
+/** Selected work as a grid of tiles: the first one wide, the rest in pairs. Each tile has its own soft colour. */
+export function ProjectGrid({ projects, all = false, locale = "en" }: { projects: Project[]; all?: boolean; locale?: Locale }) {
+  const zh = locale === "zh";
+  return <div className={`ap-grid${all ? " is-all" : ""}`}>{projects.map((project, index) => {
+    const style = { "--tone": project.tone, "--i": index } as CSSProperties;
+    const body = <>
+      <span className="ap-tile-glow" aria-hidden="true" />
+      {project.tag && <span className="ap-tile-tag">{project.tag}</span>}
+      <h3>{project.title}</h3>
+      {project.summary && <p>{project.summary}</p>}
+      {project.href && <span className="ap-chevron" aria-hidden="true">{project.href.startsWith("http") ? (zh ? "访问" : "Visit") : (zh ? "了解更多" : "Learn more")}</span>}
+    </>;
+    const className = `ap-tile${index === 0 && !all ? " is-wide" : ""}`;
+    if (!project.href) return <article key={project.title} className={className} style={style}>{body}</article>;
+    return project.href.startsWith("http")
+      ? <a key={project.title} className={className} style={style} href={project.href} target="_blank" rel="noopener noreferrer">{body}</a>
+      : <Link key={project.title} className={className} style={style} href={project.href}>{body}</Link>;
+  })}</div>;
+}

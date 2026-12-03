@@ -108,7 +108,7 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const extra:Record<string,string>={};for(const key of ["heroImage","heroAlt","heroCaption","photoGallery"]){extra[key]=typeof data[key]==="string"?field(key,key,key==="photoGallery"?20000:2000,false):"";}
   if(extra.heroImage&&!safeMediaUrl(extra.heroImage,"image"))throw new InputError("首页图片请使用照片库或 HTTPS 图片直链。");
   const gallery=extra.photoGallery.split(/\n/).map(line=>line.trim()).filter(Boolean);if(gallery.length>20||gallery.some(url=>!safeMediaUrl(url,"image")))throw new InputError("关于照片最多 20 张，每行一个照片地址。");
-  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website,story:typeof data.story==="string"?field("story","更多关于我",20000,false):"",timeline:typeof data.timeline==="string"?field("timeline","时间线",5000,false):"",contacts:typeof data.contacts==="string"?field("contacts","联系方式",3000,false):"",now:typeof data.now==="string"?field("now","最近在做",3000,false):"",facts:typeof data.facts==="string"?field("facts","关于我的小事",5000,false):""};
+  result={...extra,personalName:typeof data.personalName==="string"?field("personalName","名字或昵称",100,false):"",displayName:field("displayName","展示名称",100),englishName:field("englishName","英文名称",100,false),identity:field("identity","一句话身份",180),bio:field("bio","自我介绍",10000),interests:field("interests","兴趣关键词",300,false),quote:field("quote","空间寄语",500,false),avatar,website,story:typeof data.story==="string"?field("story","更多关于我",20000,false):"",timeline:typeof data.timeline==="string"?field("timeline","时间线",5000,false):"",contacts:typeof data.contacts==="string"?field("contacts","联系方式",3000,false):"",now:typeof data.now==="string"?field("now","最近在做",3000,false):"",facts:typeof data.facts==="string"?field("facts","关于我的小事",5000,false):"",...career(data,field)};
  }
  const document:DocumentBody={version:1,kind,data:result,order:Number(raw.order)};
  if(JSON.stringify(document).length>100000)throw new InputError("内容过大，请精简代码或文字后保存。");
@@ -116,4 +116,12 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
 }
 export function parseDocument(kind:ContentKind,body:string):DocumentBody|null{
  try{const raw=JSON.parse(body);if(raw.version!==1||raw.kind!==kind)return null;return validateDocument(kind,raw);}catch{return null;}
+}
+
+/** The About page's career fields: plain text, each optional. The CV must be a site path or HTTPS. */
+function career(data:Record<string,unknown>,field:(key:string,label:string,max:number,required?:boolean)=>string){
+ const text=(key:string,label:string,max:number)=>typeof data[key]==="string"?field(key,label,max,false):"";
+ const cv=text("cv","简历链接",2000);
+ if(cv&&!/^\/[^/]/.test(cv)&&!/^https:\/\//i.test(cv))throw new InputError("简历链接请使用站内地址（/api/resources/…）或 HTTPS。");
+ return {headline:text("headline","首页一句话",200),location:text("location","所在城市",100),education:text("education","教育经历",5000),experience:text("experience","经历",8000),projects:text("projects","作品",8000),skills:text("skills","技能",3000),awards:text("awards","荣誉",3000),cv};
 }

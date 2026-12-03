@@ -24,7 +24,7 @@ export function Poetry() {
     } catch { batch.current = null; setFailed(true); }
   }
 
-  return <section className="section-block poetry" aria-labelledby="poetry-title">
+  return <section className="section-block poetry" id="poetry" aria-labelledby="poetry-title">
     <div className="section-heading"><h2 id="poetry-title">poetry</h2></div>
     <div className="poetry-card">
       <p className="poetry-line" aria-live="polite">{failed ? t("没有读到句子。", "Couldn't load the lines.") : line?.text ?? "……"}</p>

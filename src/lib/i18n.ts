@@ -15,8 +15,9 @@ export const isLocale = (value: unknown): value is Locale => value === "zh" || v
 export const translator = (locale: Locale): Translate => (zh, en) => (locale === "en" ? en : zh);
 export const htmlLang = (locale: Locale) => (locale === "en" ? "en" : "zh-CN");
 
-export const siteName = { zh: "星球的极夜", en: "A Planet's Polar Night" } as const;
-export const wordmark = { zh: "星球的极夜", en: "Polar Night" } as const;
+/** In English the site carries its owner's name; in Chinese it keeps its own, 星球的极夜. */
+export const siteName = { zh: "星球的极夜", en: "Qiuyang He" } as const;
+export const wordmark = { zh: "星球的极夜", en: "Qiuyang He" } as const;
 
 /** A first visit opens in English; the 中 / EN switch remembers any other choice in a cookie. */
 export function preferredLocale(): Locale {

@@ -8,6 +8,7 @@ import { AboutGallery } from "./about/about-gallery";
 import { ContactCards, TagCloud } from "./about/about-extras";
 import { WaveHello } from "./about/wave-hello";
 import { parseContacts } from "@/lib/contacts";
+import { displayName, entries, skillGroups, type Entry } from "@/lib/career";
 import type { CSSProperties, ReactNode } from "react";
 
 const lines = (text?: string) => (text ?? "").split(/\n/).map(line => line.trim()).filter(Boolean);
@@ -17,7 +18,7 @@ const nowIcons: [RegExp, string][] = [[/read|读|书/i, "📖"], [/learn|study|�
 const nowIcon = (label: string) => nowIcons.find(([pattern]) => pattern.test(label))?.[1] ?? "✨";
 
 export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }: { profile: Profile; compact?: boolean; locale?: Locale; aside?: ReactNode }) {
-  const t = translator(locale), name = profile.personalName || profile.displayName;
+  const t = translator(locale), name = profile.personalName ? displayName(profile) : profile.displayName;
   const gallery = lines(profile.photoGallery);
   const timeline = lines(profile.timeline).map(pair);
   const tags = [...new Set(profile.interests.split(/[,，、;；\n]+|\s{2,}|\t+/).map(tag => tag.trim()).filter(Boolean))];
@@ -25,8 +26,10 @@ export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }
   const facts = lines(profile.facts);
   const contacts = parseContacts(profile.contacts ?? "", profile.website);
   const bio = profile.bio.split(/\n\s*\n/);
+  const education = entries(profile.education), experience = entries(profile.experience), awards = entries(profile.awards), skills = skillGroups(profile.skills);
+  const resume = !compact && (education.length + experience.length + awards.length + skills.length > 0);
   const jumps = compact ? [] : [
-    tags.length > 0 && ["#about-tags", "Tags"], now.length > 0 && ["#about-now", "Now"], facts.length > 0 && ["#about-facts", "Fun facts"],
+    resume && ["#about-resume", "Résumé"], tags.length > 0 && ["#about-tags", "Tags"], now.length > 0 && ["#about-now", "Now"], facts.length > 0 && ["#about-facts", "Fun facts"],
     timeline.length > 0 && ["#about-timeline", "Timeline"], gallery.length > 0 && ["#about-photos", "Photos"], ["#about-contact", "Contact"],
   ].filter(Boolean) as [string, string][];
 
@@ -38,12 +41,20 @@ export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }
         {profile.englishName && profile.englishName !== "A PERSONAL SPACE" && <p className="eyebrow">{profile.englishName}</p>}
         {compact ? <h2>{name}</h2> : <h1>{name}</h1>}
         <p className="identity-role">{profile.identity}</p>
+        {!compact && (profile.location || profile.cv) && <p className="identity-meta">{profile.location && <span>{profile.location}</span>}{profile.cv && <a className="ap-pill ap-pill-small" href={profile.cv} target="_blank" rel="noopener noreferrer">{t("下载简历", "Download résumé")}</a>}</p>}
         {jumps.length > 1 && <nav className="about-jumps" aria-label={t("页面内导航", "On this page")}>{jumps.map(([href, label], index) => <a key={href} href={href} style={{ "--hue": index } as CSSProperties}>{label}</a>)}</nav>}
         <div className="identity-bio">{(compact ? bio.slice(0, 1) : bio).map((paragraph, index) => <p key={index}><LinkedText text={paragraph} /></p>)}</div>
         {tags.length > 0 && <TagCloud tags={tags} />}
       </div>
       {aside}
     </div>
+
+    {resume && <section className="about-resume" id="about-resume" aria-label={t("履历", "Résumé")}>
+      {education.length > 0 && <ResumeBlock title={t("教育", "Education")} items={education} />}
+      {experience.length > 0 && <ResumeBlock title={t("经历", "Experience")} items={experience} />}
+      {skills.length > 0 && <div className="resume-block"><h2 className="resume-title">{t("技能", "Skills")}</h2><dl className="resume-skills">{skills.map((group, index) => <div key={index}>{group.label && <dt>{group.label}</dt>}<dd>{group.items.map(item => <span key={item}>{item}</span>)}</dd></div>)}</dl></div>}
+      {awards.length > 0 && <ResumeBlock title={t("荣誉", "Honours")} items={awards} />}
+    </section>}
 
     {!compact && now.length > 0 && <section className="about-now" id="about-now" aria-label="Right now">
       <h2 className="identity-section-title"><span aria-hidden="true">⏳ </span>Right now</h2>
@@ -79,4 +90,12 @@ export function SpaceIdentity({ profile, compact = false, locale = "zh", aside }
 
     {profile.quote && <p className="identity-quote">{profile.quote}</p>}
   </section>;
+}
+
+/** One résumé list: the date on the left, what and where on the right. */
+function ResumeBlock({ title, items }: { title: string; items: Entry[] }) {
+  return <div className="resume-block"><h2 className="resume-title">{title}</h2><ol className="resume-list">{items.map((item, index) => <li key={index}>
+    <span className="resume-when">{item.when}</span>
+    <div><strong>{item.title}</strong>{item.detail && <span className="resume-detail">{item.detail}</span>}{item.note && <p>{item.note}</p>}</div>
+  </li>)}</ol></div>;
 }
