@@ -5,7 +5,7 @@ import { isElainaPost } from "@/lib/elaina";
 
 /** The public pages and every published article, for search engines. Private pages (studio, account) are left out. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/guide", "/about", "/writing", "/aesthetics", "/research", "/resources", "/french", "/reading", "/board", "/mailbox"];
+  const pages = ["", "/guide", "/about", "/writing", "/aesthetics", "/research", "/resources", "/french", "/reading", "/mailbox"];
   const articles = await getPublishedArticles().catch(() => []);
   return [
     ...pages.map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "weekly" as const, priority: path === "" ? 1 : path === "/guide" || path === "/about" ? 0.9 : 0.6 })),

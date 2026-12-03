@@ -38,7 +38,7 @@ export default async function Home({params}:{params:LangParams}){
   </section>
   <section className="ap-section ap-work" id="work" aria-labelledby="work-title">
    <header className="ap-section-head"><h2 id="work-title">{t("作品","Selected work")}</h2><Link className="ap-chevron" href="/guide">{t("指南","Guide")}</Link></header>
-   <ProjectGrid projects={work.slice(0,5)} locale={locale}/>
+   <ProjectGrid projects={work} locale={locale}/>
   </section>
   <HomeIntroduction content={content}/>
   <section className="hero-image"><Image src={content.heroImage||"/images/mountain.jpg"} alt={content.heroAlt||t("山与湖","Mountain and lake")} unoptimized fill sizes="(max-width:800px) 100vw,1200px"/>{content.heroCaption&&<div className="image-overlay"><span>{content.heroCaption}</span></div>}</section>

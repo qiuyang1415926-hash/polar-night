@@ -148,3 +148,65 @@ html[data-theme="blue"] .postcard { backdrop-filter: none; }
 .postcard-reply-peek span, .postcard-reply-tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 999px; background: var(--card-ink); color: var(--card); font-size: 10px; font-weight: 600; line-height: 1.6; vertical-align: 1px; }
 .postcard-reply-tag { margin-left: 6px; margin-right: 0; }
 .postcard-comments li.is-reply { padding: 10px 8px 6px; border-top-style: solid; border-radius: 4px; background: color-mix(in oklch, var(--card-edge) 14%, transparent); }
+
+/* ---------- Two rooms: the postcard wall and "Ask me" ---------- */
+.mailbox-tabs { display: inline-flex; gap: 4px; margin: 6px 0 22px; padding: 5px; border-radius: 999px; background: var(--ap-card, var(--surface)); box-shadow: 0 0 0 1px var(--ap-hair, var(--line)); }
+.mailbox-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--muted); transition: background .25s, color .25s; }
+.mailbox-tabs button small { font-size: 12px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
+.mailbox-tabs button:hover { color: var(--foreground); }
+.mailbox-tabs button[aria-selected="true"] { color: var(--background); background: var(--foreground); }
+@media (max-width: 520px) { .mailbox-tabs { display: flex; } .mailbox-tabs button { flex: 1; justify-content: center; padding: 9px 10px; } }
+
+/* Ask me: a question, and the answer beneath it. */
+.ask-compose { display: grid; gap: 12px; padding: 24px 26px 18px; border-radius: 28px; background: var(--ap-card, var(--surface)); box-shadow: 0 0 0 1px var(--ap-hair, var(--line)), 0 18px 40px -30px rgb(16 24 64 / .4); }
+.ask-compose-title { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.ask-compose textarea { width: 100%; resize: vertical; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--background); font-size: 15px; line-height: 1.7; }
+.ask-compose-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ask-compose-row .solid-button { margin-left: auto; border-radius: 999px; }
+.ask-anonymous { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.ask-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ask-owner-note { margin: 0; font-size: 15px; color: var(--muted); }
+.ask-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 30px 0 14px; }
+.ask-filter button, .wall-views button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
+.ask-filter button small { font-size: 11px; opacity: .75; }
+.ask-filter button[aria-pressed="true"], .wall-views button[aria-pressed="true"] { color: var(--background); background: var(--foreground); border-color: var(--foreground); }
+.ask-list { display: grid; gap: 14px; margin-bottom: 24px; }
+.ask-card { display: grid; gap: 14px; padding: 22px 24px 16px; border-radius: 26px; background: var(--ap-card, var(--surface)); box-shadow: 0 0 0 1px var(--ap-hair, var(--line)); scroll-margin-top: 100px; }
+.ask-card.is-answered { box-shadow: 0 0 0 1px color-mix(in oklab, var(--tint, #5b8fe0) 35%, var(--line)), 0 16px 36px -28px color-mix(in oklab, var(--tint, #5b8fe0) 60%, transparent); }
+.ask-q, .ask-a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ask-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--background); box-shadow: 0 0 0 1px var(--line); }
+.ask-a .ask-mark { color: #fff; background: var(--tint, #5b8fe0); box-shadow: none; }
+.ask-text { margin: 4px 0 0; font-size: 16px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.ask-q .ask-text { font-weight: 600; }
+.ask-meta { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.ask-waiting { margin: 0 0 0 44px; font-size: 13px; color: var(--muted); }
+.ask-tools { display: flex; align-items: center; gap: 14px; margin-left: 44px; font-size: 13px; }
+.ask-also { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); }
+.ask-also small { font-variant-numeric: tabular-nums; color: var(--foreground); }
+.ask-also[aria-pressed="true"] { color: var(--foreground); border-color: var(--tint, var(--foreground)); background: color-mix(in oklab, var(--tint, #5b8fe0) 12%, transparent); }
+.ask-answer { display: grid; gap: 10px; margin-left: 44px; }
+.ask-answer textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--background); font-size: 15px; line-height: 1.7; }
+.ask-answer .solid-button { justify-self: end; border-radius: 999px; }
+@media (max-width: 560px) { .ask-card { padding: 18px 18px 14px; } .ask-tools, .ask-answer, .ask-waiting { margin-left: 0; } }
+
+/* The wall: what to show, and a search. */
+.wall-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px 0 4px; }
+.wall-views { display: flex; flex-wrap: wrap; gap: 6px; }
+.wall-search input { width: min(260px, 70vw); padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--background); font-size: 13px; }
+.wall-result { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.postcard-share { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 12px; color: var(--muted); }
+.postcard-share:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+.postcard footer .postcard-share + .text-link { margin-left: 4px; }
+
+/* Draw a postcard. */
+.doodle { display: grid; gap: 10px; margin: 6px 0 10px; }
+.doodle-paper { width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); cursor: crosshair; touch-action: none; background: #fbf8f1; }
+.doodle-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 13px; }
+.doodle-inks, .doodle-sizes { display: flex; gap: 6px; }
+.doodle-inks button { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px var(--background), 0 0 0 3px transparent; }
+.doodle-inks button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground); }
+.doodle-sizes button { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; }
+.doodle-sizes button[aria-checked="true"] { border-color: var(--foreground); }
+.doodle-sizes i { display: block; border-radius: 50%; background: var(--foreground); }
+.doodle-end { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.doodle-end .solid-button { border-radius: 999px; }

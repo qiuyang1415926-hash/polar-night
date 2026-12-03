@@ -19,3 +19,18 @@ export function useOwner() {
   }, []);
   return owner;
 }
+
+/**
+ * The signed-in account's id, or null. Only the owner can sign in, so on public pages this is how a page
+ * that is the same for everyone (and cached) learns, in the browser, that the owner is looking at it.
+ */
+export function useSignedInUser() {
+  const [id, setId] = useState<string | null>(null);
+  useEffect(() => {
+    const client = createClient();
+    if (!client) return;
+    const { data } = client.auth.onAuthStateChange((_event, session) => setId(session?.user.id ?? null));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return id;
+}

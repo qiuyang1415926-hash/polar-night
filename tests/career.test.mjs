@@ -37,15 +37,20 @@ test('the studio saves the career fields and refuses a CV link that is neither o
  assert.throws(()=>validateDocument('profile',{order:0,data:{...base,cv:'//evil.example/cv.pdf'}}));
 });
 
-test("projects take a picture from the fifth column, and keep a built-in one by title", () => {
+test("projects take a symbol and a colour, keep a built-in symbol by title, and ignore old picture addresses", () => {
   const list = projects({ projects: [
-    "My app | Does things | https://example.com | Web | /api/media/0f8fad5b-d9cb-469f-a165-70867728950e",
+    "My app | Does things | https://example.com | Web | 🪐 | 3",
     "A poet in C | Rewritten | /research#poetry | LM",
-    "Odd | x | javascript:alert(1) | t | https://evil.example/a.png",
+    "Odd | x | javascript:alert(1) | t | /api/media/0f8fad5b-d9cb-469f-a165-70867728950e | 9",
+    "Long | y | /about | z | abcdef",
   ].join("\n") });
-  assert.equal(list[0].image, "/api/media/0f8fad5b-d9cb-469f-a165-70867728950e");
-  assert.equal(list[1].image, "/images/work/poetry.webp");
-  assert.equal(list[2].image, undefined);
+  assert.equal(list[0].symbol, "🪐");
+  assert.equal(list[0].tone, 2);
+  assert.equal(list[1].symbol, "诗");
+  assert.equal(list[1].tone, 1);
+  assert.equal(list[2].symbol, "");
+  assert.equal(list[2].tone, 2);
   assert.equal(list[2].href, "");
+  assert.equal(list[3].symbol, "abc");
   assert.equal(projects({ projects: "" }).length, 6);
 });

@@ -137,8 +137,25 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .guide-button:hover { backg
 .ap-tile-art { position: relative; display: block; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 24px; isolation: isolate;
   background: radial-gradient(110% 90% at 30% 0%, oklch(.36 .09 var(--h)), oklch(.2 .06 var(--h)) 55%, oklch(.13 .035 var(--h))); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
 .ap-tile.is-wide .ap-tile-art { flex: 0 0 58%; aspect-ratio: 16 / 10; align-self: center; }
-.ap-tile-art img { object-fit: cover; transition: scale 1.2s var(--ap-ease); }
-.ap-tile:hover .ap-tile-art img { scale: 1.04; }
+/* The drawn cover: a planet in the card's colour, its symbol, a ring and a constellation (src/components/work/work-cover.tsx). */
+.work-cover { --h: calc(var(--tone, 0) * 55 + 215); position: absolute; inset: 0; display: block; overflow: hidden; container-type: inline-size; color: #fff;
+  background: radial-gradient(110% 90% at 30% 0%, oklch(.36 .09 var(--h)), oklch(.2 .06 var(--h)) 55%, oklch(.13 .035 var(--h))); }
+.work-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.work-cover-sky { fill: #fff; transition: scale 1.2s var(--ap-ease); }
+.work-cover-lines { fill: none; stroke: oklch(.9 .06 var(--h) / .35); stroke-width: .35; stroke-linejoin: round; }
+.work-cover-star { fill: oklch(.97 .03 var(--h)); filter: drop-shadow(0 0 1.4px oklch(.9 .1 var(--h))); }
+.work-cover-ring { fill: none; stroke: oklch(.88 .09 var(--h) / .75); stroke-width: 1.1; }
+.work-cover-ring.is-back { stroke: oklch(.88 .09 var(--h) / .35); }
+.work-cover-planet { position: absolute; left: 35%; top: 37%; width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, oklch(.86 .09 var(--h)), oklch(.58 .15 var(--h)) 48%, oklch(.3 .1 var(--h)) 100%);
+  box-shadow: 0 0 9cqi oklch(.7 .15 var(--h) / .55), inset -2.4cqi -2.4cqi 5cqi rgb(0 0 20 / .35); transition: scale 1.2s var(--ap-ease); }
+.work-cover-symbol { position: absolute; left: 35%; top: 37%; width: 30%; aspect-ratio: 1; display: grid; place-items: center; font-family: var(--round); font-weight: 600; line-height: 1; letter-spacing: -.02em; text-shadow: 0 .4cqi 2cqi rgb(0 0 30 / .35); transition: scale 1.2s var(--ap-ease); }
+.work-cover-symbol.is-1 { font-size: 14cqi; } .work-cover-symbol.is-2 { font-size: 10.5cqi; } .work-cover-symbol.is-3 { font-size: 7.6cqi; }
+.ap-tile:hover :is(.work-cover-sky, .work-cover-planet, .work-cover-symbol) { scale: 1.05; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-cover-star.is-twinkle { animation: work-twinkle 3.4s ease-in-out infinite alternate; }
+}
+@keyframes work-twinkle { from { opacity: .35; } to { opacity: 1; } }
 .ap-tile-no { position: absolute; z-index: 1; top: 16px; left: 16px; backdrop-filter: blur(8px); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ap-tile-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; padding: 22px 20px 16px; }
 .ap-tile.is-wide .ap-tile-body { padding: 32px 30px 24px; justify-content: center; }
@@ -197,7 +214,7 @@ html:is([data-theme="dark"], [data-theme="blue"]) .guide-no { background: oklch(
 html { font-synthesis-style: none; }
 /* Boxes and pictures that still had square or nearly square corners. */
 .photos-tile { border-radius: 14px; overflow: hidden; }
-:is(.postcard, .postcard-paper, .board-piece.board-plan) { border-radius: 20px; }
+:is(.postcard, .postcard-paper) { border-radius: 20px; }
 .book-cover { border-radius: 12px; }
 .french-masthead { border-radius: 28px; overflow: hidden; }
 .life-board { border-radius: 18px; overflow: hidden; }
@@ -276,7 +293,7 @@ html:is([data-theme="dark"], [data-theme="blue"]) #explore .path-kicker { color:
  * Light pages use deeper tones; the dark and blue themes use lighter ones, so contrast holds in all three. */
 :root { --hue: 250; }
 html[data-section="writing"] { --hue: 200; } html[data-section="aesthetics"] { --hue: 238; } html[data-section="french"] { --hue: 276; }
-html[data-section="research"] { --hue: 314; } html[data-section="resources"] { --hue: 352; } html[data-section="board"] { --hue: 175; }
+html[data-section="research"] { --hue: 314; } html[data-section="resources"] { --hue: 352; }
 html[data-section="mailbox"] { --hue: 330; } html[data-section="about"], html[data-section="guide"] { --hue: 255; }
 :root { --tint: oklch(.56 .15 var(--hue)); --tint-ink: oklch(.48 .14 var(--hue)); --tint-soft: oklch(.94 .035 var(--hue));
   --aurora: linear-gradient(90deg, oklch(.72 .13 195), oklch(.6 .16 265), oklch(.66 .17 330)); }
@@ -300,7 +317,7 @@ html[data-section="home"] .section-block:nth-of-type(3n) > .section-heading h2::
 /* The navigation: each section's link takes its own hue when you point at it or are on it. */
 .desktop-nav a { transition: color .3s ease; }
 .desktop-nav a[href="/writing"] { --hue: 200; } .desktop-nav a[href="/aesthetics"] { --hue: 238; } .desktop-nav a[href="/french"] { --hue: 276; }
-.desktop-nav a[href="/research"] { --hue: 314; } .desktop-nav a[href="/resources"] { --hue: 352; } .desktop-nav a[href="/board"] { --hue: 175; }
+.desktop-nav a[href="/research"] { --hue: 314; } .desktop-nav a[href="/resources"] { --hue: 352; }
 .desktop-nav a[href="/mailbox"] { --hue: 330; } .desktop-nav a[href="/about"] { --hue: 255; }
 html:is([data-theme]) .desktop-nav a:is(:hover, [aria-current="page"]) { color: var(--tint-ink); }
 html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a:is(:hover, [aria-current="page"]) { color: #fff; }
@@ -333,13 +350,31 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a:is(:hover, [
 .content-collection.layout-grid .collection-item-arrow { grid-column: 1; grid-row: 4; justify-self: end; margin-top: 16px; width: 40px; height: 40px; }
 .content-collection.layout-grid .content-entry:hover { transform: translateY(-4px); }
 
-.orbit-instructions { justify-content: flex-end; margin-bottom: 10px; }
-.orbit-scroll { border: 1px solid var(--line); border-radius: 34px;
+/* 圆盘: a small solar system (src/components/collection/orbit-collection.tsx). */
+.orbit-instructions { justify-content: space-between; margin-bottom: 10px; }
+.orbit-instructions .orbit-hint { margin: 0; font-size: 12.5px; letter-spacing: 0; color: var(--ap-sub); }
+.orbit-instructions > .text-link { font-size: 12.5px; }
+.orbit-scroll { height: auto; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 28px 0; border: 1px solid var(--line); border-radius: 34px; cursor: grab; touch-action: pan-y; scrollbar-width: none;
   background: radial-gradient(1.2px 1.2px at 12% 22%, color-mix(in oklab, var(--foreground) 40%, transparent) 50%, transparent 51%) 0 0 / 180px 150px,
     radial-gradient(1px 1px at 68% 64%, color-mix(in oklab, var(--foreground) 32%, transparent) 50%, transparent 51%) 0 0 / 230px 190px,
-    radial-gradient(90% 80% at 50% 0%, color-mix(in oklab, var(--tint) 12%, transparent), transparent 70%),
+    radial-gradient(60% 70% at 50% 50%, color-mix(in oklab, var(--tint) 14%, transparent), transparent 72%),
     var(--surface); }
-.orbit-node { width: 128px; height: 128px; }
+.orbit-scroll:focus-visible { outline: 2px solid var(--tint); outline-offset: 3px; }
+.orbit-frame { position: relative; margin: 0 auto; }
+.orbit-board { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; }
+.orbit-paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.orbit-paths ellipse { fill: none; stroke: color-mix(in oklab, var(--tint) 30%, var(--line)); stroke-width: 1; stroke-dasharray: 2 6; }
+.orbit-sun { position: absolute; left: 50%; top: 50%; z-index: 60; width: var(--sun); height: var(--sun); translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 36% 32%, color-mix(in oklab, white 70%, var(--tint)), color-mix(in oklab, var(--tint) 75%, white) 45%, color-mix(in oklab, var(--tint) 80%, black) 100%);
+  box-shadow: 0 0 40px 6px color-mix(in oklab, var(--tint) 45%, transparent), 0 0 120px 30px color-mix(in oklab, var(--tint) 16%, transparent); }
+.orbit-sun b { font-size: calc(var(--sun) * .3); font-weight: 600; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .25); font-variant-numeric: tabular-nums; }
+.orbit-node { position: absolute; left: 50%; top: 50%; width: var(--node); height: var(--node); will-change: transform; }
+.orbit-node > * { opacity: calc(.5 + .5 * var(--depth, 1)); }
+.orbit-node > .orbit-media { opacity: calc(.65 + .35 * var(--depth, 1)); }
+.orbit-node > * { transition: transform .45s var(--ap-ease), box-shadow .45s var(--ap-ease); }
+.orbit-node:is(:hover, :focus-within) { z-index: 1000 !important; }
+.orbit-node:is(:hover, :focus-within) > * { opacity: 1; transform: scale(1.14); }
+@media (prefers-reduced-motion: reduce) { .orbit-node { will-change: auto; } }
 .orbit-content { gap: 2px; padding: 16px; border: 1px solid color-mix(in oklab, var(--tint) 28%, var(--line)); color: var(--foreground);
   background: radial-gradient(circle at 32% 26%, color-mix(in oklab, white 30%, transparent), transparent 46%), radial-gradient(circle at 50% 110%, color-mix(in oklab, var(--tint) 26%, transparent), transparent 62%), color-mix(in oklab, var(--background) 82%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in oklab, white 35%, transparent), 0 10px 26px -14px color-mix(in oklab, var(--tint) 60%, transparent);
@@ -347,7 +382,7 @@ html[data-cover] .site-header:not(:has(.mobile-nav)) .desktop-nav a:is(:hover, [
 html:is([data-theme="dark"], [data-theme="blue"]) .orbit-content { background: radial-gradient(circle at 32% 26%, color-mix(in oklab, white 10%, transparent), transparent 46%), radial-gradient(circle at 50% 110%, color-mix(in oklab, var(--tint) 30%, transparent), transparent 62%), color-mix(in oklab, var(--surface) 88%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, white 10%, transparent), 0 12px 30px -14px color-mix(in oklab, var(--tint) 55%, transparent); }
 .orbit-content .collection-item-subtitle { font-size: 10px; color: var(--tint-ink); letter-spacing: .04em; }
 .orbit-content h2 { font-family: var(--heading); font-weight: 600; font-size: 14.5px; line-height: 1.45; margin: 4px 0 0; }
-.orbit-content:hover { transform: scale(1.07); border-color: var(--tint); box-shadow: 0 16px 36px -14px color-mix(in oklab, var(--tint) 70%, transparent); }
+.orbit-content:hover { border-color: var(--tint); box-shadow: 0 16px 36px -14px color-mix(in oklab, var(--tint) 70%, transparent); }
 @media (max-width: 700px) {
   .content-collection .content-entry { grid-template-columns: minmax(0, 1fr) 36px; column-gap: 14px; padding: 20px 18px 20px 22px; border-radius: 24px; }
   .content-collection .content-entry h2 { font-size: 21px; }
@@ -356,4 +391,27 @@ html:is([data-theme="dark"], [data-theme="blue"]) .orbit-content { background: r
 }
 /* Photos as discs, ringed in the section's hue like the other orbit discs. */
 .orbit-media { border: 1px solid color-mix(in oklab, var(--tint) 35%, var(--line)); box-shadow: 0 0 0 4px color-mix(in oklab, var(--tint) 10%, transparent), 0 12px 28px -14px color-mix(in oklab, var(--tint) 60%, transparent); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
-.orbit-media:hover { transform: scale(1.07); }
+
+
+/* ---------- The Lab's front: a card per thing to play with (src/components/lab/lab-doors.tsx) ---------- */
+.lab-doors { margin: 8px 0 72px; }
+.lab-doors-hint { margin: 0 0 16px; font-size: 14px; color: var(--ap-sub); }
+.lab-doors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.lab-door { --h: calc(var(--tone, 0) * 55 + 215); position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 14px 16px; height: 100%; padding: 22px 22px 18px; border-radius: 28px; background: var(--ap-card); color: var(--ap-ink);
+  box-shadow: 0 0 0 1px var(--ap-hair), 0 18px 36px -30px rgb(16 24 64 / .4); transition: translate .5s var(--ap-ease), box-shadow .5s var(--ap-ease); }
+.lab-door:hover { color: var(--ap-ink); translate: 0 -4px; box-shadow: 0 0 0 1px color-mix(in oklab, oklch(.6 .14 var(--h)) 45%, var(--ap-hair)), 0 26px 46px -28px oklch(.5 .14 var(--h) / .55); }
+.lab-door-symbol { grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff; font-weight: 600; font-size: 21px; letter-spacing: -.02em;
+  background: radial-gradient(circle at 34% 30%, oklch(.82 .1 var(--h)), oklch(.56 .15 var(--h)) 52%, oklch(.32 .1 var(--h))); box-shadow: 0 8px 20px -8px oklch(.5 .15 var(--h) / .7); }
+.lab-door-text { display: grid; align-content: start; gap: 5px; }
+.lab-door-text strong { font-size: 19px; line-height: 1.35; font-weight: 600; }
+.lab-door-text > span { font-size: 14.5px; line-height: 1.6; color: var(--ap-sub); }
+.lab-door-text small { justify-self: start; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: oklch(.95 .035 var(--h)); color: oklch(.45 .13 var(--h)); }
+html:is([data-theme="dark"], [data-theme="blue"]) .lab-door-text small { background: oklch(.32 .05 var(--h)); color: oklch(.86 .09 var(--h)); }
+.lab-door-action { justify-self: start; display: inline-flex; gap: 6px; padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: oklch(.45 .14 var(--h)); background: oklch(.95 .035 var(--h)); transition: background .3s ease, color .3s ease; }
+html:is([data-theme="dark"], [data-theme="blue"]) .lab-door-action { color: oklch(.88 .08 var(--h)); background: oklch(.3 .05 var(--h)); }
+.lab-door:hover .lab-door-action { color: #fff; background: oklch(.55 .15 var(--h)); }
+@media (prefers-reduced-motion: no-preference) { .lab-doors li { animation: rise-in .7s var(--ap-ease) backwards; animation-delay: calc(var(--i) * 60ms); } }
+#workbench, #poetry, .research-section { scroll-margin-top: 90px; }
+.lab-back { display: flex; align-items: center; gap: 10px; margin: 26px 0 -10px; font-size: 14px; color: var(--ap-sub); }
+.lab-back a { padding: 5px 14px; border-radius: 999px; background: var(--ap-card); box-shadow: 0 0 0 1px var(--ap-hair); color: var(--ap-ink); }
+.lab-back a:hover { color: var(--tint-ink); }

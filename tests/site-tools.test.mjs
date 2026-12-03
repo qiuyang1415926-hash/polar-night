@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {registerHooks} from 'node:module';
 registerHooks({resolve(specifier,context,next){try{return next(specifier,context);}catch(error){if(/^\.\.?\//.test(specifier)&&!specifier.split('/').at(-1).includes('.'))return next(specifier+'.ts',context);throw error;}}});
 const {inlineLinks,safeLink}=await import('../src/lib/inline-links.ts');
-const {orbitPositions}=await import('../src/lib/orbit.ts');
+const {orbitLayout,orbitPoint}=await import('../src/lib/orbit.ts');
 const {validDate,shanghaiDate,topicKey,topicLabel}=await import('../src/lib/site-content.ts');
 const {audioExtension}=await import('../src/lib/cms/audio.ts');
 const {validateDocument}=await import('../src/lib/cms/document-validation.ts');
@@ -21,7 +21,7 @@ test('calendar uses Shanghai dates and topics keep stable references through ren
  assert.equal(shanghaiDate('2026-10-21T20:00:00Z'),'2026-10-22');assert.equal(validDate('2026-02-30'),false);assert.equal(validDate('2026-10-22'),true);
  const key=topicKey('cms-topic-abc');assert.equal(key,'topic:abc');assert.equal(topicLabel(key,[{key,title:'物理笔记',scope:'writing',description:''}]),'物理笔记');assert.equal(topicLabel(key,[{key,title:'理论物理',scope:'writing',description:''}]),'理论物理');assert.equal(topicLabel('topic:hidden',[]),'未分类');
 });
-test('orbit layout produces distinct reachable discs',()=>{for(const count of [0,1,3,20,200]){const board=orbitPositions(count);assert.equal(board.points.length,count);assert.equal(new Set(board.points.map(point=>`${point.x},${point.y}`)).size,count);for(const point of board.points){assert.ok(point.x>=60&&point.x<=board.width-60);assert.ok(point.y>=60&&point.y<=board.height-60);}}});
+test('orbit layout places every item once, inside the frame, without neighbours touching',()=>{for(const count of [0,1,3,20,200]){const node=110,layout=orbitLayout(count,node);assert.equal(layout.rings.reduce((sum,ring)=>sum+ring.count,0),count);let next=0;for(const ring of layout.rings){assert.equal(ring.start,next);next+=ring.count;for(const angle of [0,1.3,4]){const points=Array.from({length:ring.count},(_,i)=>orbitPoint(ring,i,angle));for(const point of points){assert.ok(Math.abs(point.x)+node/2<=layout.width/2);assert.ok(Math.abs(point.y)+node/2<=layout.height/2);}if(ring.count>1){const a=points[0],b=points[1];assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>node*.45);}}}}});
 test('music uploads inspect binary formats and structured additions validate inputs',()=>{
  const bytes=new TextEncoder();assert.equal(audioExtension(bytes.encode('ID3\0\0\0')),'mp3');assert.equal(audioExtension(bytes.encode('RIFF1234WAVE')),'wav');assert.equal(audioExtension(bytes.encode('<svg>')),null);
  assert.equal(validateDocument('journal',{order:0,data:{title:'今天',date:'2026-10-22',body:'留下一句话。'}}).data.date,'2026-10-22');assert.throws(()=>validateDocument('journal',{order:0,data:{title:'今天',date:'2026-02-30',body:'一句话'}}));

@@ -2,7 +2,7 @@ import {resourceFilePath} from "./resource-file";
 import {experimentSection,ideasSection} from "../research";
 import { validDate } from "../site-content";
 import { isMediaReference } from "../media-library";
-import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes, boardFormats, type BoardFormat } from "./documents";
+import { type ContentKind, type DocumentBody, type ContentData, type ReadingType, readingTypes } from "./documents";
 import { InputError,articleExcerpt } from "./validation";
 import { linkName } from "../links";
 export function safeExternalUrl(value:string){
@@ -61,18 +61,6 @@ export function validateDocument(kind:ContentKind,input:unknown):DocumentBody {
   const cover=data.cover===undefined?"":field("cover","封面",2000,false);if(cover&&!safeMediaUrl(cover,"image"))throw new InputError("封面请使用已发布照片地址或 HTTPS 图片直链。");
   const rating=["1","2","3","4","5"].includes(String(data.rating))?String(data.rating):"";
   result={title:field("title","书名或篇名",180),author:data.author===undefined?"":field("author","作者",180,false),type,date,link,cover,rating,note:data.note===undefined?"":field("note","推荐语",3000,false),quote:data.quote===undefined?"":field("quote","台词 / 金句",300,false),status};
- }else if(kind==="board"){
-  if(!(boardFormats as readonly string[]).includes(String(data.format)))throw new InputError("请选择展品形式：诗歌、散文、文章、摘句、图片或安排。");
-  const format=data.format as BoardFormat;
-  const date=field("date","展出日期",10);if(!validDate(date))throw new InputError("请填写有效的展出日期。");
-  const optional=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);
-  const image=optional("image","图片",2000);if(image&&!safeMediaUrl(image,"image"))throw new InputError("图片请使用照片库或 HTTPS 图片直链。");
-  if(format==="picture"&&!image)throw new InputError("图片展品请先选择一张图片。");
-  const link=optional("link","原文链接",2000);if(link&&!safeExternalUrl(link))throw new InputError("原文链接须为 HTTPS。");
-  const objectPath=optional("objectPath","附件",160);if(objectPath&&!resourceFilePath.test(objectPath))throw new InputError("附件路径不正确。");
-  const body=field("body","正文",40000,format!=="picture"&&!objectPath);
-  const title=optional("title","标题",180)||(format==="plan"?"最近想做的事":"")||Array.from(body.split("\n")[0]).slice(0,40).join("")||"无题";
-  result={format,date,title,body,author:optional("author","作者",180),source:optional("source","出处",300),translation:optional("translation","译文",40000),words:optional("words","生词注释",4000),note:optional("note","博主按语",3000),image,link,...(objectPath?{objectPath}:{})};
  }else if(kind==="link"){
   const url=field("url","网址",2000);if(!safeExternalUrl(url))throw new InputError("网址请填写完整的 HTTPS 地址。");
   const optional=(key:string,label:string,max:number)=>data[key]===undefined?"":field(key,label,max,false);

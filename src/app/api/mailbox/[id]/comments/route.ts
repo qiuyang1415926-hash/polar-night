@@ -1,3 +1,4 @@
+import {changingMailbox} from '@/lib/community/server';
 import type {NextRequest} from 'next/server';
 import {memberSession} from '@/lib/auth/member';
 import {checkOrigin,json,fail} from '@/lib/cms/http';
@@ -7,7 +8,7 @@ import {publicClient} from '@/lib/cms/public-client';
 import {communityError,guestKey,postWithPhoto,COMMENT_FIELDS} from '@/lib/community/server';
 import {guestName,letterText} from '@/lib/community/types';
 /** A comment under a postcard, from anyone. The blogger's comments carry their own name and avatar. */
-export async function POST(request:NextRequest,{params}:{params:Promise<{id:string}>}){try{
+async function handlePOST(request:NextRequest,{params}:{params:Promise<{id:string}>}){try{
  checkOrigin(request);const {id}=await params;if(!validId(id))throw new AccessError(404,'这张明信片不存在。');
  if(Number(request.headers.get('content-length'))>3*1024*1024+20000)throw new AccessError(413,'照片请控制在 3 MB 以内。');
  const form=await request.formData(),file=form.get('file');const hasImage=file instanceof File&&file.size>0;
@@ -21,3 +22,5 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
  const {data,error}=await client.from('site_letter_comments').select(COMMENT_FIELDS).eq('id',commentId).single();if(error)communityError(error);
  return json({comment:data},201);
 }catch(error){return fail(error);}}
+
+export const POST=changingMailbox(handlePOST);

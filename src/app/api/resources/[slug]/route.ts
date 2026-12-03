@@ -2,9 +2,9 @@ import {publicClient} from '@/lib/cms/public';
 import {parseDocument} from '@/lib/cms/document-validation';
 import {resourceDownloadName,resourceFormat} from '@/lib/cms/resource-file';
 const missing=()=>new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
-/** The file of a published resource or Board piece: PDFs open in the browser, other formats download. */
+/** The file of a published resource: PDFs open in the browser, other formats download. */
 export async function GET(_request:Request,{params}:{params:Promise<{slug:string}>}){
- const {slug}=await params;const kind=/^cms-(resource|board)-[0-9a-f-]{36}$/i.exec(slug)?.[1]?.toLowerCase() as 'resource'|'board'|undefined;if(!kind)return missing();
+ const {slug}=await params;const kind=/^cms-(resource)-[0-9a-f-]{36}$/i.exec(slug)?.[1]?.toLowerCase() as 'resource'|undefined;if(!kind)return missing();
  const client=publicClient();if(!client)return missing();
  const {data}=await client.from('site_posts').select('body').eq('slug',slug).eq('category',`cms:${kind}`).eq('status','published').maybeSingle();const document=data?parseDocument(kind,data.body):null;
  const file=document&&'objectPath' in document.data?document.data.objectPath:undefined;if(!document||!file)return missing();

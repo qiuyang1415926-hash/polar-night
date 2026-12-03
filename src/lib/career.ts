@@ -39,33 +39,45 @@ export function skillGroups(text?: string) {
   });
 }
 
-/** image: a picture of the work itself (a screenshot or its title card), 16:10. */
-export type Project = { title: string; summary: string; href: string; tag: string; tone: number; image?: string };
+/**
+ * A piece of work. Its cover is drawn by the site, not uploaded: the card's colour (tone, one of six),
+ * a symbol (an emoji or one to three letters) and a small constellation seeded by the title.
+ */
+export type Project = { title: string; summary: string; href: string; tag: string; tone: number; symbol: string };
+export const projectTones = 6;
 
 /** Work already on this site, shown until the studio lists its own. */
 export const builtInProjects: Omit<Project, "tone">[] = [
-  { title: "Polar Night", image: "/images/work/polar-night.webp", summary: "This website — a bilingual publishing platform I designed and built end to end: Next.js, Supabase, passkey sign-in and a writing studio.", href: "/about", tag: "Full-stack" },
-  { title: "A poet in C", image: "/images/work/poetry.webp", summary: "A character n-gram language model, written in C and trained on my own essays, that writes short lines.", href: "/research#poetry", tag: "Language models" },
-  { title: "Cosmic workbench", image: "/images/work/workbench.webp", summary: "Gravity slingshots, the Lorenz attractor, a chaotic double pendulum and a starling murmuration, simulated live.", href: "/research#workbench", tag: "Simulation" },
-  { title: "French, in 25 lessons", image: "/images/work/french.webp", summary: "A self-built course with dialogue, listening, dictation and ordering exercises, and progress kept on your device.", href: "/french", tag: "Learning" },
-  { title: "Introduction to computers", image: "/images/work/computer-intro.webp", summary: "An introductory lecture on how computers work, written for newcomers.", href: "resource:computer-intro", tag: "Teaching" },
-  { title: "Game of Life", image: "/images/work/life.webp", summary: "Conway’s cellular automaton: four simple rules, endlessly surprising patterns.", href: "/research#life", tag: "Complex systems" },
+  { title: "Polar Night", symbol: "✦", summary: "This website — a bilingual publishing platform I designed and built end to end: Next.js, Supabase, passkey sign-in and a writing studio.", href: "/about", tag: "Full-stack" },
+  { title: "A poet in C", symbol: "诗", summary: "A character n-gram language model, written in C and trained on my own essays, that writes short lines.", href: "/research#poetry", tag: "Language models" },
+  { title: "Cosmic workbench", symbol: "∞", summary: "Gravity slingshots, the Lorenz attractor, a chaotic double pendulum and a starling murmuration, simulated live.", href: "/research#workbench", tag: "Simulation" },
+  { title: "French, in 25 lessons", symbol: "Fr", summary: "A self-built course with dialogue, listening, dictation and ordering exercises, and progress kept on your device.", href: "/french", tag: "Learning" },
+  { title: "Introduction to computers", symbol: "01", summary: "An introductory lecture on how computers work, written for newcomers.", href: "resource:computer-intro", tag: "Teaching" },
+  { title: "Game of Life", symbol: "◎", summary: "Conway’s cellular automaton: four simple rules, endlessly surprising patterns.", href: "/research#life", tag: "Complex systems" },
 ];
 
-/** A picture the site can show: one of its own files, or a photo uploaded through the studio. */
-export const projectImage = (value: string) => /^\/(images\/work\/[\w.-]+|api\/media\/[0-9a-f-]{36})$/i.test(value) ? value : "";
+/** At most three characters (an emoji counts as one); a picture address from the old format is not a symbol. */
+export function projectSymbol(value: string) {
+  const text = value.trim();
+  if (!text || /^(\/|https?:)/i.test(text)) return "";
+  return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), part => part.segment).slice(0, 3).join("");
+}
+/** Without a symbol of its own, a card shows the first letter of its title. */
+export const coverSymbol = (project: Pick<Project, "symbol" | "title">) => project.symbol || projectSymbol(project.title).slice(0, 1).toUpperCase() || "✦";
 
 /**
- * "Title | summary | link | tag | picture" per line, as the studio's Selected work editor writes it;
- * links must be site paths, resource:… or HTTPS. A project without its own picture but with a built-in
- * one's title keeps that picture.
+ * "Title | summary | link | tag | symbol | colour" per line, as the studio's Selected work editor writes it;
+ * links must be site paths, resource:… or HTTPS; colour is 1–6. A built-in title keeps its symbol.
  */
 export function projects(profile: Profile | null): Project[] {
-  const written = lines(profile?.projects).map(line => {
-    const [title = "", summary = "", href = "", tag = "", image = ""] = line.split(/\s*[|｜]\s*/);
-    return { title, summary, href: /^(\/(?!\/)|https:\/\/|resource:.)/i.test(href) ? href : "", tag, image: projectImage(image) || builtInProjects.find(project => project.title === title)?.image };
+  const written = lines(profile?.projects).map((line, index) => {
+    const [title = "", summary = "", href = "", tag = "", symbol = "", tone = ""] = line.split(/\s*[|｜]\s*/);
+    const colour = Number(tone);
+    return { title, summary, href: /^(\/(?!\/)|https:\/\/|resource:.)/i.test(href) ? href : "", tag,
+      symbol: projectSymbol(symbol) || builtInProjects.find(project => project.title === title)?.symbol || "",
+      tone: Number.isInteger(colour) && colour >= 1 && colour <= projectTones ? colour - 1 : index % projectTones };
   }).filter(project => project.title);
-  return (written.length ? written : builtInProjects).map((project, index) => ({ ...project, tone: index % 6 }));
+  return written.length ? written : builtInProjects.map((project, index) => ({ ...project, tone: index % projectTones }));
 }
 
 /** "resource:title" points at a published resource by its title; it is dropped if there is none. */

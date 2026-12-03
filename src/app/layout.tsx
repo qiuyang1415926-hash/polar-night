@@ -8,7 +8,6 @@ import "./places.css";
 import "./about.css";
 import "./mailbox.css";
 import "./studio.css";
-import "./board.css";
 import "./links.css";
 import "./showcase.css";
 import {Suspense} from "react";

@@ -9,7 +9,7 @@ export type UploadedFile={path:string;label:string;text?:string;entry?:ContentEn
 /**
  * Upload one document to private storage and confirm it on the server.
  * "resource" also creates a draft in the library; "attach" only returns the stored file
- * (and its text for Markdown, TXT, LaTeX and CSV) for an editor to use, as on the Board.
+ * (and its text for Markdown, TXT, LaTeX and CSV) for an editor to use.
  */
 export async function uploadStudioFile(file:File,mode:'resource'|'attach'):Promise<UploadedFile>{
  const client=createClient();if(!client)throw Error('尚未连接上传服务。');

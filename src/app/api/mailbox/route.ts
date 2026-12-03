@@ -1,3 +1,4 @@
+import {changingMailbox} from '@/lib/community/server';
 import {randomUUID} from 'node:crypto';
 import type {NextRequest} from 'next/server';
 import {memberSession} from '@/lib/auth/member';
@@ -7,9 +8,9 @@ import {publicClient} from '@/lib/cms/public-client';
 import {readLetters,ensureMember,communityError,readMember,guestKey,postWithPhoto,LETTER_FIELDS} from '@/lib/community/server';
 import {guestName,letterText} from '@/lib/community/types';
 import {communityImage} from '@/lib/community/upload';
-export async function GET(request:Request){try{const page=Number(new URL(request.url).searchParams.get('page')??0);if(!Number.isInteger(page)||page<0||page>100)throw new AccessError(400,'页码不正确。');return json({letters:await readLetters(page)});}catch(error){return fail(error);}}
+export async function GET(request:Request){try{const page=Number(new URL(request.url).searchParams.get('page')??0);if(!Number.isInteger(page)||page<0||page>100)throw new AccessError(400,'页码不正确。');const kind=new URL(request.url).searchParams.get('kind')==='questions'?'questions':'cards';return json({letters:await readLetters(page,false,kind)});}catch(error){return fail(error);}}
 /** Anyone may post: the blogger as themself, everyone else under a nickname through the database's checked function. */
-export async function POST(request:NextRequest){try{
+async function handlePOST(request:NextRequest){try{
  checkOrigin(request);if(Number(request.headers.get('content-length'))>3*1024*1024+20000)throw new AccessError(413,'照片请控制在 3 MB 以内。');
  const form=await request.formData(),file=form.get('file');const hasImage=file instanceof File&&file.size>0;
  // A field people never see: bots that fill every input are turned away quietly.
@@ -24,3 +25,5 @@ export async function POST(request:NextRequest){try{
  const {data,error}=await client.from('site_letters').select(LETTER_FIELDS).eq('id',id).single();if(error)communityError(error);
  return json({letter:{...data,comments:[]}},201);
 }catch(error){return fail(error);}}
+
+export const POST=changingMailbox(handlePOST);

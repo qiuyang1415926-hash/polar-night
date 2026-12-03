@@ -13,15 +13,16 @@ import { sections } from "@/lib/content";
 export function SiteHeader() {
   const pathname = usePathname();
   // The page's section ("writing", "mailbox", …) picks the site's tint: each section has its own colour.
-  useEffect(() => { document.documentElement.dataset.section = pathname.split("/")[1] || "home"; }, [pathname]);
+  // French lives inside the Lab, so it takes the Lab's colour and lights up the Lab in the menu.
+  const section = pathname.split("/")[1] === "french" ? "research" : pathname.split("/")[1] || "home";
+  useEffect(() => { document.documentElement.dataset.section = section; }, [section]);
   const locale = useLocale();
   const t = useT();
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const [glider, setGlider] = useState({ left: 0, top: 0, width: 0, height: 0, visible: false, glide: false });
   const links = [
-    ...sections.map(s => ({ href: s.href, label: t(s.nav, s.navEn), current: pathname.startsWith(s.href) })),
-    { href: "/board", label: t("展板", "Board"), current: pathname === "/board" },
+    ...sections.map(s => ({ href: s.href, label: t(s.nav, s.navEn), current: pathname.startsWith(s.href) || (s.href === "/research" && section === "research") })),
     { href: "/mailbox", label: t("信箱", "Mailbox"), current: pathname === "/mailbox" },
     { href: "/about", label: t("了解", "About"), current: pathname === "/about" },
   ];
