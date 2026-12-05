@@ -34,10 +34,10 @@ export function AtlasPaths({ layers, w }: { layers: AtlasLayers; w: number }) {
 }
 
 /** Place names that fit in the view without overlapping; positioned over the <svg> in percent. */
-export function AtlasLabels({ places, view, width, locale }: { places: AtlasPlace[]; view: View; width: number; locale: string }) {
-  const labels = useMemo(() => layoutLabels(places, view, width, locale), [places, view, width, locale]);
+export function AtlasLabels({ places, view, width, locale, ratio = .5 }: { places: AtlasPlace[]; view: View; width: number; locale: string; ratio?: number }) {
+  const labels = useMemo(() => layoutLabels(places, view, width, locale, 70, ratio), [places, view, width, locale, ratio]);
   return <>{labels.map(({ place, x, y, name }) => <span key={place.key} className={`atlas-label${place.weight >= 6 ? " is-major" : ""}`} aria-hidden="true"
-    style={{ left: `${(x - view.x) / view.w * 100}%`, top: `${(y - view.y) / (view.w / 2) * 100}%` }}>{name}</span>)}</>;
+    style={{ left: `${(x - view.x) / view.w * 100}%`, top: `${(y - view.y) / (view.w * ratio) * 100}%` }}>{name}</span>)}</>;
 }
 
 /** How visible the 2° dot grid stays: it gives way to the drawn land as the view closes in. */

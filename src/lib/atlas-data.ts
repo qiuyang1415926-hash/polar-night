@@ -87,8 +87,8 @@ export type View = { x: number; y: number; w: number };
  * place allowed in rises with the view's width, so the world view names only great cities and
  * a close view names every county or town.
  */
-export function layoutLabels(list: AtlasPlace[], view: View, pixelWidth: number, locale: string, max = 70) {
-  const minWeight = 3 + 1.6 * Math.log10(Math.max(1, view.w / 6)), scale = pixelWidth / view.w, h = view.w / 2;
+export function layoutLabels(list: AtlasPlace[], view: View, pixelWidth: number, locale: string, max = 70, ratio = .5) {
+  const minWeight = 3 + 1.6 * Math.log10(Math.max(1, view.w / 6)), scale = pixelWidth / view.w, h = view.w * ratio;
   const boxes: [number, number, number, number][] = [], out: { place: AtlasPlace; x: number; y: number; name: string }[] = [];
   for (const place of list) {
     if (place.weight < minWeight) break; // sorted by weight
